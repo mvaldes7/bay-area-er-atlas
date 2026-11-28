@@ -45,9 +45,10 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Planned |
-| M3-2 | Connect repo to Cloudflare Pages; preview deploys on PRs | Live `*.pages.dev` URL | Planned (needs M3-1) |
+| M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Done (Nov 27, 2026; "setup the hosting") |
+| M3-2 | Host the static export on free Cloudflare Pages | Live `*.pages.dev` URL | Done (Nov 27, 2026): direct-upload project `bay-area-er-atlas` (no Git connection); production branch `main`; https://bay-area-er-atlas.pages.dev; production deployment `2f4fe927-271b-488f-ac1c-01ebf74408e9` of `21740ac`. See `docs/deploy.md`. Automatic PR previews were not set up (connecting Git needs a GitHub app install and a separate OK). |
 | M3-3 | Write-up and post drafts (Mike posts) | Drafts | Planned |
+| M3-4 | Confirm dataset licenses now that the site is public | Updated `docs/data-sources.md` | Planned. HCAI (the two CalHHS datasets) and DOF E-2 licenses are still marked unverified in `docs/data-sources.md` (A-9). Confirm them now that https://bay-area-er-atlas.pages.dev is live. |
 
 ## M4 v1.1
 
@@ -81,7 +82,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | A-6 | REV-064: map legend said colors let years be compared, but bins pool across the ICD and population-vintage breaks. Legend reworded; map shows a trend-break badge for measures with a break. | Done (PR 1) |
 | A-7 | REV-064: visit totals use `count ?? 0` from the ED sex file. Pipeline now throws if that file ever has a suppressed or blank cell (unit tested). | Done (PR 1) |
 | A-8 | REV-064: DOF population CSV derivation was undocumented. Workbooks committed, `scripts/dof/derive_population.py --check` reproduces the CSV, CI checks it, documented in `docs/data-sources.md`. | Done (PR 1) |
-| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); confirm license before launch (M3) |
+| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); licenses still unverified and should be confirmed now that the site is public (M3-4) |
 | A-10 | REV-064 wording: "Bay Area or statewide" suppressed-PQI note split into county and statewide counts; PQI dictionary now hashed in `sources` (role `reference`); "Highest of 2010 to 2025" scoped to 2020-2025 (same population vintage). | Done (PR 1) |
 | A-5 | Map hit area for San Francisco is small on phones. The county picker and the table give 44px targets for every county. | Done (PR 1) |
 
@@ -102,3 +103,13 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 | A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | Done (PR 2) |
 | A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | Done (PR 2): verified via the CHHS CKAN API on Nov 27, 2026 |
 | A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | Done (PR 2): notes for Bay Area and California in the detail view and table footer |
+
+## Next PR: Architect REV-066 follow-ups
+
+These are planned for the next ER Atlas PR. Do not implement them in the hosting docs PR.
+
+| ID | Finding | Source | Status |
+|---|---|---|---|
+| A-22 | State 2015 PQI as Q1–Q3 as fact, with a line on the page | Architect, REV-066 | Planned |
+| A-23 | Hide or document the 18 Marin/Napa PQI #15 cells from 2005–2015 that have a blank count | Architect, REV-066 | Planned |
+| A-24 | Note the risk-adjustment reference changes at the ICD break | Architect, REV-066 | Planned |
