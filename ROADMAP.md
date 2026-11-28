@@ -1,0 +1,81 @@
+# Roadmap
+
+Every feature, bug fix and audit finding goes here with its status, in the same PR or before work starts, and is marked done when it ships. Architect flags PRs that skip it. Source plan: `docs/project-plan.md` (section 7).
+
+Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **Dropped**.
+
+## M0 Setup
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M0-1 | Mike approves creating repo `mvaldes7/bay-area-er-atlas` | Approval | Done (Nov 27, 2026; private repo) |
+| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | In progress (PR 1). LICENSE waits on Mike's choice |
+| M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
+| M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc | `sql/`, `docs/` | In progress (PR 1) |
+| M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | In progress (PR 1) |
+
+## M1 Data
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M1-1 | Load CSVs into SQL Server (SSMS) | `HcaiBayArea` database | Planned (Mike, on his machine) |
+| M1-2 | Add tables and loads for the facility pivot (age, payer, disposition) and the ED volume and capacity file | New SQL | Planned |
+| M1-3 | Reproduce research and computed numbers; add check script | Pass/fail checks | In progress (PR 1: unit tests check the brief's ER, payer, AMA and PQI figures; SQL-side checks planned) |
+| M1-4 | New queries: PQI trend, PQI composites and conditions, age profile, hospital context | `sql/04_...` | In progress (PR 1: `sql/04_atlas_measures.sql` covers per-county trends for the atlas measures; composites, age and hospital context planned) |
+| M1-5 | Researcher adds same-hospital admission counts by hospital location | Admission share data | Planned |
+| M1-6 | Export to static JSON (nulls plus annotation codes for hidden cells) | `scripts/pipeline`, `public/data/*.json` | In progress (PR 1). Changed from the plan: a TypeScript pipeline reads the CSVs directly, so it runs on the box and in CI with no SQL Server; the SQL stays as the SSMS check |
+| M1-7 | JSON shape checks (label, denominator, vintage, preliminary flag on every rate) | Tests | In progress (PR 1: unit tests; a formal JSON schema file is planned) |
+| M1-8 | Pipeline reproducibility check in CI (`pnpm data:check`) | CI step | In progress (PR 1) |
+
+## M2 MVP site
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M2-1 | Scaffold static site (Next.js, TypeScript, static export) | App skeleton | In progress (PR 1) |
+| M2-2 | Chapter 1: V1, V2, county picker | Section | In progress (PR 1: Solano vs SF hook, county picker and per-county trend; full V1 Bay Area vs California chart planned) |
+| M2-3 | Chapter 2: V3, V4, V5 | Section | Planned (PR 1 has Medi-Cal share on the map only) |
+| M2-4 | Chapter 3: V6, V7, V8 | Section | Planned (PR 1 has PQI #90 on the map and trend) |
+| M2-5 | Chapter 4: V9, V10 and limits panel | Section | In progress (PR 1: AMA on the map and the limits panel; V10 planned) |
+| M2-6 | Chapter 5 takeaways; methods and data page; downloads | Pages | Planned (PR 1 links the JSON downloads) |
+| M2-7 | Accessibility pass (web-interface-guidelines, make-interfaces-feel-better) | Checklist done | In progress (PR 1) |
+| M2-8 | Playwright tests; GitHub Actions CI | Green CI | In progress (PR 1) |
+| M2-9 | Interactive county map: click or keyboard to drill into a county; year and measure filters in URL params; table alternative | Map | In progress (PR 1; pulled forward from M4-1 / V14) |
+
+## M3 Launch
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Planned |
+| M3-2 | Connect repo to Cloudflare Pages; preview deploys on PRs | Live `*.pages.dev` URL | Planned (needs M3-1) |
+| M3-3 | Write-up and post drafts (Mike posts) | Drafts | Planned |
+
+## M4 v1.1
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M4-1 | V11-V13: composites, condition heat map, hospital context | Features | Planned |
+| M4-2 | V14 county map with ER / PQI toggle | Feature | In progress (moved into PR 1 as M2-9) |
+
+## M5 v1.2
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M5-1 | Collect HRSA, health center, CDC PLACES data (after Mike's OK on sources) | Data files | Planned |
+| M5-2 | V15 and the "where to go instead" guide, with clinical review | Features | Planned |
+
+## M6 Later
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M6-1 | Inpatient context, financials | Features | Planned |
+| M6-2 | Yearly refresh runbook and reminder for the 2026 data | Runbook | Planned |
+
+## Audit findings
+
+| ID | Finding | Status |
+|---|---|---|
+| A-1 | PQI rows marked suppressed (code 1) still print a rate in 18 Bay Area cells (mostly PQI #15). The atlas treats them as suppressed. Ask HCAI or document as a known quirk. | Done in pipeline (PR 1); follow-up planned |
+| A-2 | Bay Area 2025 payer file totals 244 fewer ER visits than the sex file, with no suppressed Bay Area payer cells. Totals use the sex file. | Documented (PR 1); root cause planned |
+| A-3 | No DOF E-2 file for 2008-2009, so ED rates start in 2010. | Documented (PR 1); add the 2000-2010 E-2 file later if wanted |
+| A-4 | PQI labels change wording in 2016; the ED sex file has two "unknown" labels. Pipeline matches on codes and counts both. | Done (PR 1) |
+| A-5 | Map hit area for San Francisco is small on phones. The county picker and the table give 44px targets for every county. | Done (PR 1) |
