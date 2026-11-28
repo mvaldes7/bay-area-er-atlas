@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
+.env*
+.DS_Store
+# Large raw downloads stay out of the repo; see docs/data-sources.md
+data/raw-full/

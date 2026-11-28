@@ -1,0 +1,41 @@
+# How the SQL Server scripts map to the JSON
+
+The site never talks to a database. SQL Server is the analysis layer on Mike's machine; the TypeScript pipeline (`scripts/pipeline/`) computes the same numbers straight from the CSVs so CI can rebuild them. Use the SQL to check the JSON in SSMS.
+
+## Run the SQL
+
+1. `sql/01_create_tables.sql`: creates the `HcaiBayArea` database tables and `dbo.fn_payer_group`.
+2. `sql/02_load_data.sql`: `BULK INSERT` (SQL Server 2017 or later, `FORMAT = 'CSV'`) or the SSMS Import Wizard, then staging to typed tables. Point the file paths at `data/raw/`.
+3. `sql/03_analysis_queries.sql`: Researcher's eight starter queries (Bay Area and statewide summaries).
+4. `sql/04_atlas_measures.sql`: the atlas measures by county and year, one query per measure.
+
+## Measure map
+
+| `atlas.json` measure | Unit | Pipeline function | SQL |
+|---|---|---|---|
+| `ed_rate` | per 1,000 residents | `buildEdRate` | `04` A1 (all years); `03` Q1 (2025) and Q2 (Bay Area and California trend) |
+| `ama_rate` | per 1,000 ER encounters | `buildAmaRate` | `04` A2; `03` Q5 (2025) |
+| `medi_cal_share` | % of ER visits | `buildMediCalShare` | `04` A3; `03` Q3 (2025, by payer group) and Q4 (Bay Area trend) |
+| `pqi_90` | per 100,000 adults | `buildPqi(…, "90")` | `04` A4; `03` Q8 (2024) |
+| `pqi_15` | per 100,000 adults 18 to 39 | `buildPqi(…, "15")` | `04` A4 |
+
+## JSON shape
+
+`values[measure][area][year]` is a cell:
+
+```json
+{ "value": 424.6, "numerator": 191824, "denominator": 451773 }
+{ "value": null, "numerator": null, "denominator": null, "suppressed": { "code": 1, "description": "Cell suppressed for small numbers" }, "era": "ICD-10" }
+```
+
+- `area` is a county slug, `bay-area` or `california` (PQI uses HCAI's `STATEWIDE` row; no Bay Area PQI total is published, so that cell is `missing: "not_published"`).
+- `suppressed` means HCAI hid the cell. `value` is then `null`, never `0`.
+- `denominatorSuppressedCells` counts suppressed cells left out of a share's denominator.
+- `era` marks ICD-9 (2015 and earlier) or ICD-10 (2016 on) for PQI.
+- Each measure in `measures[]` carries its `unit`, `denominator`, `scaleGroup` (`per1000`, `per100k`, `percent`), `breaks` and `preliminaryYears`.
+
+## Known differences to watch
+
+- `03` Q3 groups payers with `fn_payer_group`; the atlas uses only the stable `Medi-Cal` label, like Q4.
+- SQL `decimal(10,1)` and the pipeline's `Math.round(x * 10) / 10` both round halves up for positive numbers.
+- `03` Q8 does not null out suppressed PQI rows that still print a rate; `04` A4 and the pipeline do.

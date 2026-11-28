@@ -1,0 +1,6 @@
+---
+description: Team working rules for this repo
+alwaysApply: true
+---
+
+Read and follow AGENTS.md at the repo root before making changes. Key points: never merge; merge main into branches, never rebase or force-push; update ROADMAP.md for every feature, fix and audit finding; deploys, migrations and production changes need Mike's approval; free tiers only; no secrets; follow the data rules.

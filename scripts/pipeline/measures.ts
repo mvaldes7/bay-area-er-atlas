@@ -1,0 +1,451 @@
+import { parseCsvRecords, parseNumber } from "./csv";
+import {
+  BAY_AREA,
+  BAY_AREA_COUNTIES,
+  CALIFORNIA,
+  ICD_BREAK,
+  NON_RESIDENT_ED_COUNTIES,
+  POPULATION_VINTAGE_BREAK,
+  PRELIMINARY_YEARS,
+} from "./constants";
+import type { Atlas, Cell, MeasureMeta, SourceFile, Suppression } from "./types";
+
+export interface RawInputs {
+  edSex: string;
+  edPayer: string;
+  edDisposition: string;
+  pqi: string;
+  population: string;
+}
+
+export const round1 = (x: number): number => Math.round(x * 10) / 10;
+
+const BAY_NAMES = BAY_AREA_COUNTIES.map((c) => c.name);
+
+/** One parsed source cell: a count, or a suppressed placeholder. */
+interface SourceCell {
+  area: string;
+  year: number;
+  category: string;
+  count: number | null;
+  suppressed?: Suppression;
+}
+
+function readSuppression(rec: Record<string, string>): Suppression | undefined {
+  const code = parseNumber(rec["AnnotationCode"] ?? rec["__col4"]);
+  if (code === null) return undefined;
+  const description = (rec["AnnotationDesc"] ?? rec["__col5"] ?? "").trim();
+  return { code, description: description || "Cell suppressed" };
+}
+
+export function readEdCells(text: string, categoryKey: string): SourceCell[] {
+  return parseCsvRecords(text).map((rec) => {
+    const yearKey = "Service Year" in rec ? "Service Year" : "Service year";
+    const suppressed = readSuppression(rec);
+    const count = parseNumber(rec["Encounters"]);
+    return {
+      area: rec["Patient County"],
+      year: Number(rec[yearKey]),
+      category: rec[categoryKey],
+      // Architect rule: a suppressed cell is null with its code, never 0.
+      count: suppressed ? null : count,
+      ...(suppressed ? { suppressed } : {}),
+    };
+  });
+}
+
+export function readPopulation(text: string): Map<string, number> {
+  const map = new Map<string, number>();
+  for (const rec of parseCsvRecords(text)) {
+    const pop = parseNumber(rec["population"]);
+    if (pop !== null) map.set(`${rec["county"]}|${rec["year"]}`, pop);
+  }
+  return map;
+}
+
+function groupBy<T>(items: T[], key: (t: T) => string): Map<string, T[]> {
+  const m = new Map<string, T[]>();
+  for (const it of items) {
+    const k = key(it);
+    const arr = m.get(k);
+    if (arr) arr.push(it);
+    else m.set(k, [it]);
+  }
+  return m;
+}
+
+const yearsOf = (cells: { year: number }[]) =>
+  [...new Set(cells.map((c) => c.year))].filter(Number.isFinite).sort((a, b) => a - b);
+
+/**
+ * A share or rate whose numerator is one category and whose denominator is the
+ * sum of all visible categories (suppressed cells are excluded and counted).
+ */
+function categoryShare(
+  cells: SourceCell[],
+  isNumerator: (category: string) => boolean,
+  multiplier: number,
+): Cell {
+  const visible = cells.filter((c) => c.count !== null);
+  const denominator = visible.reduce((s, c) => s + (c.count as number), 0);
+  const suppressedCount = cells.filter((c) => c.suppressed).length;
+  const numCells = cells.filter((c) => isNumerator(c.category));
+  const extra = suppressedCount > 0 ? { denominatorSuppressedCells: suppressedCount } : {};
+  if (cells.length === 0) return { value: null, numerator: null, denominator: null, missing: "no_data" };
+  if (numCells.length === 0) {
+    return { value: null, numerator: null, denominator, missing: "no_data", ...extra };
+  }
+  const suppressedNum = numCells.find((c) => c.suppressed);
+  if (suppressedNum) {
+    return { value: null, numerator: null, denominator, suppressed: suppressedNum.suppressed, ...extra };
+  }
+  const numerator = numCells.reduce((s, c) => s + (c.count as number), 0);
+  return {
+    value: denominator > 0 ? round1((numerator * multiplier) / denominator) : null,
+    numerator,
+    denominator,
+    ...extra,
+  };
+}
+
+/** Sum cells for an aggregate area (Bay Area or California) before dividing. */
+function aggregateShare(
+  byArea: Map<string, SourceCell[]>,
+  areas: string[],
+  year: number,
+  isNumerator: (category: string) => boolean,
+  multiplier: number,
+): Cell {
+  const cells = areas.flatMap((a) => (byArea.get(`${a}|${year}`) ?? []));
+  // For aggregates, a suppressed numerator cell in one county is skipped (it
+  // is small by definition) and reported, rather than nulling the whole region.
+  const visibleNum = cells.filter((c) => isNumerator(c.category) && c.count !== null);
+  const visible = cells.filter((c) => c.count !== null);
+  const suppressedCount = cells.filter((c) => c.suppressed).length;
+  if (visible.length === 0) return { value: null, numerator: null, denominator: null, missing: "no_data" };
+  const numerator = visibleNum.reduce((s, c) => s + (c.count as number), 0);
+  const denominator = visible.reduce((s, c) => s + (c.count as number), 0);
+  return {
+    value: round1((numerator * multiplier) / denominator),
+    numerator,
+    denominator,
+    ...(suppressedCount > 0 ? { denominatorSuppressedCells: suppressedCount } : {}),
+  };
+}
+
+function californiaResidentAreas(cells: SourceCell[]): string[] {
+  return [...new Set(cells.map((c) => c.area))]
+    .filter((a) => !NON_RESIDENT_ED_COUNTIES.has(a))
+    .sort();
+}
+
+type Values = Record<string, Record<string, Cell>>;
+
+function emptyValues(): Values {
+  const v: Values = {};
+  for (const c of BAY_AREA_COUNTIES) v[c.slug] = {};
+  v[BAY_AREA.slug] = {};
+  v[CALIFORNIA.slug] = {};
+  return v;
+}
+
+/**
+ * The ED sex file is the source of visit totals because it has no suppressed
+ * cells. If HCAI ever suppresses or blanks a cell, totals would silently
+ * undercount, so stop the pipeline instead.
+ */
+export function assertNoSuppressedEdSexCells(cells: SourceCell[]): void {
+  const bad = cells.filter((c) => c.suppressed || c.count === null);
+  if (bad.length > 0) {
+    const sample = bad
+      .slice(0, 5)
+      .map((c) => `${c.area} ${c.year} ${c.category}${c.suppressed ? ` (code ${c.suppressed.code})` : " (blank)"}`)
+      .join("; ");
+    throw new Error(
+      `ED sex file has ${bad.length} suppressed or blank cell(s), so visit totals would undercount: ${sample}. ` +
+        "Update buildEdRate to handle suppression before rebuilding.",
+    );
+  }
+}
+
+/** ER treat-and-release visits per 1,000 residents (ED sex file + DOF E-2). */
+export function buildEdRate(edSexText: string, pop: Map<string, number>) {
+  const cells = readEdCells(edSexText, "Gender");
+  assertNoSuppressedEdSexCells(cells);
+  const byArea = groupBy(cells, (c) => `${c.area}|${c.year}`);
+  const years = yearsOf(cells).filter((y) => pop.has(`Alameda|${y}`));
+  const caAreas = californiaResidentAreas(cells);
+  const values = emptyValues();
+
+  const sumArea = (areas: string[], year: number) => {
+    const cs = areas.flatMap((a) => byArea.get(`${a}|${year}`) ?? []);
+    const suppressed = cs.find((c) => c.suppressed)?.suppressed;
+    return { total: cs.reduce((s, c) => s + (c.count ?? 0), 0), suppressed, n: cs.length };
+  };
+
+  for (const year of years) {
+    for (const county of BAY_AREA_COUNTIES) {
+      const { total, suppressed, n } = sumArea([county.name], year);
+      const population = pop.get(`${county.name}|${year}`) ?? null;
+      let cell: Cell;
+      if (n === 0) cell = { value: null, numerator: null, denominator: population, missing: "no_data" };
+      else if (suppressed) cell = { value: null, numerator: null, denominator: population, suppressed };
+      else if (population === null) cell = { value: null, numerator: total, denominator: null, missing: "no_population" };
+      else cell = { value: round1((total * 1000) / population), numerator: total, denominator: population };
+      values[county.slug][String(year)] = cell;
+    }
+    const ba = sumArea(BAY_NAMES, year);
+    const baPop = BAY_NAMES.reduce((s, n) => s + (pop.get(`${n}|${year}`) ?? 0), 0);
+    values[BAY_AREA.slug][String(year)] = {
+      value: round1((ba.total * 1000) / baPop),
+      numerator: ba.total,
+      denominator: baPop,
+    };
+    const ca = sumArea(caAreas, year);
+    const caPop = pop.get(`California|${year}`) ?? null;
+    values[CALIFORNIA.slug][String(year)] =
+      caPop === null
+        ? { value: null, numerator: ca.total, denominator: null, missing: "no_population" }
+        : { value: round1((ca.total * 1000) / caPop), numerator: ca.total, denominator: caPop };
+  }
+  const allYears = yearsOf(cells);
+  return { values, years, droppedYears: allYears.filter((y) => !years.includes(y)) };
+}
+
+function buildCategoryMeasure(
+  text: string,
+  categoryKey: string,
+  isNumerator: (category: string) => boolean,
+  multiplier: number,
+) {
+  const cells = readEdCells(text, categoryKey);
+  const byArea = groupBy(cells, (c) => `${c.area}|${c.year}`);
+  const years = yearsOf(cells);
+  const caAreas = californiaResidentAreas(cells);
+  const values = emptyValues();
+  for (const year of years) {
+    for (const county of BAY_AREA_COUNTIES) {
+      values[county.slug][String(year)] = categoryShare(
+        byArea.get(`${county.name}|${year}`) ?? [],
+        isNumerator,
+        multiplier,
+      );
+    }
+    values[BAY_AREA.slug][String(year)] = aggregateShare(byArea, BAY_NAMES, year, isNumerator, multiplier);
+    values[CALIFORNIA.slug][String(year)] = aggregateShare(byArea, caAreas, year, isNumerator, multiplier);
+  }
+  const suppressedBay = cells.filter((c) => c.suppressed && BAY_NAMES.includes(c.area)).length;
+  return { values, years, suppressedBay };
+}
+
+/** Left against medical advice per 1,000 ER encounters (ED disposition file). */
+export const buildAmaRate = (text: string) =>
+  buildCategoryMeasure(text, "Disposition", (c) => c === "Left Against Medical Advice", 1000);
+
+/** Medi-Cal share of ER visits with a visible payer (ED expected payer file). */
+export const buildMediCalShare = (text: string) =>
+  buildCategoryMeasure(text, "Expected Payer", (c) => c === "Medi-Cal", 100);
+
+/** Preventable hospitalizations, risk-adjusted rate per 100,000 (PQI file). */
+export function buildPqi(text: string, pqiCode: string) {
+  const recs = parseCsvRecords(text).filter((r) => r["PQI"] === pqiCode);
+  const years = [...new Set(recs.map((r) => Number(r["Year"])))].sort((a, b) => a - b);
+  const byKey = new Map(recs.map((r) => [`${r["County"]}|${r["Year"]}`, r]));
+  const values = emptyValues();
+  let suppressedWithPublishedRate = 0;
+  let suppressedWithPublishedRateStatewide = 0;
+
+  const toCell = (r: Record<string, string> | undefined, year: number): Cell => {
+    const era = year <= ICD_BREAK ? "ICD-9" : "ICD-10";
+    const sfx = era === "ICD-9" ? "ICD9" : "ICD10";
+    if (!r) return { value: null, numerator: null, denominator: null, missing: "no_data", era };
+    const suppressed = readSuppression(r);
+    if (suppressed) {
+      if (parseNumber(r[`RiskAdjRate_${sfx}`]) !== null) {
+        if (r["County"] === "STATEWIDE") suppressedWithPublishedRateStatewide++;
+        else suppressedWithPublishedRate++;
+      }
+      return { value: null, numerator: null, denominator: null, suppressed, era };
+    }
+    const rate = parseNumber(r[`RiskAdjRate_${sfx}`]);
+    return {
+      value: rate === null ? null : round1(rate),
+      numerator: parseNumber(r[`Count_${sfx}`]),
+      denominator: parseNumber(r[`Population_${sfx}`]),
+      ...(rate === null ? { missing: "no_data" as const } : {}),
+      era,
+    };
+  };
+
+  for (const year of years) {
+    for (const county of BAY_AREA_COUNTIES) {
+      values[county.slug][String(year)] = toCell(byKey.get(`${county.name}|${year}`), year);
+    }
+    values[BAY_AREA.slug][String(year)] = {
+      value: null,
+      numerator: null,
+      denominator: null,
+      missing: "not_published",
+      era: year <= ICD_BREAK ? "ICD-9" : "ICD-10",
+    };
+    values[CALIFORNIA.slug][String(year)] = toCell(byKey.get(`STATEWIDE|${year}`), year);
+  }
+  const description = recs.find((r) => Number(r["Year"]) === years[years.length - 1])?.["PQIDescription"] ?? "";
+  return { values, years, suppressedWithPublishedRate, suppressedWithPublishedRateStatewide, description };
+}
+
+const ED_COMPARISON = [
+  { id: BAY_AREA.slug, label: "Bay Area" },
+  { id: CALIFORNIA.slug, label: "California" },
+];
+const PQI_COMPARISON = [{ id: CALIFORNIA.slug, label: "California (statewide)" }];
+
+const SAME_HOSPITAL_NOTE =
+  "Counts ER visits by where patients live. Visits that ended in an admission to the same hospital are not included.";
+const PRELIM_NOTE = "2025 HCAI data and the 2025 population estimate are preliminary.";
+
+function payerGapIssue(edValues: Values, payerValues: Values, year: number): string {
+  const sexTotal = edValues[BAY_AREA.slug][String(year)]?.numerator ?? 0;
+  const payerTotal = payerValues[BAY_AREA.slug][String(year)]?.denominator ?? 0;
+  const gap = sexTotal - payerTotal;
+  return `In ${year}, the Bay Area payer file totals ${gap.toLocaleString("en-US")} fewer ER visits than the sex file (${payerTotal.toLocaleString("en-US")} vs ${sexTotal.toLocaleString("en-US")}), with no suppressed Bay Area payer cells to explain it. Visit totals use the sex file; payer shares use the payer file's own total.`;
+}
+
+export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
+  const pop = readPopulation(inputs.population);
+  const ed = buildEdRate(inputs.edSex, pop);
+  const ama = buildAmaRate(inputs.edDisposition);
+  const medi = buildMediCalShare(inputs.edPayer);
+  const pqi90 = buildPqi(inputs.pqi, "90");
+  const pqi15 = buildPqi(inputs.pqi, "15");
+
+  const last = (ys: number[]) => ys[ys.length - 1];
+  const popBreak = { after: POPULATION_VINTAGE_BREAK, label: "Population estimates change vintage (2019 to 2020)" };
+  const icdBreak = { after: ICD_BREAK, label: "Coding changes from ICD-9 to ICD-10 (2015 to 2016)" };
+
+  const measures: MeasureMeta[] = [
+    {
+      id: "ed_rate",
+      label: "ER treat-and-release visits per 1,000 residents",
+      shortLabel: "ER visits",
+      unit: "per 1,000 residents",
+      denominator: "County residents, DOF E-2 July 1 estimate of the same year",
+      scaleGroup: "per1000",
+      years: ed.years,
+      defaultYear: last(ed.years),
+      breaks: [popBreak],
+      preliminaryYears: PRELIMINARY_YEARS,
+      comparison: ED_COMPARISON,
+      source: "HCAI ED characteristics by patient county (sex file) and California DOF E-2",
+      sqlQuery: "sql/03_analysis_queries.sql Q1 and Q2; sql/04_atlas_measures.sql A1",
+      notes: [SAME_HOSPITAL_NOTE, PRELIM_NOTE],
+      higherIs: "More ER visits per resident",
+    },
+    {
+      id: "ama_rate",
+      label: "Left against medical advice per 1,000 ER encounters",
+      shortLabel: "Left against advice",
+      unit: "per 1,000 ER encounters",
+      denominator: "ER encounters by county residents with a visible disposition (not residents)",
+      scaleGroup: "per1000",
+      years: ama.years,
+      defaultYear: last(ama.years),
+      breaks: [],
+      preliminaryYears: PRELIMINARY_YEARS,
+      comparison: ED_COMPARISON,
+      source: "HCAI ED characteristics by patient county (disposition file)",
+      sqlQuery: "sql/03_analysis_queries.sql Q5; sql/04_atlas_measures.sql A2",
+      notes: [SAME_HOSPITAL_NOTE, "The data cannot say why people leave. There is no public wait-time data.", PRELIM_NOTE],
+      higherIs: "More patients leaving before treatment ends",
+    },
+    {
+      id: "medi_cal_share",
+      label: "Medi-Cal share of ER visits",
+      shortLabel: "Medi-Cal share",
+      unit: "% of ER visits",
+      denominator: "ER visits by county residents with a visible expected payer",
+      scaleGroup: "percent",
+      years: medi.years,
+      defaultYear: last(medi.years),
+      breaks: [],
+      preliminaryYears: PRELIMINARY_YEARS,
+      comparison: ED_COMPARISON,
+      source: "HCAI ED characteristics by patient county (expected payer file)",
+      sqlQuery: "sql/03_analysis_queries.sql Q3 and Q4; sql/04_atlas_measures.sql A3",
+      notes: [
+        SAME_HOSPITAL_NOTE,
+        "Payer is recorded at the visit. It is not a measure of coverage or access. Medi-Cal coverage expanded in 2014.",
+        PRELIM_NOTE,
+      ],
+      higherIs: "A larger share of visits paid by Medi-Cal",
+    },
+    {
+      id: "pqi_90",
+      label: "Preventable hospitalizations per 100,000 adults (risk-adjusted)",
+      shortLabel: "Preventable hospitalizations",
+      unit: "per 100,000 adults",
+      denominator: "Adults 18 and over at risk (AHRQ PQI population), not total residents",
+      scaleGroup: "per100k",
+      years: pqi90.years,
+      defaultYear: last(pqi90.years),
+      breaks: [icdBreak],
+      preliminaryYears: [],
+      comparison: PQI_COMPARISON,
+      source: "HCAI rates of preventable hospitalizations by county (PQI #90 overall composite)",
+      sqlQuery: "sql/03_analysis_queries.sql Q8; sql/04_atlas_measures.sql A4",
+      notes: [
+        "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change.",
+        "No Bay Area total is published for risk-adjusted rates, so the comparison is statewide.",
+      ],
+      higherIs: "More admissions that good outpatient care can often prevent",
+    },
+    {
+      id: "pqi_15",
+      label: "Asthma admissions in adults 18 to 39 per 100,000 (risk-adjusted)",
+      shortLabel: "Asthma admissions, 18 to 39",
+      unit: "per 100,000 adults 18 to 39",
+      denominator: "Adults 18 to 39 (AHRQ PQI #15 population), not total residents",
+      scaleGroup: "per100k",
+      years: pqi15.years,
+      defaultYear: last(pqi15.years),
+      breaks: [icdBreak],
+      preliminaryYears: [],
+      comparison: PQI_COMPARISON,
+      source: "HCAI rates of preventable hospitalizations by county (PQI #15)",
+      sqlQuery: "sql/04_atlas_measures.sql A4 (PqiCode = '15')",
+      notes: [
+        "Small counties often have too few cases to publish. Those cells are shown as suppressed.",
+        "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change.",
+      ],
+      higherIs: "More preventable asthma admissions in young adults",
+    },
+  ];
+
+  const dataIssues = [
+    `ED visit rates start in ${ed.years[0]}: the ED files go back to ${ed.droppedYears.join(" and ")}, but no DOF E-2 population file for those years is in the repo, so they are left out.`,
+    `PQI rows marked suppressed (annotation code 1) still print a risk-adjusted rate in ${pqi15.suppressedWithPublishedRate + pqi90.suppressedWithPublishedRate} Bay Area county cells (PQI #15: ${pqi15.suppressedWithPublishedRate}, PQI #90: ${pqi90.suppressedWithPublishedRate}) and ${pqi15.suppressedWithPublishedRateStatewide + pqi90.suppressedWithPublishedRateStatewide} statewide cells. Following the data rules, the atlas treats them as suppressed and shows no value.`,
+    `${ama.suppressedBay} Bay Area disposition cells and ${medi.suppressedBay} Bay Area payer cells are suppressed. They are left out of the denominators and counted on each value.`,
+    payerGapIssue(ed.values, medi.values, last(ed.years)),
+    "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
+    "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals.",
+  ];
+
+  const values: Atlas["values"] = {
+    ed_rate: ed.values,
+    ama_rate: ama.values,
+    medi_cal_share: medi.values,
+    pqi_90: pqi90.values,
+    pqi_15: pqi15.values,
+  };
+
+  return {
+    schemaVersion: 1,
+    title: "Bay Area ER Atlas",
+    counties: BAY_AREA_COUNTIES,
+    aggregates: [BAY_AREA, CALIFORNIA],
+    measures,
+    values,
+    sources,
+    dataIssues,
+  };
+}

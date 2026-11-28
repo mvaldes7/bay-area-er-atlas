@@ -1,0 +1,157 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { AtlasExplorer } from "@/components/AtlasExplorer";
+import { type Atlas, formatValue, getCell, getMeasure } from "@/lib/atlas";
+import { type CountyFeature, projectCounties } from "@/lib/geo";
+
+// Read the pipeline output at build time. The page is prerendered to static HTML.
+const readData = (name: string) => JSON.parse(readFileSync(join(process.cwd(), "public", "data", name), "utf8"));
+const atlas = readData("atlas.json") as Atlas;
+const map = projectCounties((readData("counties.geojson") as { features: CountyFeature[] }).features, 640);
+
+export default function Home() {
+  const ed = getMeasure(atlas, "ed_rate");
+  const year = ed.defaultYear;
+  const v = (area: string) => getCell(atlas, ed.id, area, year)?.value ?? null;
+  const solano = v("solano");
+  const sf = v("san-francisco");
+  const ratio = solano !== null && sf !== null ? solano / sf : null;
+  const firstYear = ed.years[0];
+  const bayNow = v("bay-area") ?? 0;
+  // Only compare within the current population vintage (after the 2019/20 break).
+  const vintageBreak = ed.breaks[ed.breaks.length - 1]?.after ?? firstYear - 1;
+  const vintageYears = ed.years.filter((y) => y > vintageBreak);
+  const low = Math.min(...vintageYears.map((y) => getCell(atlas, ed.id, "bay-area", y)?.value ?? Infinity));
+  const lowYear = vintageYears.find((y) => getCell(atlas, ed.id, "bay-area", y)?.value === low);
+  const isVintageHigh = vintageYears.every((y) => (getCell(atlas, ed.id, "bay-area", y)?.value ?? 0) <= bayNow);
+
+  return (
+    <main id="main">
+      <header className="hero">
+        <p className="eyebrow">Bay Area ER Atlas</p>
+        <h1>Is my county&rsquo;s ER use unusual, and why?</h1>
+        <p className="lede">
+          In {year}, Solano residents made <strong className="tabular">{formatValue(solano, ed)}</strong> ER
+          treat-and-release visits per 1,000 people. San Francisco residents made{" "}
+          <strong className="tabular">{formatValue(sf, ed)}</strong>. That is{" "}
+          {ratio ? `${ratio.toFixed(1)} times` : "far"} as many. Same region, very different patterns.
+        </p>
+      </header>
+
+      <section className="hook" aria-labelledby="hook-title">
+        <h2 id="hook-title" className="sr-only">
+          Solano and San Francisco compared
+        </h2>
+        <div className="hook-grid">
+          <div className="stat stat-hi">
+            <p className="stat-label">Solano</p>
+            <p className="stat-value tabular" data-testid="hook-solano">
+              {formatValue(solano, ed)}
+            </p>
+            <p className="stat-unit">ER visits per 1,000 residents, {year}</p>
+          </div>
+          <div className="stat stat-lo">
+            <p className="stat-label">San Francisco</p>
+            <p className="stat-value tabular" data-testid="hook-sf">
+              {formatValue(sf, ed)}
+            </p>
+            <p className="stat-unit">ER visits per 1,000 residents, {year}</p>
+          </div>
+          <div className="stat">
+            <p className="stat-label">Bay Area</p>
+            <p className="stat-value tabular">{formatValue(v("bay-area"), ed)}</p>
+            <p className="stat-unit">
+              {isVintageHigh ? `Highest of ${vintageYears[0]} to ${year} (same population estimates); ` : ""}
+              low of {formatValue(low, ed)} in {lowYear}
+            </p>
+          </div>
+          <div className="stat">
+            <p className="stat-label">California</p>
+            <p className="stat-value tabular">{formatValue(v("california"), ed)}</p>
+            <p className="stat-unit">All California residents</p>
+          </div>
+        </div>
+        <p className="fine">
+          {year} data and population estimates are preliminary. These counts leave out ER visits that ended in an
+          admission to the same hospital. <a href="#limits">What this data cannot tell you</a>
+        </p>
+      </section>
+
+      <section className="why" aria-labelledby="why-title">
+        <h2 id="why-title">Why might it differ?</h2>
+        <p>
+          Public data shows signals, not reasons for any one visit. Use the measures below to look for patterns: who
+          pays for ER care (Medi-Cal share), how often patients leave before treatment ends, and how many hospital
+          admissions good outpatient care can often prevent. Each measure keeps its own unit, so per-1,000 and
+          per-100,000 numbers are never drawn on the same axis or color scale.
+        </p>
+      </section>
+
+      <AtlasExplorer atlas={atlas} map={map} />
+
+      <section id="limits" className="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">What this data cannot tell you</h2>
+        <ul>
+          <li>
+            <strong>Same-hospital admissions are not in the county ER counts.</strong> The county files count
+            treat-and-release visits (plus transfers out). Visits that ended in an admission to the same hospital are
+            only in hospital-level files, so these rates understate total ER use.
+          </li>
+          <li>
+            <strong>There is no public ER wait-time data.</strong> No public table of wait, door-to-provider, or
+            boarding times exists, so this page cannot say whether crowding explains anything, including why people
+            leave.
+          </li>
+          <li>
+            <strong>Small numbers are hidden.</strong> HCAI suppresses small cells to protect privacy. They show as
+            &ldquo;Suppressed&rdquo; here, never as zero.
+          </li>
+          <li>
+            <strong>2025 is preliminary.</strong> Both the 2025 HCAI files and the 2025 population estimate may be
+            revised.
+          </li>
+          <li>
+            <strong>Trend breaks.</strong> Population estimates change vintage between 2019 and 2020. Preventable
+            hospitalization coding changes from ICD-9 to ICD-10 between 2015 and 2016. Charts break the line at both.
+          </li>
+          <li>
+            <strong>Preventable hospitalizations are admissions, not ER visits,</strong> and use adults at risk as the
+            denominator, not total residents.
+          </li>
+          <li>This page does not give medical advice. In an emergency, call 911.</li>
+        </ul>
+      </section>
+
+      <section className="notes-section" aria-labelledby="notes-title">
+        <h2 id="notes-title">Data notes</h2>
+        <ul>
+          {atlas.dataIssues.map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="footer">
+        <h2>Sources</h2>
+        <ul>
+          <li>
+            California Department of Health Care Access and Information (HCAI), via the{" "}
+            <a href="https://data.chhs.ca.gov/">California Health and Human Services Open Data Portal</a>: ED
+            characteristics by patient county; rates of preventable hospitalizations by county.
+          </li>
+          <li>
+            California Department of Finance, <a href="https://dof.ca.gov/forecasting/demographics/estimates/E-2/">E-2 county population estimates</a>.
+          </li>
+          <li>
+            County boundaries: U.S. Census Bureau, 2023 cartographic boundary file (1:500,000), public domain,
+            simplified.
+          </li>
+        </ul>
+        <p className="fine">
+          Download the data behind this page: <a href="data/atlas.json">atlas.json</a> and{" "}
+          <a href="data/counties.geojson">counties.geojson</a>.
+        </p>
+      </footer>
+    </main>
+  );
+}

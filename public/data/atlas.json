@@ -1,0 +1,6137 @@
+{
+ "schemaVersion": 1,
+ "title": "Bay Area ER Atlas",
+ "counties": [
+  {
+   "slug": "alameda",
+   "name": "Alameda",
+   "geoid": "06001"
+  },
+  {
+   "slug": "contra-costa",
+   "name": "Contra Costa",
+   "geoid": "06013"
+  },
+  {
+   "slug": "marin",
+   "name": "Marin",
+   "geoid": "06041"
+  },
+  {
+   "slug": "napa",
+   "name": "Napa",
+   "geoid": "06055"
+  },
+  {
+   "slug": "san-francisco",
+   "name": "San Francisco",
+   "geoid": "06075"
+  },
+  {
+   "slug": "san-mateo",
+   "name": "San Mateo",
+   "geoid": "06081"
+  },
+  {
+   "slug": "santa-clara",
+   "name": "Santa Clara",
+   "geoid": "06085"
+  },
+  {
+   "slug": "solano",
+   "name": "Solano",
+   "geoid": "06095"
+  },
+  {
+   "slug": "sonoma",
+   "name": "Sonoma",
+   "geoid": "06097"
+  }
+ ],
+ "aggregates": [
+  {
+   "slug": "bay-area",
+   "name": "Bay Area (9 counties)"
+  },
+  {
+   "slug": "california",
+   "name": "California"
+  }
+ ],
+ "measures": [
+  {
+   "id": "ed_rate",
+   "label": "ER treat-and-release visits per 1,000 residents",
+   "shortLabel": "ER visits",
+   "unit": "per 1,000 residents",
+   "denominator": "County residents, DOF E-2 July 1 estimate of the same year",
+   "scaleGroup": "per1000",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "defaultYear": 2025,
+   "breaks": [
+    {
+     "after": 2019,
+     "label": "Population estimates change vintage (2019 to 2020)"
+    }
+   ],
+   "preliminaryYears": [
+    2025
+   ],
+   "comparison": [
+    {
+     "id": "bay-area",
+     "label": "Bay Area"
+    },
+    {
+     "id": "california",
+     "label": "California"
+    }
+   ],
+   "source": "HCAI ED characteristics by patient county (sex file) and California DOF E-2",
+   "sqlQuery": "sql/03_analysis_queries.sql Q1 and Q2; sql/04_atlas_measures.sql A1",
+   "notes": [
+    "Counts ER visits by where patients live. Visits that ended in an admission to the same hospital are not included.",
+    "2025 HCAI data and the 2025 population estimate are preliminary."
+   ],
+   "higherIs": "More ER visits per resident"
+  },
+  {
+   "id": "ama_rate",
+   "label": "Left against medical advice per 1,000 ER encounters",
+   "shortLabel": "Left against advice",
+   "unit": "per 1,000 ER encounters",
+   "denominator": "ER encounters by county residents with a visible disposition (not residents)",
+   "scaleGroup": "per1000",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "defaultYear": 2025,
+   "breaks": [],
+   "preliminaryYears": [
+    2025
+   ],
+   "comparison": [
+    {
+     "id": "bay-area",
+     "label": "Bay Area"
+    },
+    {
+     "id": "california",
+     "label": "California"
+    }
+   ],
+   "source": "HCAI ED characteristics by patient county (disposition file)",
+   "sqlQuery": "sql/03_analysis_queries.sql Q5; sql/04_atlas_measures.sql A2",
+   "notes": [
+    "Counts ER visits by where patients live. Visits that ended in an admission to the same hospital are not included.",
+    "The data cannot say why people leave. There is no public wait-time data.",
+    "2025 HCAI data and the 2025 population estimate are preliminary."
+   ],
+   "higherIs": "More patients leaving before treatment ends"
+  },
+  {
+   "id": "medi_cal_share",
+   "label": "Medi-Cal share of ER visits",
+   "shortLabel": "Medi-Cal share",
+   "unit": "% of ER visits",
+   "denominator": "ER visits by county residents with a visible expected payer",
+   "scaleGroup": "percent",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "defaultYear": 2025,
+   "breaks": [],
+   "preliminaryYears": [
+    2025
+   ],
+   "comparison": [
+    {
+     "id": "bay-area",
+     "label": "Bay Area"
+    },
+    {
+     "id": "california",
+     "label": "California"
+    }
+   ],
+   "source": "HCAI ED characteristics by patient county (expected payer file)",
+   "sqlQuery": "sql/03_analysis_queries.sql Q3 and Q4; sql/04_atlas_measures.sql A3",
+   "notes": [
+    "Counts ER visits by where patients live. Visits that ended in an admission to the same hospital are not included.",
+    "Payer is recorded at the visit. It is not a measure of coverage or access. Medi-Cal coverage expanded in 2014.",
+    "2025 HCAI data and the 2025 population estimate are preliminary."
+   ],
+   "higherIs": "A larger share of visits paid by Medi-Cal"
+  },
+  {
+   "id": "pqi_90",
+   "label": "Preventable hospitalizations per 100,000 adults (risk-adjusted)",
+   "shortLabel": "Preventable hospitalizations",
+   "unit": "per 100,000 adults",
+   "denominator": "Adults 18 and over at risk (AHRQ PQI population), not total residents",
+   "scaleGroup": "per100k",
+   "years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "defaultYear": 2024,
+   "breaks": [
+    {
+     "after": 2015,
+     "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)"
+    }
+   ],
+   "preliminaryYears": [],
+   "comparison": [
+    {
+     "id": "california",
+     "label": "California (statewide)"
+    }
+   ],
+   "source": "HCAI rates of preventable hospitalizations by county (PQI #90 overall composite)",
+   "sqlQuery": "sql/03_analysis_queries.sql Q8; sql/04_atlas_measures.sql A4",
+   "notes": [
+    "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change.",
+    "No Bay Area total is published for risk-adjusted rates, so the comparison is statewide."
+   ],
+   "higherIs": "More admissions that good outpatient care can often prevent"
+  },
+  {
+   "id": "pqi_15",
+   "label": "Asthma admissions in adults 18 to 39 per 100,000 (risk-adjusted)",
+   "shortLabel": "Asthma admissions, 18 to 39",
+   "unit": "per 100,000 adults 18 to 39",
+   "denominator": "Adults 18 to 39 (AHRQ PQI #15 population), not total residents",
+   "scaleGroup": "per100k",
+   "years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "defaultYear": 2024,
+   "breaks": [
+    {
+     "after": 2015,
+     "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)"
+    }
+   ],
+   "preliminaryYears": [],
+   "comparison": [
+    {
+     "id": "california",
+     "label": "California (statewide)"
+    }
+   ],
+   "source": "HCAI rates of preventable hospitalizations by county (PQI #15)",
+   "sqlQuery": "sql/04_atlas_measures.sql A4 (PqiCode = '15')",
+   "notes": [
+    "Small counties often have too few cases to publish. Those cells are shown as suppressed.",
+    "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change."
+   ],
+   "higherIs": "More preventable asthma admissions in young adults"
+  }
+ ],
+ "values": {
+  "ed_rate": {
+   "alameda": {
+    "2010": {
+     "value": 284.1,
+     "numerator": 430887,
+     "denominator": 1516617
+    },
+    "2011": {
+     "value": 286.3,
+     "numerator": 439736,
+     "denominator": 1535986
+    },
+    "2012": {
+     "value": 287.4,
+     "numerator": 448518,
+     "denominator": 1560713
+    },
+    "2013": {
+     "value": 287.4,
+     "numerator": 455296,
+     "denominator": 1584064
+    },
+    "2014": {
+     "value": 290.7,
+     "numerator": 467554,
+     "denominator": 1608614
+    },
+    "2015": {
+     "value": 301.3,
+     "numerator": 491222,
+     "denominator": 1630159
+    },
+    "2016": {
+     "value": 300.2,
+     "numerator": 494494,
+     "denominator": 1647332
+    },
+    "2017": {
+     "value": 294.1,
+     "numerator": 488051,
+     "denominator": 1659750
+    },
+    "2018": {
+     "value": 287,
+     "numerator": 479207,
+     "denominator": 1669659
+    },
+    "2019": {
+     "value": 280.8,
+     "numerator": 471514,
+     "denominator": 1678926
+    },
+    "2020": {
+     "value": 215.3,
+     "numerator": 362474,
+     "denominator": 1683829
+    },
+    "2021": {
+     "value": 233.4,
+     "numerator": 387744,
+     "denominator": 1661283
+    },
+    "2022": {
+     "value": 267.9,
+     "numerator": 442488,
+     "denominator": 1651884
+    },
+    "2023": {
+     "value": 288.7,
+     "numerator": 477420,
+     "denominator": 1653486
+    },
+    "2024": {
+     "value": 297.9,
+     "numerator": 494536,
+     "denominator": 1659982
+    },
+    "2025": {
+     "value": 302.7,
+     "numerator": 503008,
+     "denominator": 1661903
+    }
+   },
+   "contra-costa": {
+    "2010": {
+     "value": 308,
+     "numerator": 324362,
+     "denominator": 1053028
+    },
+    "2011": {
+     "value": 311.2,
+     "numerator": 332452,
+     "denominator": 1068330
+    },
+    "2012": {
+     "value": 333.7,
+     "numerator": 361247,
+     "denominator": 1082513
+    },
+    "2013": {
+     "value": 319.7,
+     "numerator": 351142,
+     "denominator": 1098192
+    },
+    "2014": {
+     "value": 327.9,
+     "numerator": 364875,
+     "denominator": 1112733
+    },
+    "2015": {
+     "value": 340.9,
+     "numerator": 384662,
+     "denominator": 1128317
+    },
+    "2016": {
+     "value": 339,
+     "numerator": 387009,
+     "denominator": 1141566
+    },
+    "2017": {
+     "value": 335.1,
+     "numerator": 385226,
+     "denominator": 1149457
+    },
+    "2018": {
+     "value": 326.7,
+     "numerator": 378374,
+     "denominator": 1158017
+    },
+    "2019": {
+     "value": 330.8,
+     "numerator": 384488,
+     "denominator": 1162287
+    },
+    "2020": {
+     "value": 250.2,
+     "numerator": 292371,
+     "denominator": 1168757
+    },
+    "2021": {
+     "value": 289.6,
+     "numerator": 337061,
+     "denominator": 1163725
+    },
+    "2022": {
+     "value": 338.8,
+     "numerator": 391871,
+     "denominator": 1156527
+    },
+    "2023": {
+     "value": 357.8,
+     "numerator": 413823,
+     "denominator": 1156722
+    },
+    "2024": {
+     "value": 371.9,
+     "numerator": 432262,
+     "denominator": 1162359
+    },
+    "2025": {
+     "value": 370.5,
+     "numerator": 430449,
+     "denominator": 1161921
+    }
+   },
+   "marin": {
+    "2010": {
+     "value": 236.4,
+     "numerator": 59758,
+     "denominator": 252750
+    },
+    "2011": {
+     "value": 234.7,
+     "numerator": 59938,
+     "denominator": 255411
+    },
+    "2012": {
+     "value": 235.1,
+     "numerator": 60527,
+     "denominator": 257455
+    },
+    "2013": {
+     "value": 243.5,
+     "numerator": 63460,
+     "denominator": 260645
+    },
+    "2014": {
+     "value": 239.6,
+     "numerator": 63091,
+     "denominator": 263335
+    },
+    "2015": {
+     "value": 249.9,
+     "numerator": 65959,
+     "denominator": 263964
+    },
+    "2016": {
+     "value": 247.5,
+     "numerator": 65622,
+     "denominator": 265181
+    },
+    "2017": {
+     "value": 246.4,
+     "numerator": 65229,
+     "denominator": 264753
+    },
+    "2018": {
+     "value": 243.2,
+     "numerator": 64432,
+     "denominator": 264944
+    },
+    "2019": {
+     "value": 254,
+     "numerator": 67034,
+     "denominator": 263917
+    },
+    "2020": {
+     "value": 198,
+     "numerator": 51683,
+     "denominator": 261046
+    },
+    "2021": {
+     "value": 233.8,
+     "numerator": 60267,
+     "denominator": 257810
+    },
+    "2022": {
+     "value": 264,
+     "numerator": 67382,
+     "denominator": 255199
+    },
+    "2023": {
+     "value": 286.6,
+     "numerator": 72823,
+     "denominator": 254119
+    },
+    "2024": {
+     "value": 297.4,
+     "numerator": 75428,
+     "denominator": 253637
+    },
+    "2025": {
+     "value": 305,
+     "numerator": 76944,
+     "denominator": 252239
+    }
+   },
+   "napa": {
+    "2010": {
+     "value": 265.9,
+     "numerator": 36309,
+     "denominator": 136568
+    },
+    "2011": {
+     "value": 269.6,
+     "numerator": 37066,
+     "denominator": 137468
+    },
+    "2012": {
+     "value": 273,
+     "numerator": 37907,
+     "denominator": 138859
+    },
+    "2013": {
+     "value": 280.2,
+     "numerator": 39047,
+     "denominator": 139378
+    },
+    "2014": {
+     "value": 288.3,
+     "numerator": 40500,
+     "denominator": 140461
+    },
+    "2015": {
+     "value": 312.4,
+     "numerator": 44041,
+     "denominator": 140955
+    },
+    "2016": {
+     "value": 303.4,
+     "numerator": 42809,
+     "denominator": 141089
+    },
+    "2017": {
+     "value": 305.8,
+     "numerator": 42900,
+     "denominator": 140299
+    },
+    "2018": {
+     "value": 305,
+     "numerator": 42572,
+     "denominator": 139558
+    },
+    "2019": {
+     "value": 307.5,
+     "numerator": 42726,
+     "denominator": 138965
+    },
+    "2020": {
+     "value": 245.4,
+     "numerator": 33861,
+     "denominator": 137957
+    },
+    "2021": {
+     "value": 271.4,
+     "numerator": 37157,
+     "denominator": 136897
+    },
+    "2022": {
+     "value": 311.6,
+     "numerator": 42278,
+     "denominator": 135688
+    },
+    "2023": {
+     "value": 332.9,
+     "numerator": 45088,
+     "denominator": 135449
+    },
+    "2024": {
+     "value": 341.2,
+     "numerator": 46347,
+     "denominator": 135817
+    },
+    "2025": {
+     "value": 341.8,
+     "numerator": 46627,
+     "denominator": 136411
+    }
+   },
+   "san-francisco": {
+    "2010": {
+     "value": 224.3,
+     "numerator": 181683,
+     "denominator": 809945
+    },
+    "2011": {
+     "value": 233.9,
+     "numerator": 191579,
+     "denominator": 819178
+    },
+    "2012": {
+     "value": 237.7,
+     "numerator": 197612,
+     "denominator": 831468
+    },
+    "2013": {
+     "value": 234.1,
+     "numerator": 196752,
+     "denominator": 840311
+    },
+    "2014": {
+     "value": 238.1,
+     "numerator": 201981,
+     "denominator": 848474
+    },
+    "2015": {
+     "value": 259.1,
+     "numerator": 222078,
+     "denominator": 857037
+    },
+    "2016": {
+     "value": 259.5,
+     "numerator": 224118,
+     "denominator": 863546
+    },
+    "2017": {
+     "value": 255.8,
+     "numerator": 222289,
+     "denominator": 868879
+    },
+    "2018": {
+     "value": 243.8,
+     "numerator": 212660,
+     "denominator": 872338
+    },
+    "2019": {
+     "value": 234.3,
+     "numerator": 204372,
+     "denominator": 872205
+    },
+    "2020": {
+     "value": 170.7,
+     "numerator": 148173,
+     "denominator": 867987
+    },
+    "2021": {
+     "value": 189.9,
+     "numerator": 158815,
+     "denominator": 836266
+    },
+    "2022": {
+     "value": 214.8,
+     "numerator": 179427,
+     "denominator": 835300
+    },
+    "2023": {
+     "value": 239.8,
+     "numerator": 200535,
+     "denominator": 836323
+    },
+    "2024": {
+     "value": 248.3,
+     "numerator": 208647,
+     "denominator": 840440
+    },
+    "2025": {
+     "value": 255.8,
+     "numerator": 215646,
+     "denominator": 843130
+    }
+   },
+   "san-mateo": {
+    "2010": {
+     "value": 220.1,
+     "numerator": 158751,
+     "denominator": 721169
+    },
+    "2011": {
+     "value": 225.8,
+     "numerator": 164737,
+     "denominator": 729569
+    },
+    "2012": {
+     "value": 229.4,
+     "numerator": 169938,
+     "denominator": 740804
+    },
+    "2013": {
+     "value": 229.3,
+     "numerator": 171581,
+     "denominator": 748241
+    },
+    "2014": {
+     "value": 237.9,
+     "numerator": 179608,
+     "denominator": 755016
+    },
+    "2015": {
+     "value": 247,
+     "numerator": 188061,
+     "denominator": 761484
+    },
+    "2016": {
+     "value": 246.4,
+     "numerator": 188303,
+     "denominator": 764070
+    },
+    "2017": {
+     "value": 246,
+     "numerator": 188322,
+     "denominator": 765601
+    },
+    "2018": {
+     "value": 240.1,
+     "numerator": 184051,
+     "denominator": 766711
+    },
+    "2019": {
+     "value": 242,
+     "numerator": 185417,
+     "denominator": 766312
+    },
+    "2020": {
+     "value": 189.4,
+     "numerator": 143740,
+     "denominator": 758833
+    },
+    "2021": {
+     "value": 205.5,
+     "numerator": 153474,
+     "denominator": 746845
+    },
+    "2022": {
+     "value": 244.3,
+     "numerator": 181126,
+     "denominator": 741555
+    },
+    "2023": {
+     "value": 264.2,
+     "numerator": 195955,
+     "denominator": 741745
+    },
+    "2024": {
+     "value": 272.1,
+     "numerator": 203008,
+     "denominator": 746035
+    },
+    "2025": {
+     "value": 267.3,
+     "numerator": 199801,
+     "denominator": 747417
+    }
+   },
+   "santa-clara": {
+    "2010": {
+     "value": 205.7,
+     "numerator": 368303,
+     "denominator": 1790845
+    },
+    "2011": {
+     "value": 208.8,
+     "numerator": 378988,
+     "denominator": 1815327
+    },
+    "2012": {
+     "value": 211.9,
+     "numerator": 390459,
+     "denominator": 1842698
+    },
+    "2013": {
+     "value": 224.4,
+     "numerator": 419244,
+     "denominator": 1867932
+    },
+    "2014": {
+     "value": 235.3,
+     "numerator": 445009,
+     "denominator": 1891328
+    },
+    "2015": {
+     "value": 245.2,
+     "numerator": 469354,
+     "denominator": 1914457
+    },
+    "2016": {
+     "value": 243.3,
+     "numerator": 468627,
+     "denominator": 1925914
+    },
+    "2017": {
+     "value": 241.9,
+     "numerator": 467582,
+     "denominator": 1932947
+    },
+    "2018": {
+     "value": 235.8,
+     "numerator": 456990,
+     "denominator": 1937985
+    },
+    "2019": {
+     "value": 235.2,
+     "numerator": 455447,
+     "denominator": 1936521
+    },
+    "2020": {
+     "value": 185.1,
+     "numerator": 356863,
+     "denominator": 1927958
+    },
+    "2021": {
+     "value": 212.6,
+     "numerator": 403362,
+     "denominator": 1897710
+    },
+    "2022": {
+     "value": 257.6,
+     "numerator": 488624,
+     "denominator": 1896631
+    },
+    "2023": {
+     "value": 273.2,
+     "numerator": 520300,
+     "denominator": 1904567
+    },
+    "2024": {
+     "value": 278.2,
+     "numerator": 534541,
+     "denominator": 1921212
+    },
+    "2025": {
+     "value": 277.9,
+     "numerator": 535430,
+     "denominator": 1926809
+    }
+   },
+   "solano": {
+    "2010": {
+     "value": 342.9,
+     "numerator": 141673,
+     "denominator": 413197
+    },
+    "2011": {
+     "value": 348.1,
+     "numerator": 145111,
+     "denominator": 416924
+    },
+    "2012": {
+     "value": 360.4,
+     "numerator": 151709,
+     "denominator": 420979
+    },
+    "2013": {
+     "value": 369.1,
+     "numerator": 157080,
+     "denominator": 425587
+    },
+    "2014": {
+     "value": 389.7,
+     "numerator": 168003,
+     "denominator": 431153
+    },
+    "2015": {
+     "value": 413.9,
+     "numerator": 180410,
+     "denominator": 435902
+    },
+    "2016": {
+     "value": 413.7,
+     "numerator": 182547,
+     "denominator": 441224
+    },
+    "2017": {
+     "value": 413.6,
+     "numerator": 184359,
+     "denominator": 445721
+    },
+    "2018": {
+     "value": 404.8,
+     "numerator": 181813,
+     "denominator": 449091
+    },
+    "2019": {
+     "value": 402.6,
+     "numerator": 181860,
+     "denominator": 451701
+    },
+    "2020": {
+     "value": 313.6,
+     "numerator": 142312,
+     "denominator": 453827
+    },
+    "2021": {
+     "value": 352.3,
+     "numerator": 158813,
+     "denominator": 450815
+    },
+    "2022": {
+     "value": 407.4,
+     "numerator": 182719,
+     "denominator": 448536
+    },
+    "2023": {
+     "value": 415.5,
+     "numerator": 186810,
+     "denominator": 449644
+    },
+    "2024": {
+     "value": 424.1,
+     "numerator": 191885,
+     "denominator": 452445
+    },
+    "2025": {
+     "value": 424.6,
+     "numerator": 191824,
+     "denominator": 451773
+    }
+   },
+   "sonoma": {
+    "2010": {
+     "value": 256.8,
+     "numerator": 124275,
+     "denominator": 484014
+    },
+    "2011": {
+     "value": 255.3,
+     "numerator": 124491,
+     "denominator": 487533
+    },
+    "2012": {
+     "value": 258.2,
+     "numerator": 126636,
+     "denominator": 490398
+    },
+    "2013": {
+     "value": 262.2,
+     "numerator": 129766,
+     "denominator": 494852
+    },
+    "2014": {
+     "value": 275.8,
+     "numerator": 137400,
+     "denominator": 498151
+    },
+    "2015": {
+     "value": 296.1,
+     "numerator": 148234,
+     "denominator": 500553
+    },
+    "2016": {
+     "value": 311.5,
+     "numerator": 156346,
+     "denominator": 501989
+    },
+    "2017": {
+     "value": 310,
+     "numerator": 155368,
+     "denominator": 501111
+    },
+    "2018": {
+     "value": 308.9,
+     "numerator": 153466,
+     "denominator": 496869
+    },
+    "2019": {
+     "value": 306.4,
+     "numerator": 150963,
+     "denominator": 492668
+    },
+    "2020": {
+     "value": 245.1,
+     "numerator": 119692,
+     "denominator": 488266
+    },
+    "2021": {
+     "value": 274,
+     "numerator": 132418,
+     "denominator": 483223
+    },
+    "2022": {
+     "value": 316.5,
+     "numerator": 152235,
+     "denominator": 481057
+    },
+    "2023": {
+     "value": 342.9,
+     "numerator": 164761,
+     "denominator": 480463
+    },
+    "2024": {
+     "value": 358,
+     "numerator": 172742,
+     "denominator": 482514
+    },
+    "2025": {
+     "value": 366.5,
+     "numerator": 177205,
+     "denominator": 483481
+    }
+   },
+   "bay-area": {
+    "2010": {
+     "value": 254.4,
+     "numerator": 1826001,
+     "denominator": 7178133
+    },
+    "2011": {
+     "value": 257.9,
+     "numerator": 1874098,
+     "denominator": 7265726
+    },
+    "2012": {
+     "value": 264,
+     "numerator": 1944553,
+     "denominator": 7365887
+    },
+    "2013": {
+     "value": 265.9,
+     "numerator": 1983368,
+     "denominator": 7459202
+    },
+    "2014": {
+     "value": 273.9,
+     "numerator": 2068021,
+     "denominator": 7549265
+    },
+    "2015": {
+     "value": 287.4,
+     "numerator": 2194021,
+     "denominator": 7632828
+    },
+    "2016": {
+     "value": 287.3,
+     "numerator": 2209875,
+     "denominator": 7691911
+    },
+    "2017": {
+     "value": 284.6,
+     "numerator": 2199326,
+     "denominator": 7728518
+    },
+    "2018": {
+     "value": 277.7,
+     "numerator": 2153565,
+     "denominator": 7755172
+    },
+    "2019": {
+     "value": 276.1,
+     "numerator": 2143821,
+     "denominator": 7763502
+    },
+    "2020": {
+     "value": 213.1,
+     "numerator": 1651169,
+     "denominator": 7748460
+    },
+    "2021": {
+     "value": 239.6,
+     "numerator": 1829111,
+     "denominator": 7634574
+    },
+    "2022": {
+     "value": 279.9,
+     "numerator": 2128150,
+     "denominator": 7602377
+    },
+    "2023": {
+     "value": 299.2,
+     "numerator": 2277515,
+     "denominator": 7612518
+    },
+    "2024": {
+     "value": 308.2,
+     "numerator": 2359396,
+     "denominator": 7654441
+    },
+    "2025": {
+     "value": 310.1,
+     "numerator": 2376934,
+     "denominator": 7665084
+    }
+   },
+   "california": {
+    "2010": {
+     "value": 254.4,
+     "numerator": 9504649,
+     "denominator": 37363368
+    },
+    "2011": {
+     "value": 262.2,
+     "numerator": 9884730,
+     "denominator": 37703593
+    },
+    "2012": {
+     "value": 271.4,
+     "numerator": 10329321,
+     "denominator": 38055785
+    },
+    "2013": {
+     "value": 277.8,
+     "numerator": 10650563,
+     "denominator": 38342642
+    },
+    "2014": {
+     "value": 292.4,
+     "numerator": 11299620,
+     "denominator": 38644802
+    },
+    "2015": {
+     "value": 310.2,
+     "numerator": 12072901,
+     "denominator": 38913507
+    },
+    "2016": {
+     "value": 315.5,
+     "numerator": 12343153,
+     "denominator": 39127855
+    },
+    "2017": {
+     "value": 318,
+     "numerator": 12507005,
+     "denominator": 39328926
+    },
+    "2018": {
+     "value": 309.6,
+     "numerator": 12220982,
+     "denominator": 39476064
+    },
+    "2019": {
+     "value": 311.5,
+     "numerator": 12312596,
+     "denominator": 39529566
+    },
+    "2020": {
+     "value": 241.8,
+     "numerator": 9559371,
+     "denominator": 39541742
+    },
+    "2021": {
+     "value": 265.5,
+     "numerator": 10423932,
+     "denominator": 39260048
+    },
+    "2022": {
+     "value": 300.3,
+     "numerator": 11776260,
+     "denominator": 39220037
+    },
+    "2023": {
+     "value": 314.3,
+     "numerator": 12347029,
+     "denominator": 39279899
+    },
+    "2024": {
+     "value": 328.2,
+     "numerator": 12967582,
+     "denominator": 39509657
+    },
+    "2025": {
+     "value": 326.7,
+     "numerator": 12913146,
+     "denominator": 39528899
+    }
+   }
+  },
+  "ama_rate": {
+   "alameda": {
+    "2008": {
+     "value": 13,
+     "numerator": 5109,
+     "denominator": 393162
+    },
+    "2009": {
+     "value": 12.6,
+     "numerator": 5440,
+     "denominator": 433367
+    },
+    "2010": {
+     "value": 11.7,
+     "numerator": 5046,
+     "denominator": 430887
+    },
+    "2011": {
+     "value": 12.4,
+     "numerator": 5465,
+     "denominator": 439736
+    },
+    "2012": {
+     "value": 12.1,
+     "numerator": 5436,
+     "denominator": 448518
+    },
+    "2013": {
+     "value": 10.3,
+     "numerator": 4687,
+     "denominator": 455296
+    },
+    "2014": {
+     "value": 9.6,
+     "numerator": 4477,
+     "denominator": 467554
+    },
+    "2015": {
+     "value": 10.7,
+     "numerator": 5270,
+     "denominator": 491222
+    },
+    "2016": {
+     "value": 12.7,
+     "numerator": 6290,
+     "denominator": 494494
+    },
+    "2017": {
+     "value": 14.2,
+     "numerator": 6913,
+     "denominator": 488051
+    },
+    "2018": {
+     "value": 17.9,
+     "numerator": 8596,
+     "denominator": 479207
+    },
+    "2019": {
+     "value": 20.1,
+     "numerator": 9473,
+     "denominator": 471514
+    },
+    "2020": {
+     "value": 15.2,
+     "numerator": 5514,
+     "denominator": 362474
+    },
+    "2021": {
+     "value": 14.9,
+     "numerator": 5763,
+     "denominator": 387744
+    },
+    "2022": {
+     "value": 19,
+     "numerator": 8394,
+     "denominator": 442488
+    },
+    "2023": {
+     "value": 16.8,
+     "numerator": 8001,
+     "denominator": 477420
+    },
+    "2024": {
+     "value": 14.2,
+     "numerator": 7014,
+     "denominator": 494523,
+     "denominatorSuppressedCells": 2
+    },
+    "2025": {
+     "value": 14,
+     "numerator": 7044,
+     "denominator": 503008
+    }
+   },
+   "contra-costa": {
+    "2008": {
+     "value": 12,
+     "numerator": 3428,
+     "denominator": 286205
+    },
+    "2009": {
+     "value": 12.3,
+     "numerator": 3909,
+     "denominator": 316964
+    },
+    "2010": {
+     "value": 12.4,
+     "numerator": 4033,
+     "denominator": 324362
+    },
+    "2011": {
+     "value": 13.2,
+     "numerator": 4377,
+     "denominator": 332452
+    },
+    "2012": {
+     "value": 13.3,
+     "numerator": 4818,
+     "denominator": 361247
+    },
+    "2013": {
+     "value": 12.2,
+     "numerator": 4295,
+     "denominator": 351142
+    },
+    "2014": {
+     "value": 10.6,
+     "numerator": 3861,
+     "denominator": 364875
+    },
+    "2015": {
+     "value": 11.4,
+     "numerator": 4379,
+     "denominator": 384662
+    },
+    "2016": {
+     "value": 14.5,
+     "numerator": 5628,
+     "denominator": 387009
+    },
+    "2017": {
+     "value": 14.7,
+     "numerator": 5678,
+     "denominator": 385226
+    },
+    "2018": {
+     "value": 14.5,
+     "numerator": 5492,
+     "denominator": 378374
+    },
+    "2019": {
+     "value": 16.1,
+     "numerator": 6172,
+     "denominator": 384488
+    },
+    "2020": {
+     "value": 14.9,
+     "numerator": 4369,
+     "denominator": 292371
+    },
+    "2021": {
+     "value": 18.7,
+     "numerator": 6311,
+     "denominator": 337061
+    },
+    "2022": {
+     "value": 22.4,
+     "numerator": 8792,
+     "denominator": 391871
+    },
+    "2023": {
+     "value": 21.5,
+     "numerator": 8917,
+     "denominator": 413823
+    },
+    "2024": {
+     "value": 18.4,
+     "numerator": 7945,
+     "denominator": 432262
+    },
+    "2025": {
+     "value": 16.7,
+     "numerator": 7200,
+     "denominator": 430449
+    }
+   },
+   "marin": {
+    "2008": {
+     "value": 8.8,
+     "numerator": 518,
+     "denominator": 59055
+    },
+    "2009": {
+     "value": 9.2,
+     "numerator": 569,
+     "denominator": 61572
+    },
+    "2010": {
+     "value": 6.6,
+     "numerator": 393,
+     "denominator": 59758
+    },
+    "2011": {
+     "value": 7,
+     "numerator": 420,
+     "denominator": 59938
+    },
+    "2012": {
+     "value": 6.5,
+     "numerator": 396,
+     "denominator": 60527
+    },
+    "2013": {
+     "value": 6.9,
+     "numerator": 439,
+     "denominator": 63460
+    },
+    "2014": {
+     "value": 7,
+     "numerator": 441,
+     "denominator": 63091
+    },
+    "2015": {
+     "value": 6.5,
+     "numerator": 427,
+     "denominator": 65959
+    },
+    "2016": {
+     "value": 7.2,
+     "numerator": 472,
+     "denominator": 65622
+    },
+    "2017": {
+     "value": 7.7,
+     "numerator": 503,
+     "denominator": 65229
+    },
+    "2018": {
+     "value": 7.5,
+     "numerator": 484,
+     "denominator": 64432
+    },
+    "2019": {
+     "value": 7.7,
+     "numerator": 517,
+     "denominator": 67034
+    },
+    "2020": {
+     "value": 8.4,
+     "numerator": 433,
+     "denominator": 51683
+    },
+    "2021": {
+     "value": 11.1,
+     "numerator": 671,
+     "denominator": 60267
+    },
+    "2022": {
+     "value": 15,
+     "numerator": 1014,
+     "denominator": 67382
+    },
+    "2023": {
+     "value": 12.6,
+     "numerator": 919,
+     "denominator": 72823
+    },
+    "2024": {
+     "value": 11.3,
+     "numerator": 853,
+     "denominator": 75419,
+     "denominatorSuppressedCells": 3
+    },
+    "2025": {
+     "value": 12.3,
+     "numerator": 947,
+     "denominator": 76944
+    }
+   },
+   "napa": {
+    "2008": {
+     "value": 8.4,
+     "numerator": 273,
+     "denominator": 32482
+    },
+    "2009": {
+     "value": 15.3,
+     "numerator": 544,
+     "denominator": 35621
+    },
+    "2010": {
+     "value": 11.9,
+     "numerator": 433,
+     "denominator": 36309
+    },
+    "2011": {
+     "value": 6.2,
+     "numerator": 228,
+     "denominator": 37066
+    },
+    "2012": {
+     "value": 8.8,
+     "numerator": 332,
+     "denominator": 37907
+    },
+    "2013": {
+     "value": 8.6,
+     "numerator": 334,
+     "denominator": 39047
+    },
+    "2014": {
+     "value": 12.1,
+     "numerator": 490,
+     "denominator": 40500
+    },
+    "2015": {
+     "value": 10,
+     "numerator": 442,
+     "denominator": 44041
+    },
+    "2016": {
+     "value": 10.9,
+     "numerator": 466,
+     "denominator": 42809
+    },
+    "2017": {
+     "value": 14.8,
+     "numerator": 637,
+     "denominator": 42900
+    },
+    "2018": {
+     "value": 13.1,
+     "numerator": 556,
+     "denominator": 42572
+    },
+    "2019": {
+     "value": 11.5,
+     "numerator": 493,
+     "denominator": 42726
+    },
+    "2020": {
+     "value": 14.2,
+     "numerator": 482,
+     "denominator": 33861
+    },
+    "2021": {
+     "value": 19.4,
+     "numerator": 719,
+     "denominator": 37157
+    },
+    "2022": {
+     "value": 27.2,
+     "numerator": 1151,
+     "denominator": 42278
+    },
+    "2023": {
+     "value": 23.6,
+     "numerator": 1065,
+     "denominator": 45088
+    },
+    "2024": {
+     "value": 9.5,
+     "numerator": 440,
+     "denominator": 46347
+    },
+    "2025": {
+     "value": 9.9,
+     "numerator": 462,
+     "denominator": 46627
+    }
+   },
+   "san-francisco": {
+    "2008": {
+     "value": 16.2,
+     "numerator": 2832,
+     "denominator": 175107
+    },
+    "2009": {
+     "value": 14.8,
+     "numerator": 2682,
+     "denominator": 181434
+    },
+    "2010": {
+     "value": 15,
+     "numerator": 2734,
+     "denominator": 181683
+    },
+    "2011": {
+     "value": 16.7,
+     "numerator": 3194,
+     "denominator": 191579
+    },
+    "2012": {
+     "value": 13.8,
+     "numerator": 2726,
+     "denominator": 197612
+    },
+    "2013": {
+     "value": 13.1,
+     "numerator": 2586,
+     "denominator": 196752
+    },
+    "2014": {
+     "value": 11.6,
+     "numerator": 2341,
+     "denominator": 201981
+    },
+    "2015": {
+     "value": 8.3,
+     "numerator": 1852,
+     "denominator": 222078
+    },
+    "2016": {
+     "value": 11.4,
+     "numerator": 2544,
+     "denominator": 224118
+    },
+    "2017": {
+     "value": 11.8,
+     "numerator": 2624,
+     "denominator": 222289
+    },
+    "2018": {
+     "value": 9.9,
+     "numerator": 2107,
+     "denominator": 212660
+    },
+    "2019": {
+     "value": 13.7,
+     "numerator": 2795,
+     "denominator": 204372
+    },
+    "2020": {
+     "value": 20.5,
+     "numerator": 3039,
+     "denominator": 148173
+    },
+    "2021": {
+     "value": 21.8,
+     "numerator": 3461,
+     "denominator": 158815
+    },
+    "2022": {
+     "value": 29.7,
+     "numerator": 5321,
+     "denominator": 179427
+    },
+    "2023": {
+     "value": 31.3,
+     "numerator": 6284,
+     "denominator": 200535
+    },
+    "2024": {
+     "value": 32.5,
+     "numerator": 6786,
+     "denominator": 208638,
+     "denominatorSuppressedCells": 1
+    },
+    "2025": {
+     "value": 31,
+     "numerator": 6679,
+     "denominator": 215646
+    }
+   },
+   "san-mateo": {
+    "2008": {
+     "value": 13.4,
+     "numerator": 2022,
+     "denominator": 150814
+    },
+    "2009": {
+     "value": 9.6,
+     "numerator": 1537,
+     "denominator": 159632
+    },
+    "2010": {
+     "value": 9.9,
+     "numerator": 1573,
+     "denominator": 158751
+    },
+    "2011": {
+     "value": 9.1,
+     "numerator": 1502,
+     "denominator": 164737
+    },
+    "2012": {
+     "value": 8,
+     "numerator": 1367,
+     "denominator": 169938
+    },
+    "2013": {
+     "value": 8.1,
+     "numerator": 1389,
+     "denominator": 171581
+    },
+    "2014": {
+     "value": 8.1,
+     "numerator": 1453,
+     "denominator": 179608
+    },
+    "2015": {
+     "value": 8.7,
+     "numerator": 1635,
+     "denominator": 188061
+    },
+    "2016": {
+     "value": 8.7,
+     "numerator": 1637,
+     "denominator": 188303
+    },
+    "2017": {
+     "value": 8.2,
+     "numerator": 1540,
+     "denominator": 188322
+    },
+    "2018": {
+     "value": 8.1,
+     "numerator": 1492,
+     "denominator": 184051
+    },
+    "2019": {
+     "value": 7,
+     "numerator": 1307,
+     "denominator": 185417
+    },
+    "2020": {
+     "value": 7.6,
+     "numerator": 1097,
+     "denominator": 143740
+    },
+    "2021": {
+     "value": 9.8,
+     "numerator": 1505,
+     "denominator": 153474
+    },
+    "2022": {
+     "value": 14.1,
+     "numerator": 2553,
+     "denominator": 181126
+    },
+    "2023": {
+     "value": 16.3,
+     "numerator": 3202,
+     "denominator": 195955
+    },
+    "2024": {
+     "value": 14,
+     "numerator": 2844,
+     "denominator": 203008
+    },
+    "2025": {
+     "value": 9.8,
+     "numerator": 1951,
+     "denominator": 199801
+    }
+   },
+   "santa-clara": {
+    "2008": {
+     "value": 14.9,
+     "numerator": 4912,
+     "denominator": 330512
+    },
+    "2009": {
+     "value": 15.2,
+     "numerator": 5521,
+     "denominator": 362317
+    },
+    "2010": {
+     "value": 14.7,
+     "numerator": 5420,
+     "denominator": 368303
+    },
+    "2011": {
+     "value": 17,
+     "numerator": 6451,
+     "denominator": 378988
+    },
+    "2012": {
+     "value": 16.8,
+     "numerator": 6555,
+     "denominator": 390459
+    },
+    "2013": {
+     "value": 13.5,
+     "numerator": 5665,
+     "denominator": 419244
+    },
+    "2014": {
+     "value": 18.4,
+     "numerator": 8205,
+     "denominator": 445009
+    },
+    "2015": {
+     "value": 26.6,
+     "numerator": 12465,
+     "denominator": 469354
+    },
+    "2016": {
+     "value": 25.8,
+     "numerator": 12092,
+     "denominator": 468627
+    },
+    "2017": {
+     "value": 27.5,
+     "numerator": 12836,
+     "denominator": 467582
+    },
+    "2018": {
+     "value": 24.7,
+     "numerator": 11291,
+     "denominator": 456990
+    },
+    "2019": {
+     "value": 24.4,
+     "numerator": 11105,
+     "denominator": 455447
+    },
+    "2020": {
+     "value": 23.5,
+     "numerator": 8392,
+     "denominator": 356863
+    },
+    "2021": {
+     "value": 27.4,
+     "numerator": 11048,
+     "denominator": 403362
+    },
+    "2022": {
+     "value": 33.4,
+     "numerator": 16341,
+     "denominator": 488624
+    },
+    "2023": {
+     "value": 29.5,
+     "numerator": 15361,
+     "denominator": 520300
+    },
+    "2024": {
+     "value": 21.7,
+     "numerator": 11583,
+     "denominator": 534513,
+     "denominatorSuppressedCells": 2
+    },
+    "2025": {
+     "value": 14.5,
+     "numerator": 7785,
+     "denominator": 535430
+    }
+   },
+   "solano": {
+    "2008": {
+     "value": 13.5,
+     "numerator": 1435,
+     "denominator": 106048
+    },
+    "2009": {
+     "value": 11.3,
+     "numerator": 1450,
+     "denominator": 127901
+    },
+    "2010": {
+     "value": 10.4,
+     "numerator": 1474,
+     "denominator": 141673
+    },
+    "2011": {
+     "value": 11.2,
+     "numerator": 1623,
+     "denominator": 145111
+    },
+    "2012": {
+     "value": 11.8,
+     "numerator": 1795,
+     "denominator": 151709
+    },
+    "2013": {
+     "value": 13.2,
+     "numerator": 2075,
+     "denominator": 157080
+    },
+    "2014": {
+     "value": 13.4,
+     "numerator": 2246,
+     "denominator": 168003
+    },
+    "2015": {
+     "value": 15.4,
+     "numerator": 2781,
+     "denominator": 180410
+    },
+    "2016": {
+     "value": 19.4,
+     "numerator": 3548,
+     "denominator": 182547
+    },
+    "2017": {
+     "value": 24.2,
+     "numerator": 4470,
+     "denominator": 184359
+    },
+    "2018": {
+     "value": 24,
+     "numerator": 4360,
+     "denominator": 181813
+    },
+    "2019": {
+     "value": 27.8,
+     "numerator": 5056,
+     "denominator": 181860
+    },
+    "2020": {
+     "value": 30.9,
+     "numerator": 4391,
+     "denominator": 142312
+    },
+    "2021": {
+     "value": 46.9,
+     "numerator": 7445,
+     "denominator": 158813
+    },
+    "2022": {
+     "value": 51.9,
+     "numerator": 9479,
+     "denominator": 182719
+    },
+    "2023": {
+     "value": 43.3,
+     "numerator": 8085,
+     "denominator": 186810
+    },
+    "2024": {
+     "value": 22.5,
+     "numerator": 4314,
+     "denominator": 191876,
+     "denominatorSuppressedCells": 3
+    },
+    "2025": {
+     "value": 20.3,
+     "numerator": 3889,
+     "denominator": 191824
+    }
+   },
+   "sonoma": {
+    "2008": {
+     "value": 6.8,
+     "numerator": 758,
+     "denominator": 110943
+    },
+    "2009": {
+     "value": 6.7,
+     "numerator": 809,
+     "denominator": 120030
+    },
+    "2010": {
+     "value": 7.6,
+     "numerator": 941,
+     "denominator": 124275
+    },
+    "2011": {
+     "value": 7,
+     "numerator": 866,
+     "denominator": 124491
+    },
+    "2012": {
+     "value": 7.6,
+     "numerator": 957,
+     "denominator": 126636
+    },
+    "2013": {
+     "value": 7.4,
+     "numerator": 961,
+     "denominator": 129766
+    },
+    "2014": {
+     "value": 12.8,
+     "numerator": 1760,
+     "denominator": 137400
+    },
+    "2015": {
+     "value": 8,
+     "numerator": 1187,
+     "denominator": 148234
+    },
+    "2016": {
+     "value": 9.2,
+     "numerator": 1433,
+     "denominator": 156346
+    },
+    "2017": {
+     "value": 10.1,
+     "numerator": 1565,
+     "denominator": 155368
+    },
+    "2018": {
+     "value": 10.5,
+     "numerator": 1614,
+     "denominator": 153466
+    },
+    "2019": {
+     "value": 10,
+     "numerator": 1503,
+     "denominator": 150963
+    },
+    "2020": {
+     "value": 11.7,
+     "numerator": 1401,
+     "denominator": 119692
+    },
+    "2021": {
+     "value": 15.3,
+     "numerator": 2021,
+     "denominator": 132418
+    },
+    "2022": {
+     "value": 18.8,
+     "numerator": 2864,
+     "denominator": 152235
+    },
+    "2023": {
+     "value": 15.4,
+     "numerator": 2533,
+     "denominator": 164761
+    },
+    "2024": {
+     "value": 12.7,
+     "numerator": 2192,
+     "denominator": 172741,
+     "denominatorSuppressedCells": 1
+    },
+    "2025": {
+     "value": 14.5,
+     "numerator": 2573,
+     "denominator": 177205
+    }
+   },
+   "bay-area": {
+    "2008": {
+     "value": 12.9,
+     "numerator": 21287,
+     "denominator": 1644328
+    },
+    "2009": {
+     "value": 12.5,
+     "numerator": 22461,
+     "denominator": 1798838
+    },
+    "2010": {
+     "value": 12.1,
+     "numerator": 22047,
+     "denominator": 1826001
+    },
+    "2011": {
+     "value": 12.9,
+     "numerator": 24126,
+     "denominator": 1874098
+    },
+    "2012": {
+     "value": 12.5,
+     "numerator": 24382,
+     "denominator": 1944553
+    },
+    "2013": {
+     "value": 11.3,
+     "numerator": 22431,
+     "denominator": 1983368
+    },
+    "2014": {
+     "value": 12.2,
+     "numerator": 25274,
+     "denominator": 2068021
+    },
+    "2015": {
+     "value": 13.9,
+     "numerator": 30438,
+     "denominator": 2194021
+    },
+    "2016": {
+     "value": 15.4,
+     "numerator": 34110,
+     "denominator": 2209875
+    },
+    "2017": {
+     "value": 16.7,
+     "numerator": 36766,
+     "denominator": 2199326
+    },
+    "2018": {
+     "value": 16.7,
+     "numerator": 35992,
+     "denominator": 2153565
+    },
+    "2019": {
+     "value": 17.9,
+     "numerator": 38421,
+     "denominator": 2143821
+    },
+    "2020": {
+     "value": 17.6,
+     "numerator": 29118,
+     "denominator": 1651169
+    },
+    "2021": {
+     "value": 21.3,
+     "numerator": 38944,
+     "denominator": 1829111
+    },
+    "2022": {
+     "value": 26.3,
+     "numerator": 55909,
+     "denominator": 2128150
+    },
+    "2023": {
+     "value": 23.9,
+     "numerator": 54367,
+     "denominator": 2277515
+    },
+    "2024": {
+     "value": 18.6,
+     "numerator": 43971,
+     "denominator": 2359327,
+     "denominatorSuppressedCells": 12
+    },
+    "2025": {
+     "value": 16.2,
+     "numerator": 38530,
+     "denominator": 2376934
+    }
+   },
+   "california": {
+    "2008": {
+     "value": 20.9,
+     "numerator": 184158,
+     "denominator": 8812523
+    },
+    "2009": {
+     "value": 20.6,
+     "numerator": 198900,
+     "denominator": 9639567
+    },
+    "2010": {
+     "value": 19.4,
+     "numerator": 184813,
+     "denominator": 9504649
+    },
+    "2011": {
+     "value": 20.6,
+     "numerator": 203133,
+     "denominator": 9884730
+    },
+    "2012": {
+     "value": 20.8,
+     "numerator": 215120,
+     "denominator": 10329321
+    },
+    "2013": {
+     "value": 22.2,
+     "numerator": 236769,
+     "denominator": 10650563
+    },
+    "2014": {
+     "value": 24.1,
+     "numerator": 272618,
+     "denominator": 11299620
+    },
+    "2015": {
+     "value": 24.9,
+     "numerator": 300398,
+     "denominator": 12072901
+    },
+    "2016": {
+     "value": 26,
+     "numerator": 320635,
+     "denominator": 12343153
+    },
+    "2017": {
+     "value": 26.5,
+     "numerator": 331647,
+     "denominator": 12507005
+    },
+    "2018": {
+     "value": 24.8,
+     "numerator": 303643,
+     "denominator": 12220982
+    },
+    "2019": {
+     "value": 23.5,
+     "numerator": 289562,
+     "denominator": 12312596
+    },
+    "2020": {
+     "value": 24.4,
+     "numerator": 233149,
+     "denominator": 9559371
+    },
+    "2021": {
+     "value": 28.7,
+     "numerator": 298965,
+     "denominator": 10423932
+    },
+    "2022": {
+     "value": 30.7,
+     "numerator": 361118,
+     "denominator": 11776260
+    },
+    "2023": {
+     "value": 29.8,
+     "numerator": 367708,
+     "denominator": 12347029
+    },
+    "2024": {
+     "value": 27.4,
+     "numerator": 355879,
+     "denominator": 12966681,
+     "denominatorSuppressedCells": 183
+    },
+    "2025": {
+     "value": 25.8,
+     "numerator": 332758,
+     "denominator": 12912853,
+     "denominatorSuppressedCells": 87
+    }
+   }
+  },
+  "medi_cal_share": {
+   "alameda": {
+    "2008": {
+     "value": 25.5,
+     "numerator": 100070,
+     "denominator": 393162
+    },
+    "2009": {
+     "value": 26.3,
+     "numerator": 113824,
+     "denominator": 433367
+    },
+    "2010": {
+     "value": 26.6,
+     "numerator": 114616,
+     "denominator": 430887
+    },
+    "2011": {
+     "value": 26.5,
+     "numerator": 116345,
+     "denominator": 439736
+    },
+    "2012": {
+     "value": 25.7,
+     "numerator": 115210,
+     "denominator": 448518
+    },
+    "2013": {
+     "value": 26.2,
+     "numerator": 119251,
+     "denominator": 455296
+    },
+    "2014": {
+     "value": 34.3,
+     "numerator": 160150,
+     "denominator": 467554
+    },
+    "2015": {
+     "value": 36.1,
+     "numerator": 177442,
+     "denominator": 491222
+    },
+    "2016": {
+     "value": 36,
+     "numerator": 178045,
+     "denominator": 494494
+    },
+    "2017": {
+     "value": 35.2,
+     "numerator": 171688,
+     "denominator": 488051
+    },
+    "2018": {
+     "value": 34.8,
+     "numerator": 166989,
+     "denominator": 479207
+    },
+    "2019": {
+     "value": 34.6,
+     "numerator": 163022,
+     "denominator": 471514
+    },
+    "2020": {
+     "value": 32.8,
+     "numerator": 118744,
+     "denominator": 362474
+    },
+    "2021": {
+     "value": 34.1,
+     "numerator": 132308,
+     "denominator": 387744
+    },
+    "2022": {
+     "value": 35.1,
+     "numerator": 155458,
+     "denominator": 442488
+    },
+    "2023": {
+     "value": 35.9,
+     "numerator": 171162,
+     "denominator": 477420
+    },
+    "2024": {
+     "value": 37.2,
+     "numerator": 183829,
+     "denominator": 494348
+    },
+    "2025": {
+     "value": 38.3,
+     "numerator": 192533,
+     "denominator": 502974
+    }
+   },
+   "contra-costa": {
+    "2008": {
+     "value": 23,
+     "numerator": 65956,
+     "denominator": 286205
+    },
+    "2009": {
+     "value": 24.1,
+     "numerator": 76407,
+     "denominator": 316964
+    },
+    "2010": {
+     "value": 24.2,
+     "numerator": 78603,
+     "denominator": 324362
+    },
+    "2011": {
+     "value": 23.6,
+     "numerator": 78298,
+     "denominator": 332452
+    },
+    "2012": {
+     "value": 23.9,
+     "numerator": 86385,
+     "denominator": 361247
+    },
+    "2013": {
+     "value": 24.5,
+     "numerator": 85979,
+     "denominator": 351142
+    },
+    "2014": {
+     "value": 27.1,
+     "numerator": 98957,
+     "denominator": 364875
+    },
+    "2015": {
+     "value": 30.6,
+     "numerator": 117768,
+     "denominator": 384662
+    },
+    "2016": {
+     "value": 31.3,
+     "numerator": 120952,
+     "denominator": 387009
+    },
+    "2017": {
+     "value": 29.6,
+     "numerator": 114096,
+     "denominator": 385226
+    },
+    "2018": {
+     "value": 27.8,
+     "numerator": 105177,
+     "denominator": 378374
+    },
+    "2019": {
+     "value": 25.6,
+     "numerator": 98300,
+     "denominator": 384488
+    },
+    "2020": {
+     "value": 22.5,
+     "numerator": 65744,
+     "denominator": 292371
+    },
+    "2021": {
+     "value": 25.9,
+     "numerator": 87444,
+     "denominator": 337061
+    },
+    "2022": {
+     "value": 23.1,
+     "numerator": 90378,
+     "denominator": 391871
+    },
+    "2023": {
+     "value": 27,
+     "numerator": 111882,
+     "denominator": 413823
+    },
+    "2024": {
+     "value": 26.9,
+     "numerator": 116176,
+     "denominator": 432233
+    },
+    "2025": {
+     "value": 27.1,
+     "numerator": 116537,
+     "denominator": 430421
+    }
+   },
+   "marin": {
+    "2008": {
+     "value": 18.1,
+     "numerator": 10684,
+     "denominator": 59055
+    },
+    "2009": {
+     "value": 20,
+     "numerator": 12289,
+     "denominator": 61572
+    },
+    "2010": {
+     "value": 18.6,
+     "numerator": 11142,
+     "denominator": 59758
+    },
+    "2011": {
+     "value": 17.8,
+     "numerator": 10684,
+     "denominator": 59938
+    },
+    "2012": {
+     "value": 17.7,
+     "numerator": 10702,
+     "denominator": 60527
+    },
+    "2013": {
+     "value": 16.5,
+     "numerator": 10484,
+     "denominator": 63460
+    },
+    "2014": {
+     "value": 24.3,
+     "numerator": 15321,
+     "denominator": 63091
+    },
+    "2015": {
+     "value": 27,
+     "numerator": 17813,
+     "denominator": 65959
+    },
+    "2016": {
+     "value": 27.7,
+     "numerator": 18162,
+     "denominator": 65622
+    },
+    "2017": {
+     "value": 27.9,
+     "numerator": 18189,
+     "denominator": 65229
+    },
+    "2018": {
+     "value": 27.4,
+     "numerator": 17633,
+     "denominator": 64432
+    },
+    "2019": {
+     "value": 26.4,
+     "numerator": 17711,
+     "denominator": 67034
+    },
+    "2020": {
+     "value": 27.2,
+     "numerator": 14056,
+     "denominator": 51683
+    },
+    "2021": {
+     "value": 28.6,
+     "numerator": 17209,
+     "denominator": 60267
+    },
+    "2022": {
+     "value": 29.6,
+     "numerator": 19954,
+     "denominator": 67382
+    },
+    "2023": {
+     "value": 31.3,
+     "numerator": 22792,
+     "denominator": 72823
+    },
+    "2024": {
+     "value": 31.8,
+     "numerator": 23997,
+     "denominator": 75423
+    },
+    "2025": {
+     "value": 32.2,
+     "numerator": 24812,
+     "denominator": 76942
+    }
+   },
+   "napa": {
+    "2008": {
+     "value": 18.3,
+     "numerator": 5957,
+     "denominator": 32482
+    },
+    "2009": {
+     "value": 19.8,
+     "numerator": 7039,
+     "denominator": 35621
+    },
+    "2010": {
+     "value": 20.2,
+     "numerator": 7317,
+     "denominator": 36309
+    },
+    "2011": {
+     "value": 20.4,
+     "numerator": 7578,
+     "denominator": 37066
+    },
+    "2012": {
+     "value": 19.4,
+     "numerator": 7359,
+     "denominator": 37907
+    },
+    "2013": {
+     "value": 19.4,
+     "numerator": 7592,
+     "denominator": 39047
+    },
+    "2014": {
+     "value": 25.3,
+     "numerator": 10246,
+     "denominator": 40500
+    },
+    "2015": {
+     "value": 31.6,
+     "numerator": 13907,
+     "denominator": 44041
+    },
+    "2016": {
+     "value": 31.3,
+     "numerator": 13413,
+     "denominator": 42809
+    },
+    "2017": {
+     "value": 30.5,
+     "numerator": 13081,
+     "denominator": 42900
+    },
+    "2018": {
+     "value": 29.7,
+     "numerator": 12630,
+     "denominator": 42572
+    },
+    "2019": {
+     "value": 29.4,
+     "numerator": 12559,
+     "denominator": 42726
+    },
+    "2020": {
+     "value": 28.9,
+     "numerator": 9796,
+     "denominator": 33861
+    },
+    "2021": {
+     "value": 31.2,
+     "numerator": 11610,
+     "denominator": 37157
+    },
+    "2022": {
+     "value": 33.6,
+     "numerator": 14189,
+     "denominator": 42278
+    },
+    "2023": {
+     "value": 34.6,
+     "numerator": 15585,
+     "denominator": 45088
+    },
+    "2024": {
+     "value": 34.3,
+     "numerator": 15916,
+     "denominator": 46347
+    },
+    "2025": {
+     "value": 34.6,
+     "numerator": 16111,
+     "denominator": 46625
+    }
+   },
+   "san-francisco": {
+    "2008": {
+     "value": 20,
+     "numerator": 35063,
+     "denominator": 175107
+    },
+    "2009": {
+     "value": 21.1,
+     "numerator": 38220,
+     "denominator": 181434
+    },
+    "2010": {
+     "value": 21.2,
+     "numerator": 38560,
+     "denominator": 181683
+    },
+    "2011": {
+     "value": 20.9,
+     "numerator": 39996,
+     "denominator": 191579
+    },
+    "2012": {
+     "value": 24.4,
+     "numerator": 48175,
+     "denominator": 197612
+    },
+    "2013": {
+     "value": 27.5,
+     "numerator": 54066,
+     "denominator": 196752
+    },
+    "2014": {
+     "value": 33.1,
+     "numerator": 66846,
+     "denominator": 201981
+    },
+    "2015": {
+     "value": 37.8,
+     "numerator": 83954,
+     "denominator": 222078
+    },
+    "2016": {
+     "value": 41.6,
+     "numerator": 93151,
+     "denominator": 224118
+    },
+    "2017": {
+     "value": 40,
+     "numerator": 88982,
+     "denominator": 222289
+    },
+    "2018": {
+     "value": 37.8,
+     "numerator": 80334,
+     "denominator": 212660
+    },
+    "2019": {
+     "value": 33.9,
+     "numerator": 69189,
+     "denominator": 204372
+    },
+    "2020": {
+     "value": 34,
+     "numerator": 50420,
+     "denominator": 148173
+    },
+    "2021": {
+     "value": 34.7,
+     "numerator": 55065,
+     "denominator": 158815
+    },
+    "2022": {
+     "value": 34.7,
+     "numerator": 62332,
+     "denominator": 179427
+    },
+    "2023": {
+     "value": 37,
+     "numerator": 74222,
+     "denominator": 200535
+    },
+    "2024": {
+     "value": 37.4,
+     "numerator": 78083,
+     "denominator": 208547
+    },
+    "2025": {
+     "value": 38.8,
+     "numerator": 83614,
+     "denominator": 215581
+    }
+   },
+   "san-mateo": {
+    "2008": {
+     "value": 12.8,
+     "numerator": 19372,
+     "denominator": 150814
+    },
+    "2009": {
+     "value": 16.9,
+     "numerator": 26995,
+     "denominator": 159632
+    },
+    "2010": {
+     "value": 18,
+     "numerator": 28616,
+     "denominator": 158751
+    },
+    "2011": {
+     "value": 18.1,
+     "numerator": 29890,
+     "denominator": 164737
+    },
+    "2012": {
+     "value": 18.7,
+     "numerator": 31810,
+     "denominator": 169938
+    },
+    "2013": {
+     "value": 18.3,
+     "numerator": 31461,
+     "denominator": 171581
+    },
+    "2014": {
+     "value": 28.8,
+     "numerator": 51675,
+     "denominator": 179608
+    },
+    "2015": {
+     "value": 32.3,
+     "numerator": 60690,
+     "denominator": 188061
+    },
+    "2016": {
+     "value": 32,
+     "numerator": 60207,
+     "denominator": 188303
+    },
+    "2017": {
+     "value": 31.6,
+     "numerator": 59518,
+     "denominator": 188322
+    },
+    "2018": {
+     "value": 30.2,
+     "numerator": 55557,
+     "denominator": 184051
+    },
+    "2019": {
+     "value": 28.8,
+     "numerator": 53405,
+     "denominator": 185417
+    },
+    "2020": {
+     "value": 30.8,
+     "numerator": 44317,
+     "denominator": 143740
+    },
+    "2021": {
+     "value": 31.6,
+     "numerator": 48442,
+     "denominator": 153474
+    },
+    "2022": {
+     "value": 32.1,
+     "numerator": 58143,
+     "denominator": 181126
+    },
+    "2023": {
+     "value": 32.4,
+     "numerator": 63465,
+     "denominator": 195955
+    },
+    "2024": {
+     "value": 33.3,
+     "numerator": 67682,
+     "denominator": 202972
+    },
+    "2025": {
+     "value": 32.3,
+     "numerator": 64497,
+     "denominator": 199759
+    }
+   },
+   "santa-clara": {
+    "2008": {
+     "value": 20,
+     "numerator": 66247,
+     "denominator": 330512
+    },
+    "2009": {
+     "value": 21.1,
+     "numerator": 76341,
+     "denominator": 362317
+    },
+    "2010": {
+     "value": 22.1,
+     "numerator": 81398,
+     "denominator": 368303
+    },
+    "2011": {
+     "value": 22.2,
+     "numerator": 84078,
+     "denominator": 378988
+    },
+    "2012": {
+     "value": 21.8,
+     "numerator": 85200,
+     "denominator": 390459
+    },
+    "2013": {
+     "value": 20.8,
+     "numerator": 87368,
+     "denominator": 419244
+    },
+    "2014": {
+     "value": 26.8,
+     "numerator": 119449,
+     "denominator": 445009
+    },
+    "2015": {
+     "value": 31.6,
+     "numerator": 148492,
+     "denominator": 469354
+    },
+    "2016": {
+     "value": 38,
+     "numerator": 178167,
+     "denominator": 468627
+    },
+    "2017": {
+     "value": 36.3,
+     "numerator": 169898,
+     "denominator": 467582
+    },
+    "2018": {
+     "value": 35,
+     "numerator": 159916,
+     "denominator": 456990
+    },
+    "2019": {
+     "value": 32,
+     "numerator": 145836,
+     "denominator": 455447
+    },
+    "2020": {
+     "value": 31.6,
+     "numerator": 112880,
+     "denominator": 356863
+    },
+    "2021": {
+     "value": 33,
+     "numerator": 132954,
+     "denominator": 403362
+    },
+    "2022": {
+     "value": 34.5,
+     "numerator": 168742,
+     "denominator": 488624
+    },
+    "2023": {
+     "value": 34.8,
+     "numerator": 181324,
+     "denominator": 520300
+    },
+    "2024": {
+     "value": 36.7,
+     "numerator": 196226,
+     "denominator": 534528
+    },
+    "2025": {
+     "value": 34.8,
+     "numerator": 186344,
+     "denominator": 535416
+    }
+   },
+   "solano": {
+    "2008": {
+     "value": 34.3,
+     "numerator": 36357,
+     "denominator": 106048
+    },
+    "2009": {
+     "value": 34,
+     "numerator": 43531,
+     "denominator": 127901
+    },
+    "2010": {
+     "value": 32.9,
+     "numerator": 46551,
+     "denominator": 141673
+    },
+    "2011": {
+     "value": 33.3,
+     "numerator": 48384,
+     "denominator": 145111
+    },
+    "2012": {
+     "value": 33,
+     "numerator": 50055,
+     "denominator": 151709
+    },
+    "2013": {
+     "value": 34.4,
+     "numerator": 54015,
+     "denominator": 157080
+    },
+    "2014": {
+     "value": 38.9,
+     "numerator": 65284,
+     "denominator": 168003
+    },
+    "2015": {
+     "value": 42.1,
+     "numerator": 75865,
+     "denominator": 180410
+    },
+    "2016": {
+     "value": 42.5,
+     "numerator": 77527,
+     "denominator": 182547
+    },
+    "2017": {
+     "value": 40.9,
+     "numerator": 75403,
+     "denominator": 184359
+    },
+    "2018": {
+     "value": 38.7,
+     "numerator": 70446,
+     "denominator": 181813
+    },
+    "2019": {
+     "value": 37.2,
+     "numerator": 67656,
+     "denominator": 181860
+    },
+    "2020": {
+     "value": 35.1,
+     "numerator": 49977,
+     "denominator": 142312
+    },
+    "2021": {
+     "value": 35.9,
+     "numerator": 57075,
+     "denominator": 158813
+    },
+    "2022": {
+     "value": 37,
+     "numerator": 67654,
+     "denominator": 182719
+    },
+    "2023": {
+     "value": 36.8,
+     "numerator": 68787,
+     "denominator": 186810
+    },
+    "2024": {
+     "value": 36.8,
+     "numerator": 70542,
+     "denominator": 191800
+    },
+    "2025": {
+     "value": 37.3,
+     "numerator": 71527,
+     "denominator": 191769
+    }
+   },
+   "sonoma": {
+    "2008": {
+     "value": 22.3,
+     "numerator": 24781,
+     "denominator": 110943
+    },
+    "2009": {
+     "value": 24.4,
+     "numerator": 29295,
+     "denominator": 120030
+    },
+    "2010": {
+     "value": 25,
+     "numerator": 31041,
+     "denominator": 124275
+    },
+    "2011": {
+     "value": 24.1,
+     "numerator": 30004,
+     "denominator": 124491
+    },
+    "2012": {
+     "value": 24.1,
+     "numerator": 30486,
+     "denominator": 126636
+    },
+    "2013": {
+     "value": 24.8,
+     "numerator": 32213,
+     "denominator": 129766
+    },
+    "2014": {
+     "value": 30.2,
+     "numerator": 41480,
+     "denominator": 137400
+    },
+    "2015": {
+     "value": 33.4,
+     "numerator": 49455,
+     "denominator": 148234
+    },
+    "2016": {
+     "value": 33.5,
+     "numerator": 52341,
+     "denominator": 156346
+    },
+    "2017": {
+     "value": 31.8,
+     "numerator": 49347,
+     "denominator": 155368
+    },
+    "2018": {
+     "value": 30.5,
+     "numerator": 46751,
+     "denominator": 153466
+    },
+    "2019": {
+     "value": 30.4,
+     "numerator": 45847,
+     "denominator": 150963
+    },
+    "2020": {
+     "value": 28.8,
+     "numerator": 34430,
+     "denominator": 119692
+    },
+    "2021": {
+     "value": 29.8,
+     "numerator": 39416,
+     "denominator": 132418
+    },
+    "2022": {
+     "value": 32.5,
+     "numerator": 49548,
+     "denominator": 152235
+    },
+    "2023": {
+     "value": 33.4,
+     "numerator": 54957,
+     "denominator": 164761
+    },
+    "2024": {
+     "value": 33.4,
+     "numerator": 57724,
+     "denominator": 172741
+    },
+    "2025": {
+     "value": 34.9,
+     "numerator": 61804,
+     "denominator": 177203
+    }
+   },
+   "bay-area": {
+    "2008": {
+     "value": 22.2,
+     "numerator": 364487,
+     "denominator": 1644328
+    },
+    "2009": {
+     "value": 23.6,
+     "numerator": 423941,
+     "denominator": 1798838
+    },
+    "2010": {
+     "value": 24,
+     "numerator": 437844,
+     "denominator": 1826001
+    },
+    "2011": {
+     "value": 23.8,
+     "numerator": 445257,
+     "denominator": 1874098
+    },
+    "2012": {
+     "value": 23.9,
+     "numerator": 465382,
+     "denominator": 1944553
+    },
+    "2013": {
+     "value": 24.3,
+     "numerator": 482429,
+     "denominator": 1983368
+    },
+    "2014": {
+     "value": 30.4,
+     "numerator": 629408,
+     "denominator": 2068021
+    },
+    "2015": {
+     "value": 34,
+     "numerator": 745386,
+     "denominator": 2194021
+    },
+    "2016": {
+     "value": 35.8,
+     "numerator": 791965,
+     "denominator": 2209875
+    },
+    "2017": {
+     "value": 34.6,
+     "numerator": 760202,
+     "denominator": 2199326
+    },
+    "2018": {
+     "value": 33.2,
+     "numerator": 715433,
+     "denominator": 2153565
+    },
+    "2019": {
+     "value": 31.4,
+     "numerator": 673525,
+     "denominator": 2143821
+    },
+    "2020": {
+     "value": 30.3,
+     "numerator": 500364,
+     "denominator": 1651169
+    },
+    "2021": {
+     "value": 31.8,
+     "numerator": 581523,
+     "denominator": 1829111
+    },
+    "2022": {
+     "value": 32.3,
+     "numerator": 686398,
+     "denominator": 2128150
+    },
+    "2023": {
+     "value": 33.6,
+     "numerator": 764176,
+     "denominator": 2277515
+    },
+    "2024": {
+     "value": 34.3,
+     "numerator": 810175,
+     "denominator": 2358939
+    },
+    "2025": {
+     "value": 34.4,
+     "numerator": 817779,
+     "denominator": 2376690
+    }
+   },
+   "california": {
+    "2008": {
+     "value": 26.1,
+     "numerator": 2299043,
+     "denominator": 8812523
+    },
+    "2009": {
+     "value": 28.4,
+     "numerator": 2737203,
+     "denominator": 9639562
+    },
+    "2010": {
+     "value": 28.7,
+     "numerator": 2724596,
+     "denominator": 9504649
+    },
+    "2011": {
+     "value": 28.7,
+     "numerator": 2834117,
+     "denominator": 9884730
+    },
+    "2012": {
+     "value": 28.7,
+     "numerator": 2967090,
+     "denominator": 10329321
+    },
+    "2013": {
+     "value": 30.3,
+     "numerator": 3229596,
+     "denominator": 10650563
+    },
+    "2014": {
+     "value": 38,
+     "numerator": 4290192,
+     "denominator": 11299620
+    },
+    "2015": {
+     "value": 43.4,
+     "numerator": 5234522,
+     "denominator": 12072901
+    },
+    "2016": {
+     "value": 45.6,
+     "numerator": 5625152,
+     "denominator": 12343153
+    },
+    "2017": {
+     "value": 44.8,
+     "numerator": 5603946,
+     "denominator": 12507005
+    },
+    "2018": {
+     "value": 43.9,
+     "numerator": 5364016,
+     "denominator": 12220982
+    },
+    "2019": {
+     "value": 43.4,
+     "numerator": 5348788,
+     "denominator": 12312596
+    },
+    "2020": {
+     "value": 41.4,
+     "numerator": 3958534,
+     "denominator": 9559371
+    },
+    "2021": {
+     "value": 42.6,
+     "numerator": 4441270,
+     "denominator": 10423932
+    },
+    "2022": {
+     "value": 43.9,
+     "numerator": 5174427,
+     "denominator": 11776260
+    },
+    "2023": {
+     "value": 44.5,
+     "numerator": 5493283,
+     "denominator": 12347029
+    },
+    "2024": {
+     "value": 44.2,
+     "numerator": 5735063,
+     "denominator": 12963659,
+     "denominatorSuppressedCells": 2
+    },
+    "2025": {
+     "value": 43.1,
+     "numerator": 5565236,
+     "denominator": 12908940,
+     "denominatorSuppressedCells": 2
+    }
+   }
+  },
+  "pqi_90": {
+   "alameda": {
+    "2005": {
+     "value": 1612.5,
+     "numerator": 15252,
+     "denominator": 1102068,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1515.6,
+     "numerator": 14492,
+     "denominator": 1106823,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1484,
+     "numerator": 14466,
+     "denominator": 1117973,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1406.4,
+     "numerator": 13994,
+     "denominator": 1136417,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1320.1,
+     "numerator": 13459,
+     "denominator": 1155287,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 1314,
+     "numerator": 13704,
+     "denominator": 1169910,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 1230,
+     "numerator": 13168,
+     "denominator": 1186810,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 1114.9,
+     "numerator": 12147,
+     "denominator": 1173980,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 1016.9,
+     "numerator": 11377,
+     "denominator": 1197759,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 963.2,
+     "numerator": 10696,
+     "denominator": 1192027,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 961.9,
+     "numerator": 8497,
+     "denominator": 923607,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1131.4,
+     "numerator": 9913,
+     "denominator": 1304840,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 1079.5,
+     "numerator": 9623,
+     "denominator": 1314687,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 1007.4,
+     "numerator": 9141,
+     "denominator": 1323933,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 1000.3,
+     "numerator": 9217,
+     "denominator": 1329186,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 808.1,
+     "numerator": 7564,
+     "denominator": 1344023,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 834.9,
+     "numerator": 7858,
+     "denominator": 1317990,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 893.6,
+     "numerator": 8509,
+     "denominator": 1311253,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 945.7,
+     "numerator": 9558,
+     "denominator": 1306255,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 848.7,
+     "numerator": 9436,
+     "denominator": 1332423,
+     "era": "ICD-10"
+    }
+   },
+   "contra-costa": {
+    "2005": {
+     "value": 1343.5,
+     "numerator": 9385,
+     "denominator": 744835,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1299.3,
+     "numerator": 9183,
+     "denominator": 747747,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1303.7,
+     "numerator": 9401,
+     "denominator": 755752,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1320.7,
+     "numerator": 9753,
+     "denominator": 767612,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1305.2,
+     "numerator": 9872,
+     "denominator": 780970,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 1311.2,
+     "numerator": 10153,
+     "denominator": 793960,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 1200.1,
+     "numerator": 9555,
+     "denominator": 808054,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 1171.4,
+     "numerator": 9488,
+     "denominator": 793369,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 1050.6,
+     "numerator": 8760,
+     "denominator": 808882,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 998.5,
+     "numerator": 8341,
+     "denominator": 818959,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 1030.2,
+     "numerator": 6781,
+     "denominator": 620275,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1297.3,
+     "numerator": 7769,
+     "denominator": 874355,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 1245,
+     "numerator": 7602,
+     "denominator": 883122,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 1161.7,
+     "numerator": 7226,
+     "denominator": 890018,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 1164.3,
+     "numerator": 7369,
+     "denominator": 894163,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 938,
+     "numerator": 6002,
+     "denominator": 906522,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 992.8,
+     "numerator": 6424,
+     "denominator": 908651,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 1047.5,
+     "numerator": 6882,
+     "denominator": 906227,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 954.5,
+     "numerator": 7204,
+     "denominator": 904586,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 1032.4,
+     "numerator": 7675,
+     "denominator": 921132,
+     "era": "ICD-10"
+    }
+   },
+   "marin": {
+    "2005": {
+     "value": 939.4,
+     "numerator": 1984,
+     "denominator": 194828,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 844.7,
+     "numerator": 1807,
+     "denominator": 194956,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 790.6,
+     "numerator": 1721,
+     "denominator": 196294,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 800.8,
+     "numerator": 1776,
+     "denominator": 197929,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 748.7,
+     "numerator": 1697,
+     "denominator": 199904,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 708.9,
+     "numerator": 1638,
+     "denominator": 201547,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 615.2,
+     "numerator": 1459,
+     "denominator": 203181,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 589.5,
+     "numerator": 1420,
+     "denominator": 200046,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 552.8,
+     "numerator": 1368,
+     "denominator": 202161,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 482.9,
+     "numerator": 1195,
+     "denominator": 201613,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 527.6,
+     "numerator": 1021,
+     "denominator": 152906,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 787,
+     "numerator": 1182,
+     "denominator": 207330,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 736.3,
+     "numerator": 1121,
+     "denominator": 207121,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 694.4,
+     "numerator": 1077,
+     "denominator": 207824,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 639.3,
+     "numerator": 1006,
+     "denominator": 207790,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 501.5,
+     "numerator": 797,
+     "denominator": 209991,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 526.9,
+     "numerator": 845,
+     "denominator": 209428,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 617.9,
+     "numerator": 1005,
+     "denominator": 207716,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 505.8,
+     "numerator": 1070,
+     "denominator": 206190,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 578.9,
+     "numerator": 1203,
+     "denominator": 208562,
+     "era": "ICD-10"
+    }
+   },
+   "napa": {
+    "2005": {
+     "value": 1218.1,
+     "numerator": 1316,
+     "denominator": 99628,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1133.9,
+     "numerator": 1240,
+     "denominator": 100569,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1187.7,
+     "numerator": 1318,
+     "denominator": 101701,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1152.7,
+     "numerator": 1299,
+     "denominator": 102958,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1182.4,
+     "numerator": 1341,
+     "denominator": 103909,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 1203,
+     "numerator": 1382,
+     "denominator": 105302,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 1147.3,
+     "numerator": 1338,
+     "denominator": 106488,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 1017.4,
+     "numerator": 1205,
+     "denominator": 106095,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 951.8,
+     "numerator": 1148,
+     "denominator": 107433,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 921.7,
+     "numerator": 1110,
+     "denominator": 108610,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 810.8,
+     "numerator": 760,
+     "denominator": 82361,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1093.6,
+     "numerator": 912,
+     "denominator": 110813,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 1025,
+     "numerator": 862,
+     "denominator": 110539,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 1037.1,
+     "numerator": 877,
+     "denominator": 110023,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 959.6,
+     "numerator": 821,
+     "denominator": 109823,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 648.2,
+     "numerator": 564,
+     "denominator": 110025,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 661.4,
+     "numerator": 577,
+     "denominator": 109635,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 759.9,
+     "numerator": 668,
+     "denominator": 108501,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 744.1,
+     "numerator": 752,
+     "denominator": 107838,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 791.7,
+     "numerator": 782,
+     "denominator": 108121,
+     "era": "ICD-10"
+    }
+   },
+   "san-francisco": {
+    "2005": {
+     "value": 1318.3,
+     "numerator": 8045,
+     "denominator": 655221,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1238.2,
+     "numerator": 7606,
+     "denominator": 661295,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1231.7,
+     "numerator": 7676,
+     "denominator": 670554,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1254,
+     "numerator": 7937,
+     "denominator": 682007,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1171.2,
+     "numerator": 7514,
+     "denominator": 691485,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 1109.3,
+     "numerator": 7218,
+     "denominator": 694817,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 1041.7,
+     "numerator": 6879,
+     "denominator": 701324,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 1002.3,
+     "numerator": 6712,
+     "denominator": 704162,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 980.7,
+     "numerator": 6685,
+     "denominator": 712981,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 917.1,
+     "numerator": 6235,
+     "denominator": 709035,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 926.6,
+     "numerator": 4901,
+     "denominator": 548383,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1072.9,
+     "numerator": 5855,
+     "denominator": 754286,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 998.6,
+     "numerator": 5520,
+     "denominator": 759469,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 966.9,
+     "numerator": 5403,
+     "denominator": 761819,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 932,
+     "numerator": 5263,
+     "denominator": 761456,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 797.8,
+     "numerator": 4494,
+     "denominator": 753211,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 841.2,
+     "numerator": 4674,
+     "denominator": 698408,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 822.7,
+     "numerator": 4609,
+     "denominator": 697737,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 787.8,
+     "numerator": 5488,
+     "denominator": 698599,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 836.4,
+     "numerator": 5440,
+     "denominator": 715769,
+     "era": "ICD-10"
+    }
+   },
+   "san-mateo": {
+    "2005": {
+     "value": 1058.4,
+     "numerator": 5530,
+     "denominator": 535835,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 979.3,
+     "numerator": 5156,
+     "denominator": 536688,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 999.5,
+     "numerator": 5341,
+     "denominator": 540450,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 974.6,
+     "numerator": 5304,
+     "denominator": 548334,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 908,
+     "numerator": 5034,
+     "denominator": 556343,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 884.6,
+     "numerator": 4993,
+     "denominator": 561671,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 798,
+     "numerator": 4591,
+     "denominator": 567914,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 729.1,
+     "numerator": 4273,
+     "denominator": 563760,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 755.3,
+     "numerator": 4510,
+     "denominator": 572187,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 678.8,
+     "numerator": 4035,
+     "denominator": 567038,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 696.2,
+     "numerator": 3250,
+     "denominator": 438734,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 939.3,
+     "numerator": 3443,
+     "denominator": 606370,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 920.2,
+     "numerator": 3412,
+     "denominator": 609125,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 862.7,
+     "numerator": 3240,
+     "denominator": 611107,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 877.9,
+     "numerator": 3329,
+     "denominator": 610464,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 697.2,
+     "numerator": 2637,
+     "denominator": 610380,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 754.7,
+     "numerator": 2855,
+     "denominator": 594122,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 806,
+     "numerator": 3084,
+     "denominator": 588683,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 751.6,
+     "numerator": 3481,
+     "denominator": 587135,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 720.2,
+     "numerator": 3428,
+     "denominator": 602707,
+     "era": "ICD-10"
+    }
+   },
+   "santa-clara": {
+    "2005": {
+     "value": 1188.5,
+     "numerator": 12625,
+     "denominator": 1267009,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1154.8,
+     "numerator": 12525,
+     "denominator": 1280352,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1100.5,
+     "numerator": 12228,
+     "denominator": 1297418,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1100.6,
+     "numerator": 12553,
+     "denominator": 1319407,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1006.2,
+     "numerator": 11785,
+     "denominator": 1339490,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 952.6,
+     "numerator": 11451,
+     "denominator": 1357407,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 876.6,
+     "numerator": 10837,
+     "denominator": 1377352,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 812.6,
+     "numerator": 10250,
+     "denominator": 1358776,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 829.1,
+     "numerator": 10764,
+     "denominator": 1383328,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 796.5,
+     "numerator": 10343,
+     "denominator": 1385342,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 835.6,
+     "numerator": 8586,
+     "denominator": 1063381,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1278.3,
+     "numerator": 10458,
+     "denominator": 1493296,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 1272.1,
+     "numerator": 10581,
+     "denominator": 1501944,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 1127.6,
+     "numerator": 9519,
+     "denominator": 1508214,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 1143.5,
+     "numerator": 9770,
+     "denominator": 1507624,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 912.4,
+     "numerator": 7848,
+     "denominator": 1520713,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 961.8,
+     "numerator": 8307,
+     "denominator": 1493505,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 1071.9,
+     "numerator": 9365,
+     "denominator": 1490785,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 978.8,
+     "numerator": 10400,
+     "denominator": 1503217,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 930.1,
+     "numerator": 10607,
+     "denominator": 1552491,
+     "era": "ICD-10"
+    }
+   },
+   "solano": {
+    "2005": {
+     "value": 1588.6,
+     "numerator": 4076,
+     "denominator": 301678,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1603.9,
+     "numerator": 4190,
+     "denominator": 303214,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1573.6,
+     "numerator": 4188,
+     "denominator": 304287,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1452.7,
+     "numerator": 3950,
+     "denominator": 306167,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1409.4,
+     "numerator": 3922,
+     "denominator": 308635,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 1502.2,
+     "numerator": 4297,
+     "denominator": 313165,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 1271.9,
+     "numerator": 3709,
+     "denominator": 316734,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 1148.6,
+     "numerator": 3423,
+     "denominator": 312400,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 1082.6,
+     "numerator": 3326,
+     "denominator": 317212,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 1058.2,
+     "numerator": 3265,
+     "denominator": 320144,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 990.8,
+     "numerator": 2408,
+     "denominator": 242676,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1278.1,
+     "numerator": 3113,
+     "denominator": 339769,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 1192.3,
+     "numerator": 2979,
+     "denominator": 344415,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 1154.5,
+     "numerator": 2946,
+     "denominator": 347091,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 1137.5,
+     "numerator": 2957,
+     "denominator": 348999,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 945.1,
+     "numerator": 2489,
+     "denominator": 353295,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 971.8,
+     "numerator": 2579,
+     "denominator": 352161,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 945.2,
+     "numerator": 2551,
+     "denominator": 351591,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 1036,
+     "numerator": 2971,
+     "denominator": 351690,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 921.3,
+     "numerator": 2908,
+     "denominator": 357585,
+     "era": "ICD-10"
+    }
+   },
+   "sonoma": {
+    "2005": {
+     "value": 1031,
+     "numerator": 3683,
+     "denominator": 358116,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1023.9,
+     "numerator": 3694,
+     "denominator": 358614,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 997.3,
+     "numerator": 3663,
+     "denominator": 361223,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 939.4,
+     "numerator": 3532,
+     "denominator": 366471,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 886.2,
+     "numerator": 3410,
+     "denominator": 372373,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 872.9,
+     "numerator": 3428,
+     "denominator": 377723,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 811.7,
+     "numerator": 3259,
+     "denominator": 381767,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 737.5,
+     "numerator": 3013,
+     "denominator": 375444,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 694.6,
+     "numerator": 2913,
+     "denominator": 380676,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 657.7,
+     "numerator": 2748,
+     "denominator": 383621,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 705.7,
+     "numerator": 2319,
+     "denominator": 289219,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 897.3,
+     "numerator": 2650,
+     "denominator": 401275,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 866.9,
+     "numerator": 2604,
+     "denominator": 402493,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 870.2,
+     "numerator": 2631,
+     "denominator": 399482,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 921.6,
+     "numerator": 2817,
+     "denominator": 396825,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 740.1,
+     "numerator": 2237,
+     "denominator": 393987,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 757,
+     "numerator": 2310,
+     "denominator": 392214,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 887.3,
+     "numerator": 2749,
+     "denominator": 392503,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 886.5,
+     "numerator": 3154,
+     "denominator": 391558,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 798.5,
+     "numerator": 3109,
+     "denominator": 395970,
+     "era": "ICD-10"
+    }
+   },
+   "bay-area": {
+    "2005": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    }
+   },
+   "california": {
+    "2005": {
+     "value": 1538.8,
+     "numerator": 354845,
+     "denominator": 26447767,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 1458.3,
+     "numerator": 341057,
+     "denominator": 26679922,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 1449.3,
+     "numerator": 345459,
+     "denominator": 26935991,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 1437.5,
+     "numerator": 349989,
+     "denominator": 27272115,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 1386,
+     "numerator": 344861,
+     "denominator": 27630967,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 1346.5,
+     "numerator": 342517,
+     "denominator": 28000795,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 1291.4,
+     "numerator": 336265,
+     "denominator": 28396885,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 1211.3,
+     "numerator": 320331,
+     "denominator": 27818744,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 1160.3,
+     "numerator": 314233,
+     "denominator": 28195728,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 1094.9,
+     "numerator": 299059,
+     "denominator": 28842375,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 1108.8,
+     "numerator": 235765,
+     "denominator": 21475326,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 1183.7,
+     "numerator": 276099,
+     "denominator": 30060649,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 1157.7,
+     "numerator": 274853,
+     "denominator": 30287704,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 1103,
+     "numerator": 266170,
+     "denominator": 30462998,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 1112.5,
+     "numerator": 272402,
+     "denominator": 30556609,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 885.8,
+     "numerator": 217819,
+     "denominator": 30683421,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 903.5,
+     "numerator": 223589,
+     "denominator": 30490128,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 972,
+     "numerator": 243343,
+     "denominator": 30523322,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 941,
+     "numerator": 270643,
+     "denominator": 30519535,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 964.4,
+     "numerator": 279905,
+     "denominator": 31012717,
+     "era": "ICD-10"
+    }
+   }
+  },
+  "pqi_15": {
+   "alameda": {
+    "2005": {
+     "value": 44.2,
+     "numerator": 216,
+     "denominator": 478745,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 39.2,
+     "numerator": 191,
+     "denominator": 476939,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 34.6,
+     "numerator": 169,
+     "denominator": 479051,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 38.8,
+     "numerator": 192,
+     "denominator": 485534,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 37.5,
+     "numerator": 187,
+     "denominator": 490215,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 40.1,
+     "numerator": 200,
+     "denominator": 490704,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 41.2,
+     "numerator": 206,
+     "denominator": 493017,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 35.7,
+     "numerator": 172,
+     "denominator": 464820,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 28.5,
+     "numerator": 140,
+     "denominator": 474184,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 30.3,
+     "numerator": 146,
+     "denominator": 470235,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 30,
+     "numerator": 112,
+     "denominator": 356530,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 28,
+     "numerator": 104,
+     "denominator": 545690,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 25.9,
+     "numerator": 97,
+     "denominator": 548468,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 17.8,
+     "numerator": 67,
+     "denominator": 550499,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 20.4,
+     "numerator": 77,
+     "denominator": 551213,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 10.6,
+     "numerator": 40,
+     "denominator": 551425,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 13.9,
+     "numerator": 50,
+     "denominator": 524087,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 11.3,
+     "numerator": 40,
+     "denominator": 516501,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 15.1,
+     "numerator": 63,
+     "denominator": 507617,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 17.8,
+     "numerator": 78,
+     "denominator": 518937,
+     "era": "ICD-10"
+    }
+   },
+   "contra-costa": {
+    "2005": {
+     "value": 40.4,
+     "numerator": 118,
+     "denominator": 282968,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 36.5,
+     "numerator": 106,
+     "denominator": 281921,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 32,
+     "numerator": 93,
+     "denominator": 283099,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 29,
+     "numerator": 85,
+     "denominator": 285643,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 37.3,
+     "numerator": 110,
+     "denominator": 288073,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 37.5,
+     "numerator": 111,
+     "denominator": 290071,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 36.9,
+     "numerator": 110,
+     "denominator": 292785,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 31.4,
+     "numerator": 88,
+     "denominator": 269670,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 37.8,
+     "numerator": 108,
+     "denominator": 275425,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 31,
+     "numerator": 89,
+     "denominator": 280834,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 34,
+     "numerator": 73,
+     "denominator": 204481,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 34.3,
+     "numerator": 70,
+     "denominator": 315451,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 34.5,
+     "numerator": 71,
+     "denominator": 317872,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 30,
+     "numerator": 62,
+     "denominator": 319067,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 28.1,
+     "numerator": 58,
+     "denominator": 318313,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 14.9,
+     "numerator": 31,
+     "denominator": 321959,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 13,
+     "numerator": 27,
+     "denominator": 321140,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 11.2,
+     "numerator": 23,
+     "denominator": 315630,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 12.9,
+     "numerator": 32,
+     "denominator": 310499,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 15.4,
+     "numerator": 34,
+     "denominator": 317178,
+     "era": "ICD-10"
+    }
+   },
+   "marin": {
+    "2005": {
+     "value": 19.4,
+     "numerator": 12,
+     "denominator": 59120,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 18.2,
+     "numerator": 11,
+     "denominator": 57994,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 6.7,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 5,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 10.2,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 10.3,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 10.5,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 14.9,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 7.5,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 1.9,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 5.2,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 52.2,
+     "numerator": 14,
+     "denominator": 53936,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 0,
+     "numerator": 0,
+     "denominator": 54641,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    }
+   },
+   "napa": {
+    "2005": {
+     "value": 27.5,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 27.7,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 13.7,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 16.3,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 8.1,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 35,
+     "numerator": 13,
+     "denominator": 37394,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 29.3,
+     "numerator": 11,
+     "denominator": 37786,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 13.7,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 2.7,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 8.1,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 7.1,
+     "numerator": null,
+     "denominator": null,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 0,
+     "numerator": 0,
+     "denominator": 37799,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 0,
+     "numerator": 0,
+     "denominator": 36961,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    }
+   },
+   "san-francisco": {
+    "2005": {
+     "value": 19.2,
+     "numerator": 58,
+     "denominator": 297869,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 16.4,
+     "numerator": 50,
+     "denominator": 300692,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 19.7,
+     "numerator": 61,
+     "denominator": 305121,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 24.5,
+     "numerator": 77,
+     "denominator": 310725,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 17.3,
+     "numerator": 55,
+     "denominator": 314447,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 21.6,
+     "numerator": 68,
+     "denominator": 312777,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 16.2,
+     "numerator": 51,
+     "denominator": 312996,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 17.2,
+     "numerator": 54,
+     "denominator": 308280,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 17.3,
+     "numerator": 55,
+     "denominator": 311761,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 16.3,
+     "numerator": 51,
+     "denominator": 307536,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 13.6,
+     "numerator": 33,
+     "denominator": 237312,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 17.8,
+     "numerator": 43,
+     "denominator": 342356,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 18.4,
+     "numerator": 45,
+     "denominator": 345691,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 21.6,
+     "numerator": 53,
+     "denominator": 346984,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 23.2,
+     "numerator": 57,
+     "denominator": 346033,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 13.1,
+     "numerator": 31,
+     "denominator": 334713,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 12.7,
+     "numerator": 26,
+     "denominator": 286262,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 11.8,
+     "numerator": 24,
+     "denominator": 286877,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 17,
+     "numerator": 50,
+     "denominator": 285669,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 11.9,
+     "numerator": 35,
+     "denominator": 297013,
+     "era": "ICD-10"
+    }
+   },
+   "san-mateo": {
+    "2005": {
+     "value": 18.2,
+     "numerator": 39,
+     "denominator": 208341,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 20.3,
+     "numerator": 43,
+     "denominator": 206505,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 16.1,
+     "numerator": 34,
+     "denominator": 206046,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 12.2,
+     "numerator": 26,
+     "denominator": 208316,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 16.7,
+     "numerator": 36,
+     "denominator": 210096,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 17.7,
+     "numerator": 38,
+     "denominator": 209256,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 14.5,
+     "numerator": 31,
+     "denominator": 209814,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 17,
+     "numerator": 35,
+     "denominator": 198491,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 11.9,
+     "numerator": 25,
+     "denominator": 201912,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 9.9,
+     "numerator": 20,
+     "denominator": 197167,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 12.6,
+     "numerator": 20,
+     "denominator": 151335,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 22.7,
+     "numerator": 26,
+     "denominator": 226481,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 19.9,
+     "numerator": 23,
+     "denominator": 228067,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 17.3,
+     "numerator": 20,
+     "denominator": 228821,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 14.7,
+     "numerator": 17,
+     "denominator": 228475,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 17.9,
+     "numerator": 19,
+     "denominator": 210520,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 15,
+     "numerator": 20,
+     "denominator": 207960,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 10.7,
+     "numerator": 17,
+     "denominator": 217137,
+     "era": "ICD-10"
+    }
+   },
+   "santa-clara": {
+    "2005": {
+     "value": 24.3,
+     "numerator": 138,
+     "denominator": 560804,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 22.1,
+     "numerator": 126,
+     "denominator": 561660,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 20.4,
+     "numerator": 117,
+     "denominator": 564346,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 16.6,
+     "numerator": 96,
+     "denominator": 568884,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 14,
+     "numerator": 81,
+     "denominator": 570557,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 14.4,
+     "numerator": 83,
+     "denominator": 569544,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 15.4,
+     "numerator": 89,
+     "denominator": 571151,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 15.8,
+     "numerator": 87,
+     "denominator": 534054,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 16.6,
+     "numerator": 92,
+     "denominator": 539987,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 15.4,
+     "numerator": 85,
+     "denominator": 539646,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 16.7,
+     "numerator": 69,
+     "denominator": 400842,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 25.8,
+     "numerator": 79,
+     "denominator": 616061,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 22.4,
+     "numerator": 69,
+     "denominator": 619315,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 19.4,
+     "numerator": 60,
+     "denominator": 622834,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 23.3,
+     "numerator": 72,
+     "denominator": 621830,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 12.9,
+     "numerator": 40,
+     "denominator": 628578,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 14.7,
+     "numerator": 44,
+     "denominator": 605302,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 16.4,
+     "numerator": 49,
+     "denominator": 604845,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 18.7,
+     "numerator": 72,
+     "denominator": 612319,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 14.6,
+     "numerator": 64,
+     "denominator": 642293,
+     "era": "ICD-10"
+    }
+   },
+   "solano": {
+    "2005": {
+     "value": 38.8,
+     "numerator": 48,
+     "denominator": 124003,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 39,
+     "numerator": 48,
+     "denominator": 123585,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 31.2,
+     "numerator": 38,
+     "denominator": 122789,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 28.9,
+     "numerator": 35,
+     "denominator": 122066,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 30.6,
+     "numerator": 37,
+     "denominator": 121666,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 36.3,
+     "numerator": 44,
+     "denominator": 122182,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 28,
+     "numerator": 34,
+     "denominator": 123331,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 27.6,
+     "numerator": 32,
+     "denominator": 116139,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 30.5,
+     "numerator": 36,
+     "denominator": 118421,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 26.7,
+     "numerator": 31,
+     "denominator": 117985,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 15.7,
+     "numerator": 14,
+     "denominator": 88761,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 35.4,
+     "numerator": 31,
+     "denominator": 132297,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 22.5,
+     "numerator": 20,
+     "denominator": 133893,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 33.5,
+     "numerator": 30,
+     "denominator": 134482,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 24.5,
+     "numerator": 22,
+     "denominator": 134765,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 24.4,
+     "numerator": 22,
+     "denominator": 134805,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 20.2,
+     "numerator": 18,
+     "denominator": 132848,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 21.7,
+     "numerator": 23,
+     "denominator": 130783,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 20,
+     "numerator": 22,
+     "denominator": 132345,
+     "era": "ICD-10"
+    }
+   },
+   "sonoma": {
+    "2005": {
+     "value": 35,
+     "numerator": 46,
+     "denominator": 131873,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 26.8,
+     "numerator": 35,
+     "denominator": 131251,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 29.8,
+     "numerator": 39,
+     "denominator": 131813,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 25.7,
+     "numerator": 34,
+     "denominator": 133222,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 19.5,
+     "numerator": 26,
+     "denominator": 134995,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 23.9,
+     "numerator": 32,
+     "denominator": 135834,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 26.1,
+     "numerator": 35,
+     "denominator": 136021,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 18.9,
+     "numerator": 24,
+     "denominator": 126413,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 28.7,
+     "numerator": 37,
+     "denominator": 127899,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 22.6,
+     "numerator": 29,
+     "denominator": 130051,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 21.9,
+     "numerator": 21,
+     "denominator": 93742,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 20,
+     "numerator": 18,
+     "denominator": 140043,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 23.5,
+     "numerator": 21,
+     "denominator": 139191,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 23.8,
+     "numerator": 21,
+     "denominator": 136877,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 15.2,
+     "numerator": 13,
+     "denominator": 133079,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Cell suppressed for small numbers"
+     },
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 15.4,
+     "numerator": 16,
+     "denominator": 127875,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 11.2,
+     "numerator": 12,
+     "denominator": 129002,
+     "era": "ICD-10"
+    }
+   },
+   "bay-area": {
+    "2005": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "missing": "not_published",
+     "era": "ICD-10"
+    }
+   },
+   "california": {
+    "2005": {
+     "value": 35,
+     "numerator": 4051,
+     "denominator": 11562587,
+     "era": "ICD-9"
+    },
+    "2006": {
+     "value": 30.1,
+     "numerator": 3496,
+     "denominator": 11589751,
+     "era": "ICD-9"
+    },
+    "2007": {
+     "value": 29,
+     "numerator": 3364,
+     "denominator": 11618733,
+     "era": "ICD-9"
+    },
+    "2008": {
+     "value": 29.9,
+     "numerator": 3488,
+     "denominator": 11679713,
+     "era": "ICD-9"
+    },
+    "2009": {
+     "value": 32.8,
+     "numerator": 3841,
+     "denominator": 11741113,
+     "era": "ICD-9"
+    },
+    "2010": {
+     "value": 30.4,
+     "numerator": 3568,
+     "denominator": 11789003,
+     "era": "ICD-9"
+    },
+    "2011": {
+     "value": 29.3,
+     "numerator": 3454,
+     "denominator": 11886080,
+     "era": "ICD-9"
+    },
+    "2012": {
+     "value": 30.2,
+     "numerator": 3362,
+     "denominator": 11043658,
+     "era": "ICD-9"
+    },
+    "2013": {
+     "value": 27.5,
+     "numerator": 3095,
+     "denominator": 11165135,
+     "era": "ICD-9"
+    },
+    "2014": {
+     "value": 25.2,
+     "numerator": 2886,
+     "denominator": 11509846,
+     "era": "ICD-9"
+    },
+    "2015": {
+     "value": 25,
+     "numerator": 2095,
+     "denominator": 8228254,
+     "era": "ICD-9"
+    },
+    "2016": {
+     "value": 26.5,
+     "numerator": 2477,
+     "denominator": 12426988,
+     "era": "ICD-10"
+    },
+    "2017": {
+     "value": 25.3,
+     "numerator": 2381,
+     "denominator": 12481631,
+     "era": "ICD-10"
+    },
+    "2018": {
+     "value": 23.9,
+     "numerator": 2265,
+     "denominator": 12516491,
+     "era": "ICD-10"
+    },
+    "2019": {
+     "value": 25.9,
+     "numerator": 2454,
+     "denominator": 12494711,
+     "era": "ICD-10"
+    },
+    "2020": {
+     "value": 15.7,
+     "numerator": 1485,
+     "denominator": 12488725,
+     "era": "ICD-10"
+    },
+    "2021": {
+     "value": 14.8,
+     "numerator": 1379,
+     "denominator": 12233964,
+     "era": "ICD-10"
+    },
+    "2022": {
+     "value": 18,
+     "numerator": 1673,
+     "denominator": 12203219,
+     "era": "ICD-10"
+    },
+    "2023": {
+     "value": 16.4,
+     "numerator": 1925,
+     "denominator": 12035094,
+     "era": "ICD-10"
+    },
+    "2024": {
+     "value": 17.1,
+     "numerator": 2067,
+     "denominator": 12247300,
+     "era": "ICD-10"
+    }
+   }
+  }
+ },
+ "sources": [
+  {
+   "path": "data/raw/ed_sex_by_county.csv",
+   "role": "input",
+   "sha256": "19739c51c5ab41bfaa4b9b41420488dc09133e59c6baa19bd10cb6638b3549ec",
+   "rows": 2855
+  },
+  {
+   "path": "data/raw/ed_expected_payer_by_county.csv",
+   "role": "input",
+   "sha256": "20af0d7507a5702aab744bdfdb436097dd8ee4bc9cd238812026fd04f799d6f5",
+   "rows": 18424
+  },
+  {
+   "path": "data/raw/ed_disposition_by_county.csv",
+   "role": "input",
+   "sha256": "cebba8cf3d609099c6467e89a1ead3202360613f888b562c687fb8f207b026ca",
+   "rows": 15870
+  },
+  {
+   "path": "data/raw/pqi_preventable_hospitalizations_by_county_2005-2024.csv",
+   "role": "input",
+   "sha256": "7f28b8c8ba88a6e946fa536dda6a7a637afdc0cc7c7a9041590b46642d3faa26",
+   "rows": 17818
+  },
+  {
+   "path": "data/raw/dof_e2_county_population_2010-2025.csv",
+   "role": "input",
+   "sha256": "74d906d9a2f03b5546f5a406aa79b9ab59f7b3299dec2a4b912cadee97778fd8",
+   "rows": 944
+  },
+  {
+   "path": "data/geo/bay-area-counties.census-cb-2023-500k.geojson",
+   "role": "input",
+   "sha256": "1e1af422e592486648b01dd9e6bce1830234726d74c2243ea0e05b9441f3ff6f",
+   "rows": 0
+  },
+  {
+   "path": "data/raw/pqi_data_dictionary.csv",
+   "role": "reference",
+   "sha256": "30cc8dbda2298a87ca6a120ca1d73128c99e56edd1c46d5765824bc78f0417bb",
+   "rows": 16
+  },
+  {
+   "path": "data/raw/dof/dof_e2_county_population_2010-2019.xlsx",
+   "role": "derivation",
+   "sha256": "f506f08fa80a56efa0c150aec690be702e7aafd437d8c48ea7d8fa841d734f5d",
+   "rows": 0
+  },
+  {
+   "path": "data/raw/dof/dof_e2_county_population_2020-2025.xlsx",
+   "role": "derivation",
+   "sha256": "967bad41ec264a6e9e597af810ca48226bdf78838485f1f396cebdd5eaf9b61d",
+   "rows": 0
+  }
+ ],
+ "dataIssues": [
+  "ED visit rates start in 2010: the ED files go back to 2008 and 2009, but no DOF E-2 population file for those years is in the repo, so they are left out.",
+  "PQI rows marked suppressed (annotation code 1) still print a risk-adjusted rate in 18 Bay Area county cells (PQI #15: 18, PQI #90: 0) and 0 statewide cells. Following the data rules, the atlas treats them as suppressed and shows no value.",
+  "12 Bay Area disposition cells and 0 Bay Area payer cells are suppressed. They are left out of the denominators and counted on each value.",
+  "In 2025, the Bay Area payer file totals 244 fewer ER visits than the sex file (2,376,690 vs 2,376,934), with no suppressed Bay Area payer cells to explain it. Visit totals use the sex file; payer shares use the payer file's own total.",
+  "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
+  "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals."
+ ]
+}
