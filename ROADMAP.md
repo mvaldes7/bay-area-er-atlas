@@ -113,3 +113,4 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 | A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | Done (PR 2): verified via the CHHS CKAN API on Nov 27, 2026 |
 | A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | Done (PR 2): notes for Bay Area and California in the detail view and table footer |
 | A-22 | Mission review: the original "why do people end up in the ER" framing overstates what aggregate public data can establish. Reframe as comparing utilization signals and identifying gaps for further investigation. | Mission/narrative review | Done |
+| A-23 | CI source fingerprints differed between Windows and Linux checkouts because text-file line endings were hashed as raw bytes. Normalize text inputs before hashing. | CI reproducibility | Done |

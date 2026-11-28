@@ -21,7 +21,10 @@ function describe(rel: string, role: SourceFile["role"]): SourceFile {
   const rows = !rel.endsWith(".csv")
     ? 0
     : buf.toString("utf8").split(/\r?\n/).filter((l) => l.trim() !== "").length - 1;
-  return { path: rel, role, sha256: createHash("sha256").update(buf).digest("hex"), rows };
+  // Git may check text files out with CRLF on Windows and LF on Linux.
+  // Hash normalized text so source fingerprints stay reproducible across OSes.
+  const hashInput = /\.(csv|geojson)$/i.test(rel) ? buf.toString("utf8").replace(/\r\n/g, "\n") : buf;
+  return { path: rel, role, sha256: createHash("sha256").update(hashInput).digest("hex"), rows };
 }
 
 export function runPipeline(outDir = join(root, "public", "data")) {
