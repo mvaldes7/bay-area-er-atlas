@@ -4,7 +4,7 @@ test.describe("home page", () => {
   test("leads with the question and the Solano vs San Francisco hook", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Bay Area ER Atlas/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is my county’s ER use unusual, and why?");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("How does emergency care use differ across Bay Area counties?");
     await expect(page.getByTestId("hook-solano")).toHaveText("424.6");
     await expect(page.getByTestId("hook-sf")).toHaveText("255.8");
   });

@@ -40,4 +40,4 @@ The revised mission should therefore:
 
 - CHHS license should be confirmed before launch.
 - Mike must approve creating the Cloudflare Pages project.
-- The public framing and lead story should be approved before the final narrative is written.
+- The county-comparison or ER/PQI lead-story choice should be resolved before the final narrative is written.

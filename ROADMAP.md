@@ -74,7 +74,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M2-10 | Reframe the public mission around comparing ER utilization signals and identifying questions, rather than claiming causal explanations | Updated homepage framing and mission wording | Planned |
+| M2-10 | Reframe the public mission around comparing ER utilization signals and identifying questions, rather than claiming causal explanations | Updated homepage framing and mission wording | In progress |
 | M2-11 | Complete a coherent MVP sequence: Bay Area/California trend, payer mix, preventable-hospitalization context, methods, and evidence-led takeaways | MVP explainer | Planned |
 | M2-12 | Keep resident-based and hospital-location measures explicitly separate in the narrative | Wording and chapter structure | Planned |
 | M5-3 | Clinically review and source "where to go instead" guidance before publishing it | Clinical-reviewed clinic guide | Blocked (requires sources and review) |
@@ -111,4 +111,4 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 | A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | Done (PR 2) |
 | A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | Done (PR 2): verified via the CHHS CKAN API on Nov 27, 2026 |
 | A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | Done (PR 2): notes for Bay Area and California in the detail view and table footer |
-| A-22 | Mission review: the original "why do people end up in the ER" framing overstates what aggregate public data can establish. Reframe as comparing utilization signals and identifying gaps for further investigation. | Mission/narrative review | Planned |
+| A-22 | Mission review: the original "why do people end up in the ER" framing overstates what aggregate public data can establish. Reframe as comparing utilization signals and identifying gaps for further investigation. | Mission/narrative review | In progress |

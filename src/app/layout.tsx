@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bay Area ER Atlas: is my county's ER use unusual?",
+  title: "Bay Area ER Atlas: how emergency care use differs",
   description:
     "Compare ER use, Medi-Cal share, patients leaving against advice, and preventable hospitalizations across the nine Bay Area counties, from California HCAI open data.",
 };

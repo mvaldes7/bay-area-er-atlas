@@ -13,9 +13,11 @@ const { atlas } = runPipeline(tmp);
 const v = (m: string, area: string, year: number): Cell => atlas.values[m][area][String(year)];
 
 describe("pipeline output on the real HCAI files", () => {
-  it("is byte-for-byte identical to the committed public/data files", () => {
+  it("is identical to the committed public/data files regardless of checkout line endings", () => {
     for (const f of ["atlas.json", "counties.geojson"]) {
-      expect(readFileSync(join(tmp, f), "utf8")).toBe(readFileSync(join("public", "data", f), "utf8"));
+      const rebuilt = readFileSync(join(tmp, f), "utf8").replace(/\r\n/g, "\n");
+      const committed = readFileSync(join("public", "data", f), "utf8").replace(/\r\n/g, "\n");
+      expect(rebuilt).toBe(committed);
     }
   });
 

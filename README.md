@@ -1,6 +1,6 @@
 # Bay Area ER Atlas
 
-**Is my county's ER use unusual, and why?** An explainer on why people in the nine Bay Area counties end up in the ER, and what that says about gaps in care. Built from California HCAI and Department of Finance open data, as a static site with no database.
+**How does emergency care use differ across Bay Area counties, and what questions do those differences raise?** An explainer comparing utilization signals across the nine counties, without claiming that aggregate public data establishes causes for individual visits or gaps in care. Built from California HCAI and Department of Finance open data, as a static site with no database.
 
 In 2025, Solano residents made 424.6 ER treat-and-release visits per 1,000 people; San Francisco residents made 255.8.
 
