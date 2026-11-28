@@ -77,6 +77,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | M2-10 | Reframe the public mission around comparing ER utilization signals and identifying questions, rather than claiming causal explanations | Updated homepage framing and mission wording | Done |
 | M2-11 | Complete a coherent MVP sequence: Bay Area/California trend, payer mix, preventable-hospitalization context, methods, and evidence-led takeaways | MVP explainer | Planned |
 | M2-12 | Keep resident-based and hospital-location measures explicitly separate in the narrative | Wording and chapter structure | Planned |
+| M2-13 | Redesign the public UI with a clearer editorial visual system while preserving chart, map, table, and mobile accessibility | Redesigned responsive interface | Done |
 | M5-3 | Clinically review and source "where to go instead" guidance before publishing it | Clinical-reviewed clinic guide | Blocked (requires sources and review) |
 
 ## Audit findings
