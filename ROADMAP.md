@@ -9,10 +9,10 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | ID | Task | Output | Status |
 |---|---|---|---|
 | M0-1 | Mike approves creating repo `mvaldes7/bay-area-er-atlas` | Approval | Done (Nov 27, 2026; private repo) |
-| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | In progress (PR 1). LICENSE waits on Mike's choice |
-| M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
-| M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | In progress (PR 1) |
-| M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | In progress (PR 1) |
+| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | In progress (PR 1 merged). LICENSE waits on Mike's choice |
+| M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1 merged: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
+| M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | Done (PR 1, merged 62ed57b) |
+| M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | Done (PR 1, merged 62ed57b) |
 
 ## M1 Data
 
@@ -20,26 +20,26 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 |---|---|---|---|
 | M1-1 | Load CSVs into SQL Server (SSMS) | `HcaiBayArea` database | Planned (Mike, on his machine) |
 | M1-2 | Add tables and loads for the facility pivot (age, payer, disposition) and the ED volume and capacity file | New SQL | Planned |
-| M1-3 | Reproduce research and computed numbers; add check script | Pass/fail checks | In progress (PR 1: unit tests check the brief's ER, payer, AMA and PQI figures; SQL-side checks planned) |
-| M1-4 | New queries: PQI trend, PQI composites and conditions, age profile, hospital context | `sql/04_...` | In progress (PR 1: `sql/04_atlas_measures.sql` covers per-county trends for the atlas measures; composites, age and hospital context planned) |
+| M1-3 | Reproduce research and computed numbers; add check script | Pass/fail checks | In progress (PR 1 merged: unit tests check the brief's ER, payer, AMA and PQI figures; SQL-side checks planned) |
+| M1-4 | New queries: PQI trend, PQI composites and conditions, age profile, hospital context | `sql/04_...` | In progress (PR 1 merged: `sql/04_atlas_measures.sql` covers per-county trends for the atlas measures; composites, age and hospital context planned) |
 | M1-5 | Researcher adds same-hospital admission counts by hospital location | Admission share data | Planned |
-| M1-6 | Export to static JSON (nulls plus annotation codes for hidden cells) | `scripts/pipeline`, `public/data/*.json` | In progress (PR 1). Changed from the plan: a TypeScript pipeline reads the CSVs directly, so it runs on the box and in CI with no SQL Server; the SQL stays as the SSMS check |
-| M1-7 | JSON shape checks (label, denominator, vintage, preliminary flag on every rate) | Tests | In progress (PR 1: unit tests; a formal JSON schema file is planned) |
-| M1-8 | Pipeline reproducibility check in CI (`pnpm data:check`) | CI step | In progress (PR 1) |
+| M1-6 | Export to static JSON (nulls plus annotation codes for hidden cells) | `scripts/pipeline`, `public/data/*.json` | In progress (PR 1 merged). Changed from the plan: a TypeScript pipeline reads the CSVs directly, so it runs on the box and in CI with no SQL Server; the SQL stays as the SSMS check |
+| M1-7 | JSON shape checks (label, denominator, vintage, preliminary flag on every rate) | Tests | In progress (PR 1 merged: unit tests; a formal JSON schema file is planned) |
+| M1-8 | Pipeline reproducibility check in CI (`pnpm data:check`) | CI step | Done (PR 1, merged 62ed57b) |
 
 ## M2 MVP site
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M2-1 | Scaffold static site (Next.js, TypeScript, static export) | App skeleton | In progress (PR 1) |
-| M2-2 | Chapter 1: V1, V2, county picker | Section | In progress (PR 1: Solano vs SF hook, county picker and per-county trend; full V1 Bay Area vs California chart planned) |
+| M2-1 | Scaffold static site (Next.js, TypeScript, static export) | App skeleton | Done (PR 1, merged 62ed57b) |
+| M2-2 | Chapter 1: V1, V2, county picker | Section | In progress (PR 1 merged: Solano vs SF hook, county picker and per-county trend; full V1 Bay Area vs California chart planned) |
 | M2-3 | Chapter 2: V3, V4, V5 | Section | Planned (PR 1 has Medi-Cal share on the map only) |
 | M2-4 | Chapter 3: V6, V7, V8 | Section | Planned (PR 1 has PQI #90 on the map and trend) |
-| M2-5 | Chapter 4: V9, V10 and limits panel | Section | In progress (PR 1: AMA on the map and the limits panel; V10 planned) |
+| M2-5 | Chapter 4: V9, V10 and limits panel | Section | In progress (PR 1 merged: AMA on the map and the limits panel; V10 planned) |
 | M2-6 | Chapter 5 takeaways; methods and data page; downloads | Pages | Planned (PR 1 links the JSON downloads) |
-| M2-7 | Accessibility pass (web-interface-guidelines, make-interfaces-feel-better) | Checklist done | In progress (PR 1) |
-| M2-8 | Playwright tests; GitHub Actions CI | Green CI | In progress (PR 1) |
-| M2-9 | Interactive county map: click or keyboard to drill into a county; year and measure filters in URL params; table alternative | Map | In progress (PR 1; pulled forward from M4-1 / V14) |
+| M2-7 | Accessibility pass (web-interface-guidelines, make-interfaces-feel-better) | Checklist done | In progress (PR 1 merged; PR 2 adds axe checks and 360px legibility) |
+| M2-8 | Playwright tests; GitHub Actions CI | Green CI | Done (PR 1, merged 62ed57b) |
+| M2-9 | Interactive county map: click or keyboard to drill into a county; year and measure filters in URL params; table alternative | Map | Done (PR 1, merged 62ed57b; pulled forward from M4-1 / V14) |
 
 ## M3 Launch
 
@@ -54,7 +54,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | ID | Task | Output | Status |
 |---|---|---|---|
 | M4-1 | V11-V13: composites, condition heat map, hospital context | Features | Planned |
-| M4-2 | V14 county map with ER / PQI toggle | Feature | In progress (moved into PR 1 as M2-9) |
+| M4-2 | V14 county map with ER / PQI toggle | Feature | Done (shipped in PR 1 as M2-9) |
 
 ## M5 v1.2
 
@@ -91,14 +91,14 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 
 | ID | Finding | Source | Status |
 |---|---|---|---|
-| A-11 | Map county labels render at about 6.5-6.9px at 360px wide (SVG scales down) | QA, MEDIUM | In progress (PR 2) |
-| A-12 | Trend chart ticks, "Break" and "2025 preliminary" render at about 5.8px at 360px | QA, LOW | In progress (PR 2) |
-| A-13 | Legend note about trend breaks shows for measures with no break (medi_cal_share, ama_rate) | QA, LOW | In progress (PR 2) |
-| A-14 | Legend div has aria-label but no role (axe aria-prohibited-attr) | QA, LOW | In progress (PR 2) |
-| A-15 | "ER" lower-cased to "er" in the table title and live announcements | QA, LOW | In progress (PR 2) |
-| A-16 | Invalid URL params fall back to the earliest year and stay in the URL; should fall back to the default view and clean the URL | QA, LOW | In progress (PR 2) |
-| A-17 | Adjacent legend bins share edge values (for example 237.7) | QA, LOW | In progress (PR 2) |
-| A-18 | Chart key always shows "S Suppressed", even with no suppressed cells | QA, cosmetic | In progress (PR 2) |
-| A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | In progress (PR 2) |
-| A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | In progress (PR 2) |
-| A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | In progress (PR 2) |
+| A-11 | Map county labels render at about 6.5-6.9px at 360px wide (SVG scales down) | QA, MEDIUM | Done (PR 2): labels hidden below 480px map width, with a tap/table hint; 16-17 unit labels render 12px+ when shown |
+| A-12 | Trend chart ticks, "Break" and "2025 preliminary" render at about 5.8px at 360px | QA, LOW | Done (PR 2): chart viewBox tracks its rendered width, so 12px text stays 12px; crowded x ticks dropped |
+| A-13 | Legend note about trend breaks shows for measures with no break (medi_cal_share, ama_rate) | QA, LOW | Done (PR 2): break wording only for measures with a break |
+| A-14 | Legend div has aria-label but no role (axe aria-prohibited-attr) | QA, LOW | Done (PR 2): role="group" with a label; axe WCAG A/AA clean in e2e at 360px, Pixel 7 and desktop |
+| A-15 | "ER" lower-cased to "er" in the table title and live announcements | QA, LOW | Done (PR 2): inlineLabel keeps ER and Medi-Cal |
+| A-16 | Invalid URL params fall back to the earliest year and stay in the URL; should fall back to the default view and clean the URL | QA, LOW | Done (PR 2): invalid measure or year uses the default; URL cleaned with replaceState |
+| A-17 | Adjacent legend bins share edge values (for example 237.7) | QA, LOW | Done (PR 2): each bin starts 0.1 above the previous max |
+| A-18 | Chart key always shows "S Suppressed", even with no suppressed cells | QA, cosmetic | Done (PR 2) |
+| A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | Done (PR 2) |
+| A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | Done (PR 2): verified via the CHHS CKAN API on Nov 27, 2026 |
+| A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | Done (PR 2): notes for Bay Area and California in the detail view and table footer |

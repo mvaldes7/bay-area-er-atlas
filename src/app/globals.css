@@ -390,13 +390,13 @@ select option {
 }
 
 .map-label-name {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   fill: var(--text);
 }
 
 .map-label-value {
-  font-size: 14px;
+  font-size: 16px;
   font-family: var(--font-mono);
   fill: #d7e0e8;
   font-variant-numeric: tabular-nums;
@@ -404,6 +404,39 @@ select option {
 
 .legend {
   margin-top: 12px;
+}
+
+/* The map SVG (640 units wide) scales with its card. Labels are 16-17 units,
+   so below 480px of content width they would render under 12px. Hide them
+   there and point to tap and the table instead. */
+.map-card {
+  container-type: inline-size;
+}
+
+.map-hint {
+  display: none;
+}
+
+@container (max-width: 479px) {
+  .map-labels {
+    display: none;
+  }
+
+  .map-hint {
+    display: block;
+  }
+}
+
+.trend-box {
+  width: 100%;
+}
+
+.compare dd.compare-note {
+  margin: 2px 0 0;
+  max-width: 28ch;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .legend-title {
@@ -578,7 +611,7 @@ select option {
 .tick,
 .axis-unit {
   fill: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -590,7 +623,8 @@ select option {
 .break-label,
 .prelim-label {
   fill: var(--warn);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .year-band {
@@ -626,7 +660,7 @@ select option {
 
 .suppressed-mark {
   fill: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 

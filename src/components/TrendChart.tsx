@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { Atlas, MeasureMeta } from "@/lib/atlas";
 import { formatValue, getCell, missingText } from "@/lib/atlas";
 
@@ -8,9 +11,41 @@ interface Props {
   selectedYear: number;
 }
 
-const W = 560;
-const H = 240;
-const M = { top: 28, right: 16, bottom: 30, left: 48 };
+/** Default drawing width before the container is measured (static HTML). */
+const DEFAULT_W = 560;
+const MIN_W = 280;
+const H = 250;
+// Text is drawn at 12 user units. The viewBox width tracks the rendered width,
+// so 1 unit = 1 CSS pixel and labels stay 12px on phones instead of shrinking.
+const M = { top: 44, right: 16, bottom: 30, left: 52 };
+
+/** Keep x-axis ticks at least `gap` pixels apart, always keeping the last one. */
+export function spacedTicks(years: number[], x: (y: number) => number, gap = 44): number[] {
+  const out: number[] = [];
+  const last = years[years.length - 1];
+  for (const y of years) {
+    if (out.length && x(y) - x(out[out.length - 1]) < gap) continue;
+    if (y !== last && x(last) - x(y) < gap) continue;
+    out.push(y);
+  }
+  return out;
+}
+
+function useWidth() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState<number | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0].contentRect.width);
+      if (w > 0) setWidth(Math.max(MIN_W, w));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, width] as const;
+}
 
 function niceMax(v: number): number {
   if (v <= 0) return 1;
@@ -22,6 +57,8 @@ function niceMax(v: number): number {
 
 /** One measure, one axis. Lines break at trend breaks and at missing years. */
 export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
+  const [boxRef, measured] = useWidth();
+  const W = measured ?? DEFAULT_W;
   const years = measure.years;
   const series = [
     { id: county.slug, label: county.name, className: "line-county" },
@@ -33,7 +70,10 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
   const yPos = (v: number) => M.top + (1 - v / maxVal) * (H - M.top - M.bottom);
   const breakAfter = new Set(measure.breaks.map((b) => b.after));
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => t * maxVal);
-  const xTicks = years.filter((y) => y % 5 === 0 || y === years[0] || y === years[years.length - 1]);
+  const xTicks = spacedTicks(
+    years.filter((y) => y % 5 === 0 || y === years[0] || y === years[years.length - 1]),
+    x,
+  );
 
   const segments = (id: string) => {
     const segs: string[] = [];
@@ -55,14 +95,16 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
   };
 
   const countyCells = years.map((yr) => ({ yr, cell: getCell(atlas, measure.id, county.slug, yr) }));
+  const hasSuppressed = countyCells.some(({ cell }) => !!cell?.suppressed);
 
   return (
     <figure className="trend" data-scale-group={measure.scaleGroup}>
       <figcaption className="trend-caption">
         {measure.label}, {years[0]} to {years[years.length - 1]}
       </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Trend chart of ${measure.label} for ${county.name}. The numbers are in the table below the chart.`}>
-        <text x={M.left - 40} y={14} className="axis-unit">
+      <div ref={boxRef} className="trend-box">
+      <svg viewBox={`0 0 ${W} ${H}`} data-width={W} role="img" aria-label={`Trend chart of ${measure.label} for ${county.name}. The numbers are in the table below the chart.`}>
+        <text x={4} y={14} className="axis-unit">
           {measure.unit}
         </text>
         {ticks.map((t) => (
@@ -74,14 +116,14 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
           </g>
         ))}
         {xTicks.map((yr) => (
-          <text key={yr} x={x(yr)} y={H - 10} textAnchor="middle" className="tick">
+          <text key={yr} x={x(yr)} y={H - 10} textAnchor="middle" className="tick tick-x">
             {yr}
           </text>
         ))}
         {measure.breaks.map((b) => (
           <g key={b.after} className="break-marker" data-break-after={b.after}>
             <line x1={(x(b.after) + x(b.after + 1)) / 2} x2={(x(b.after) + x(b.after + 1)) / 2} y1={M.top - 6} y2={H - M.bottom} />
-            <text x={(x(b.after) + x(b.after + 1)) / 2 + 4} y={M.top - 10} className="break-label">
+            <text x={(x(b.after) + x(b.after + 1)) / 2 + 4} y={M.top - 8} className="break-label">
               Break
             </text>
           </g>
@@ -118,11 +160,12 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
         {measure.preliminaryYears
           .filter((yr) => years.includes(yr))
           .map((yr) => (
-            <text key={yr} x={x(yr)} y={M.top - 10} textAnchor="end" className="prelim-label">
+            <text key={yr} x={W - M.right} y={14} textAnchor="end" className="prelim-label">
               {yr} preliminary
             </text>
           ))}
       </svg>
+      </div>
       <ul className="trend-key">
         {series.map((s) => (
           <li key={s.id}>
@@ -136,10 +179,12 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
             Hollow point: preliminary
           </li>
         ) : null}
-        <li>
-          <span className="key-swatch key-suppressed" aria-hidden="true">S</span>
-          Suppressed
-        </li>
+        {hasSuppressed ? (
+          <li data-testid="key-suppressed">
+            <span className="key-swatch key-suppressed" aria-hidden="true">S</span>
+            Suppressed
+          </li>
+        ) : null}
       </ul>
       {measure.breaks.length ? (
         <p className="fine">

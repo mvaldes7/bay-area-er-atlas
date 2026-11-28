@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { describeBreak, formatValue, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
+import { describeBreak, formatValue, inlineLabel, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
 import { projectCounties } from "@/lib/geo";
-import { PALETTES, measureBins } from "@/lib/scale";
+import { PALETTES, colorFor, measureBins } from "@/lib/scale";
+import { spacedTicks } from "@/components/TrendChart";
 import type { Atlas } from "@pipeline/types";
 
 const atlas = JSON.parse(readFileSync("public/data/atlas.json", "utf8")) as Atlas;
@@ -59,5 +60,66 @@ describe("break badge text", () => {
     expect(describeBreak(breaks, 2025)).toMatchObject({ near: false });
     expect(describeBreak(breaks, 2025)?.text).toMatch(/2025 is after the break/);
     expect(describeBreak([], 2025)).toBeNull();
+  });
+});
+
+describe("invalid URL params (A-16)", () => {
+  it("falls back to the default 2025 view and canonicalizes to an empty search", () => {
+    const sel = parseSelection(atlas, "?year=1900&measure=bogus&county=zzz");
+    expect(sel).toEqual({ measure: "ed_rate", year: 2025, county: null });
+    expect(selectionToSearch(atlas, sel)).toBe("");
+  });
+
+  it("uses the measure's default year for a year it does not have", () => {
+    expect(parseSelection(atlas, "?measure=ama_rate&year=1900").year).toBe(2025);
+    expect(parseSelection(atlas, "?measure=ed_rate&year=2009").year).toBe(2025);
+    expect(parseSelection(atlas, "?measure=ed_rate&year=2016").year).toBe(2016);
+  });
+});
+
+describe("inline labels keep acronyms (A-15)", () => {
+  it("keeps ER and Medi-Cal, lower-cases ordinary first words", () => {
+    expect(inlineLabel("ER visits")).toBe("ER visits");
+    expect(inlineLabel("Medi-Cal share")).toBe("Medi-Cal share");
+    expect(inlineLabel("Left against advice")).toBe("left against advice");
+    expect(inlineLabel("Preventable hospitalizations")).toBe("preventable hospitalizations");
+    expect(inlineLabel("Asthma admissions, 18 to 39")).toBe("asthma admissions, 18 to 39");
+  });
+});
+
+describe("legend bins do not overlap (A-17)", () => {
+  for (const m of atlas.measures) {
+    it(`${m.id}: each bin starts above the previous max, and every value maps to one bin`, () => {
+      const bins = measureBins(atlas, m.id, m.scaleGroup);
+      expect(bins.length).toBeGreaterThan(1);
+      for (let i = 0; i < bins.length; i++) {
+        expect(bins[i].min).toBeLessThanOrEqual(bins[i].max);
+        if (i > 0) {
+          expect(bins[i].min).toBeGreaterThan(bins[i - 1].max);
+          expect(bins[i].min).toBeCloseTo(bins[i - 1].max + 0.1, 5);
+        }
+      }
+      const values = atlas.counties.flatMap((c) =>
+        Object.values(atlas.values[m.id]?.[c.slug] ?? {}).map((cell) => cell.value),
+      );
+      for (const v of values) {
+        if (v === null) continue;
+        const hits = bins.filter((b) => v >= b.min - 1e-9 && v <= b.max + 1e-9);
+        // Values are published to 1 decimal, so each lands in exactly one display range.
+        expect(hits.length, `value ${v}`).toBe(1);
+        expect(colorFor(v, bins)).toBe(hits[0].color);
+      }
+    });
+  }
+});
+
+describe("chart ticks (A-12)", () => {
+  it("drops x ticks that would crowd at phone widths, keeping the last year", () => {
+    const years = [2008, 2010, 2015, 2020, 2025];
+    const x = (y: number) => 52 + ((y - 2008) / 17) * 220;
+    const t = spacedTicks(years, x);
+    expect(t).toContain(2025);
+    expect(t).not.toContain(2010);
+    for (let i = 1; i < t.length; i++) expect(x(t[i]) - x(t[i - 1])).toBeGreaterThanOrEqual(44);
   });
 });

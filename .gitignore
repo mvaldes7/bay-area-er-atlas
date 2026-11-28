@@ -10,3 +10,5 @@ coverage/
 .DS_Store
 # Large raw downloads stay out of the repo; see docs/data-sources.md
 data/raw-full/
+__pycache__/
+*.pyc
