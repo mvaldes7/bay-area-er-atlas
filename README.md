@@ -10,7 +10,7 @@ In 2025, Solano residents made 424.6 ER treat-and-release visits per 1,000 peopl
 - `scripts/pipeline/`: TypeScript pipeline that turns the CSVs into `public/data/atlas.json` and `public/data/counties.geojson`.
 - `src/`: Next.js app (static export) with the county map, filters, county detail view and data table.
 - `sql/`: SQL Server scripts to run the same analysis in SSMS. See `docs/sql-to-json.md`.
-- `tests/unit/` (Vitest) and `tests/e2e/` (Playwright).
+- `tests/unit/` (Vitest) and `tests/e2e/` (Playwright, including axe WCAG A/AA checks and 360px legibility checks).
 - `ROADMAP.md`, `AGENTS.md`, `docs/`.
 
 ## Run it

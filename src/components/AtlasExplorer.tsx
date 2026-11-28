@@ -8,6 +8,7 @@ import {
   formatValue,
   getCell,
   getMeasure,
+  inlineLabel,
   missingText,
   nearestYear,
   ordinal,
@@ -42,6 +43,16 @@ export function AtlasExplorer({ atlas, map }: Props) {
   const county = atlas.counties.find((c) => c.slug === sel.county) ?? null;
   const breakNote = describeBreak(measure.breaks, sel.year);
 
+  // Invalid or non-canonical params (for example ?year=1900&measure=bogus)
+  // resolve to the default view; clean the address bar to match.
+  useEffect(() => {
+    // During hydration `search` is the server snapshot (""); only act once it
+    // reflects the real address bar, or a valid deep link would be wiped.
+    if (search !== window.location.search) return;
+    const canonical = selectionToSearch(atlas, sel);
+    if (canonical !== search) navigate(canonical, "replace");
+  }, [atlas, sel, search]);
+
   useEffect(() => {
     if (pendingFocus.current === "detail" && county) {
       detailHeading.current?.focus();
@@ -70,8 +81,8 @@ export function AtlasExplorer({ atlas, map }: Props) {
     const year = nearestYear(next.years, sel.year);
     setAnnouncement(
       year !== sel.year
-        ? `${sel.year} is not available for ${next.shortLabel.toLowerCase()}. Showing ${year}.`
-        : `Showing ${next.shortLabel.toLowerCase()} for ${year}.`,
+        ? `${sel.year} is not available for ${inlineLabel(next.shortLabel)}. Showing ${year}.`
+        : `Showing ${inlineLabel(next.shortLabel)} for ${year}.`,
     );
     update({ ...sel, measure: id, year }, "replace");
   };
@@ -176,7 +187,13 @@ export function AtlasExplorer({ atlas, map }: Props) {
             title={`Map of ${measure.label}, ${yearLabel}`}
             onSelect={selectCounty}
           />
-          <div className="legend" data-scale-group={measure.scaleGroup} aria-label="Map legend">
+          <p className="map-hint fine" data-testid="map-hint">
+            Tap a county for its numbers, or use the <a href="#table-title">table of all counties</a>.
+          </p>
+          <div className="legend" data-scale-group={measure.scaleGroup} role="group" aria-labelledby="legend-label">
+            <span className="sr-only" id="legend-label">
+              Map legend
+            </span>
             <p className="legend-title">
               {measure.unit}
               <span className="legend-den">Denominator: {measure.denominator}</span>
@@ -195,10 +212,16 @@ export function AtlasExplorer({ atlas, map }: Props) {
                 Suppressed or no data
               </li>
             </ul>
-            <p className="fine" data-testid="legend-note">
-              Color bins pool every year of this measure, including years on both sides of a trend break, so colors are
-              a rough guide. Compare exact numbers only within the same side of a break.
-            </p>
+            {measure.breaks.length > 0 ? (
+              <p className="fine" data-testid="legend-note">
+                Color bins pool every year of this measure, including years on both sides of a trend break, so colors
+                are a rough guide. Compare exact numbers only within the same side of a break.
+              </p>
+            ) : (
+              <p className="fine" data-testid="legend-note">
+                Color bins pool every year of this measure, so the same color means the same range in every year.
+              </p>
+            )}
           </div>
         </div>
 
@@ -238,7 +261,7 @@ export function AtlasExplorer({ atlas, map }: Props) {
 
       <div className="table-card">
         <h3 id="table-title">
-          All counties: {measure.shortLabel.toLowerCase()}, {yearLabel}
+          All counties: {inlineLabel(measure.shortLabel)}, {yearLabel}
         </h3>
         <div className="table-scroll">
           <table aria-labelledby="table-title" data-testid="county-table">
@@ -290,11 +313,17 @@ export function AtlasExplorer({ atlas, map }: Props) {
           {bayCell?.value !== null && bayCell?.value !== undefined
             ? `Bay Area: ${formatValue(bayCell.value, measure)} ${measure.unit}. `
             : "No Bay Area total is published for this measure. "}
+          {bayCell?.denominatorSuppressedCells ? `${suppressedNote(bayCell.denominatorSuppressedCells, "The Bay Area total")} ` : ""}
           Source: {measure.source}.
         </p>
       </div>
     </section>
   );
+}
+
+/** Plain-language note for suppressed cells left out of a denominator. */
+function suppressedNote(n: number, subject: string): string {
+  return `${subject} leaves out ${n} hidden small ${n === 1 ? "count" : "counts"} from its denominator, so it may be slightly off.`;
 }
 
 interface DetailProps {
@@ -365,15 +394,18 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
               <dd className="tabular">
                 {cc?.value !== null && cc?.value !== undefined ? formatValue(cc.value, measure) : missingText(cc)}
               </dd>
+              {cc?.denominatorSuppressedCells ? (
+                <dd className="compare-note" data-testid={`compare-note-${c.id}`}>
+                  {suppressedNote(cc.denominatorSuppressedCells, `The ${c.label} figure`)}
+                </dd>
+              ) : null}
             </div>
           );
         })}
       </dl>
       <p className="fine">
         Denominator: {measure.denominator}.{" "}
-        {cell?.denominatorSuppressedCells
-          ? `${cell.denominatorSuppressedCells} suppressed cells are left out of the denominator.`
-          : ""}
+        {cell?.denominatorSuppressedCells ? suppressedNote(cell.denominatorSuppressedCells, `The ${county.name} figure`) : ""}
       </p>
 
       <TrendChart atlas={atlas} measure={measure} county={county} selectedYear={sel.year} />

@@ -12,10 +12,15 @@ export const PALETTES: Record<ScaleGroup, string[]> = {
 };
 
 export interface Bin {
+  /** Lowest value in the bin. The first bin is inclusive of the data minimum. */
   min: number;
+  /** Highest value in the bin (inclusive). */
   max: number;
   color: string;
 }
+
+/** Values are published to one decimal, so the next bin starts 0.1 above the previous max. */
+const STEP = 0.1;
 
 /**
  * Quantile bins over every county value of the measure across all years, so
@@ -33,11 +38,19 @@ export function measureBins(atlas: Atlas, measureId: string, scaleGroup: ScaleGr
   if (vals.length === 0) return [];
   vals.sort((a, b) => a - b);
   const q = (p: number) => vals[Math.min(vals.length - 1, Math.round(p * (vals.length - 1)))];
-  return palette.map((color, i) => ({
-    min: q(i / palette.length),
-    max: q((i + 1) / palette.length),
-    color,
-  }));
+  // Bins are (previous max, max]. Display ranges never share an edge value,
+  // and duplicate quantiles (few distinct values) collapse instead of
+  // producing empty or inverted bins.
+  const bins: Bin[] = [];
+  let prevMax: number | null = null;
+  palette.forEach((color, i) => {
+    const max = q((i + 1) / palette.length);
+    if (prevMax !== null && max <= prevMax) return;
+    const min = prevMax === null ? q(0) : Math.round((prevMax + STEP) * 10) / 10;
+    bins.push({ min, max, color });
+    prevMax = max;
+  });
+  return bins;
 }
 
 export function colorFor(value: number | null, bins: Bin[]): string | null {

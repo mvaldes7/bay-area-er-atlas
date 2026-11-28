@@ -6,7 +6,17 @@ All inputs are public. The pipeline (`pnpm data:build`) reads only the files in 
 - `reference`: committed for documentation but not parsed (`pqi_data_dictionary.csv`). It is hashed so a changed dictionary shows up in review even though it cannot change any number.
 - `derivation`: used to build an input (the two DOF workbooks behind the population CSV).
 
-**Date accessed:** all HCAI and DOF files were downloaded on November 27, 2026 (PT), per `docs/data-inventory.md`. The HCAI portal listed its last resource updates as September 17, 2026.
+**Date accessed:** all HCAI and DOF files were downloaded on November 27, 2026 (PT), per `docs/data-inventory.md`. Source update dates were verified on November 27, 2026 from the CHHS portal's public CKAN API (`https://data.chhs.ca.gov/api/3/action/package_show?id=<dataset>`), using each resource's `last_modified` field. The API returns these timestamps without a time zone; they are shown here as returned.
+
+| Dataset | Resource | `last_modified` (as returned) |
+| --- | --- | --- |
+| ED characteristics by patient county | Disposition | 2026-09-17T21:30:54 |
+| ED characteristics by patient county | Race group | 2026-09-17T21:31:33 |
+| ED characteristics by patient county | Sex | 2026-09-17T21:32:01 |
+| ED characteristics by patient county | Expected payer | 2026-09-17T21:32:31 |
+| PQI by county | Combined CSV | 2026-01-09T18:26:28 |
+
+The ED dataset's package metadata was last modified 2026-09-17T21:35:08. The PQI dataset's ICD-9 era PDF reports and technical notes are labelled "2005-2015Q3" and "2015-Q1-Q3 (v5.0)", so the 2015 PQI rates likely cover January to September only (not confirmed from the CSV itself, so treat as unverified). This is one more reason to read 2015 against the 2015/16 trend break.
 
 ## Committed raw files (`data/raw/`, about 2.8 MB)
 

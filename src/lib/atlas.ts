@@ -50,7 +50,9 @@ export function parseSelection(atlas: Atlas, search: string): Selection {
   const params = new URLSearchParams(search);
   const measure = getMeasure(atlas, params.get("measure") ?? "");
   const rawYear = Number(params.get("year"));
-  const year = Number.isInteger(rawYear) && rawYear > 0 ? nearestYear(measure.years, rawYear) : measure.defaultYear;
+  // A year the measure does not have (for example 1900) falls back to the
+  // measure's default year, not the nearest edge of its range.
+  const year = measure.years.includes(rawYear) ? rawYear : measure.defaultYear;
   const countyParam = params.get("county");
   const county = atlas.counties.some((c) => c.slug === countyParam) ? countyParam : null;
   return { measure: measure.id, year, county };
@@ -99,4 +101,16 @@ export function describeBreak(breaks: { after: number; label: string }[], year: 
     ? `${year} sits right ${side} the break. ${b.label}. Do not compare it with years on the other side.`
     : `${year} is ${side} the break. ${b.label}. Compare only with years on the same side.`;
   return { span, near, text };
+}
+
+/**
+ * A label for use mid-sentence ("Showing ER visits for 2025"). Lower-cases only
+ * the first letter, and keeps acronyms and proper nouns with inner capitals
+ * ("ER", "PQI", "Medi-Cal") as written.
+ */
+export function inlineLabel(label: string): string {
+  const [first, ...rest] = label.split(" ");
+  if (!first) return label;
+  const keep = /[A-Z].*[A-Z]/.test(first) || /\d/.test(first);
+  return [keep ? first : first.charAt(0).toLowerCase() + first.slice(1), ...rest].join(" ");
 }
