@@ -31,3 +31,11 @@ export const RAW_FILES = {
 } as const;
 
 export const GEO_SOURCE = "data/geo/bay-area-counties.census-cb-2023-500k.geojson";
+
+/** Files hashed into atlas.json for provenance but not parsed by the pipeline. */
+export const REFERENCE_FILES = ["data/raw/pqi_data_dictionary.csv"] as const;
+/** DOF workbooks the population CSV is derived from (scripts/dof/derive_population.py). */
+export const DERIVATION_FILES = [
+  "data/raw/dof/dof_e2_county_population_2010-2019.xlsx",
+  "data/raw/dof/dof_e2_county_population_2020-2025.xlsx",
+] as const;

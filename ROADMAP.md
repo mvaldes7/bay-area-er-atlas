@@ -11,7 +11,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | M0-1 | Mike approves creating repo `mvaldes7/bay-area-er-atlas` | Approval | Done (Nov 27, 2026; private repo) |
 | M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | In progress (PR 1). LICENSE waits on Mike's choice |
 | M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
-| M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc | `sql/`, `docs/` | In progress (PR 1) |
+| M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | In progress (PR 1) |
 | M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | In progress (PR 1) |
 
 ## M1 Data
@@ -74,8 +74,13 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 
 | ID | Finding | Status |
 |---|---|---|
-| A-1 | PQI rows marked suppressed (code 1) still print a rate in 18 Bay Area cells (mostly PQI #15). The atlas treats them as suppressed. Ask HCAI or document as a known quirk. | Done in pipeline (PR 1); follow-up planned |
+| A-1 | PQI rows marked suppressed (code 1) still print a rate in 18 Bay Area county cells (all PQI #15; none statewide). The atlas treats them as suppressed. Ask HCAI or document as a known quirk. | Done in pipeline (PR 1); follow-up planned |
 | A-2 | Bay Area 2025 payer file totals 244 fewer ER visits than the sex file, with no suppressed Bay Area payer cells. Totals use the sex file. | Documented (PR 1); root cause planned |
 | A-3 | No DOF E-2 file for 2008-2009, so ED rates start in 2010. | Documented (PR 1); add the 2000-2010 E-2 file later if wanted |
 | A-4 | PQI labels change wording in 2016; the ED sex file has two "unknown" labels. Pipeline matches on codes and counts both. | Done (PR 1) |
+| A-6 | REV-064: map legend said colors let years be compared, but bins pool across the ICD and population-vintage breaks. Legend reworded; map shows a trend-break badge for measures with a break. | Done (PR 1) |
+| A-7 | REV-064: visit totals use `count ?? 0` from the ED sex file. Pipeline now throws if that file ever has a suppressed or blank cell (unit tested). | Done (PR 1) |
+| A-8 | REV-064: DOF population CSV derivation was undocumented. Workbooks committed, `scripts/dof/derive_population.py --check` reproduces the CSV, CI checks it, documented in `docs/data-sources.md`. | Done (PR 1) |
+| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); confirm license before launch (M3) |
+| A-10 | REV-064 wording: "Bay Area or statewide" suppressed-PQI note split into county and statewide counts; PQI dictionary now hashed in `sources` (role `reference`); "Highest of 2010 to 2025" scoped to 2020-2025 (same population vintage). | Done (PR 1) |
 | A-5 | Map hit area for San Francisco is small on phones. The county picker and the table give 44px targets for every county. | Done (PR 1) |

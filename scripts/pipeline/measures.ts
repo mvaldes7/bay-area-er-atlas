@@ -149,9 +149,29 @@ function emptyValues(): Values {
   return v;
 }
 
+/**
+ * The ED sex file is the source of visit totals because it has no suppressed
+ * cells. If HCAI ever suppresses or blanks a cell, totals would silently
+ * undercount, so stop the pipeline instead.
+ */
+export function assertNoSuppressedEdSexCells(cells: SourceCell[]): void {
+  const bad = cells.filter((c) => c.suppressed || c.count === null);
+  if (bad.length > 0) {
+    const sample = bad
+      .slice(0, 5)
+      .map((c) => `${c.area} ${c.year} ${c.category}${c.suppressed ? ` (code ${c.suppressed.code})` : " (blank)"}`)
+      .join("; ");
+    throw new Error(
+      `ED sex file has ${bad.length} suppressed or blank cell(s), so visit totals would undercount: ${sample}. ` +
+        "Update buildEdRate to handle suppression before rebuilding.",
+    );
+  }
+}
+
 /** ER treat-and-release visits per 1,000 residents (ED sex file + DOF E-2). */
 export function buildEdRate(edSexText: string, pop: Map<string, number>) {
   const cells = readEdCells(edSexText, "Gender");
+  assertNoSuppressedEdSexCells(cells);
   const byArea = groupBy(cells, (c) => `${c.area}|${c.year}`);
   const years = yearsOf(cells).filter((y) => pop.has(`Alameda|${y}`));
   const caAreas = californiaResidentAreas(cells);
@@ -233,6 +253,7 @@ export function buildPqi(text: string, pqiCode: string) {
   const byKey = new Map(recs.map((r) => [`${r["County"]}|${r["Year"]}`, r]));
   const values = emptyValues();
   let suppressedWithPublishedRate = 0;
+  let suppressedWithPublishedRateStatewide = 0;
 
   const toCell = (r: Record<string, string> | undefined, year: number): Cell => {
     const era = year <= ICD_BREAK ? "ICD-9" : "ICD-10";
@@ -240,7 +261,10 @@ export function buildPqi(text: string, pqiCode: string) {
     if (!r) return { value: null, numerator: null, denominator: null, missing: "no_data", era };
     const suppressed = readSuppression(r);
     if (suppressed) {
-      if (parseNumber(r[`RiskAdjRate_${sfx}`]) !== null) suppressedWithPublishedRate++;
+      if (parseNumber(r[`RiskAdjRate_${sfx}`]) !== null) {
+        if (r["County"] === "STATEWIDE") suppressedWithPublishedRateStatewide++;
+        else suppressedWithPublishedRate++;
+      }
       return { value: null, numerator: null, denominator: null, suppressed, era };
     }
     const rate = parseNumber(r[`RiskAdjRate_${sfx}`]);
@@ -267,7 +291,7 @@ export function buildPqi(text: string, pqiCode: string) {
     values[CALIFORNIA.slug][String(year)] = toCell(byKey.get(`STATEWIDE|${year}`), year);
   }
   const description = recs.find((r) => Number(r["Year"]) === years[years.length - 1])?.["PQIDescription"] ?? "";
-  return { values, years, suppressedWithPublishedRate, description };
+  return { values, years, suppressedWithPublishedRate, suppressedWithPublishedRateStatewide, description };
 }
 
 const ED_COMPARISON = [
@@ -399,7 +423,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
 
   const dataIssues = [
     `ED visit rates start in ${ed.years[0]}: the ED files go back to ${ed.droppedYears.join(" and ")}, but no DOF E-2 population file for those years is in the repo, so they are left out.`,
-    `PQI rows marked suppressed (annotation code 1) still carry a published rate in ${pqi15.suppressedWithPublishedRate + pqi90.suppressedWithPublishedRate} Bay Area or statewide cells for the measures used here. Following the data rules, the atlas treats them as suppressed and shows no value.`,
+    `PQI rows marked suppressed (annotation code 1) still print a risk-adjusted rate in ${pqi15.suppressedWithPublishedRate + pqi90.suppressedWithPublishedRate} Bay Area county cells (PQI #15: ${pqi15.suppressedWithPublishedRate}, PQI #90: ${pqi90.suppressedWithPublishedRate}) and ${pqi15.suppressedWithPublishedRateStatewide + pqi90.suppressedWithPublishedRateStatewide} statewide cells. Following the data rules, the atlas treats them as suppressed and shows no value.`,
     `${ama.suppressedBay} Bay Area disposition cells and ${medi.suppressedBay} Bay Area payer cells are suppressed. They are left out of the denominators and counted on each value.`,
     payerGapIssue(ed.values, medi.values, last(ed.years)),
     "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",

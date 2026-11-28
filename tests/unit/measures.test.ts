@@ -77,3 +77,17 @@ Sonoma,2025,Private Health Insurance,20,,
     expect(buildMediCalShare(pay).values.sonoma["2025"].value).toBe(30);
   });
 });
+
+describe("ED sex file guard", () => {
+  const header = "Patient County,Service Year,Gender,Encounters,AnnotationCode,AnnotationDesc\n";
+
+  it("fails loudly if the sex file ever has a suppressed cell", () => {
+    const ed = header + "Alameda,2025,Female,200,,\nAlameda,2025,Male,,1,Cell suppressed for small numbers\n";
+    expect(() => buildEdRate(ed, readPopulation(POP))).toThrow(/ED sex file has 1 suppressed or blank cell/);
+  });
+
+  it("fails loudly on a blank count with no annotation", () => {
+    const ed = header + "Solano,2025,Female,,,\n";
+    expect(() => buildEdRate(ed, readPopulation(POP))).toThrow(/Solano 2025 Female \(blank\)/);
+  });
+});

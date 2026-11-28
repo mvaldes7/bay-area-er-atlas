@@ -32,6 +32,11 @@ jobs:
         run: pnpm test
       - name: Pipeline reproducibility
         run: pnpm data:check
+      - name: DOF population CSV matches the workbooks
+        run: |
+          python3 -m venv /tmp/dofenv
+          /tmp/dofenv/bin/pip install --quiet openpyxl==3.1.5
+          /tmp/dofenv/bin/python scripts/dof/derive_population.py --check
       - name: Build (static export)
         run: pnpm build
       - name: Install Playwright Chromium

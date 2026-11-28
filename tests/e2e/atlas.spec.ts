@@ -25,6 +25,31 @@ test.describe("home page", () => {
     await expect(legend).toContainText("Denominator: County residents");
     await expect(page.locator(".map-head .badge")).toHaveText("Preliminary");
   });
+
+  test("the legend does not claim years are comparable, and the map shows the trend break", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("legend-note")).toContainText("both sides of a trend break");
+    await expect(page.getByTestId("legend-note")).not.toContainText("so years can be compared");
+    const note = page.getByTestId("map-break-note");
+    await expect(note).toContainText("Trend break 2019/20");
+    await expect(note).toHaveAttribute("data-near-break", "false");
+
+    await page.getByLabel("Year").selectOption("2020");
+    await expect(note).toHaveAttribute("data-near-break", "true");
+    await expect(note).toContainText("right after the break");
+
+    await page.getByLabel("Measure").selectOption("pqi_90");
+    await expect(note).toContainText("Trend break 2015/16");
+
+    await page.getByLabel("Measure").selectOption("ama_rate");
+    await expect(note).toHaveCount(0);
+  });
+
+  test("the Bay Area high is scoped to the current population vintage", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".hook")).toContainText("Highest of 2020 to 2025 (same population estimates)");
+    await expect(page.locator(".hook")).not.toContainText("Highest of 2010");
+  });
 });
 
 test.describe("map drill-down", () => {

@@ -17,10 +17,13 @@ export default function Home() {
   const sf = v("san-francisco");
   const ratio = solano !== null && sf !== null ? solano / sf : null;
   const firstYear = ed.years[0];
-  const low = Math.min(...ed.years.map((y) => getCell(atlas, ed.id, "bay-area", y)?.value ?? Infinity));
-  const lowYear = ed.years.find((y) => getCell(atlas, ed.id, "bay-area", y)?.value === low);
   const bayNow = v("bay-area") ?? 0;
-  const isSeriesHigh = ed.years.every((y) => (getCell(atlas, ed.id, "bay-area", y)?.value ?? 0) <= bayNow);
+  // Only compare within the current population vintage (after the 2019/20 break).
+  const vintageBreak = ed.breaks[ed.breaks.length - 1]?.after ?? firstYear - 1;
+  const vintageYears = ed.years.filter((y) => y > vintageBreak);
+  const low = Math.min(...vintageYears.map((y) => getCell(atlas, ed.id, "bay-area", y)?.value ?? Infinity));
+  const lowYear = vintageYears.find((y) => getCell(atlas, ed.id, "bay-area", y)?.value === low);
+  const isVintageHigh = vintageYears.every((y) => (getCell(atlas, ed.id, "bay-area", y)?.value ?? 0) <= bayNow);
 
   return (
     <main id="main">
@@ -58,7 +61,8 @@ export default function Home() {
             <p className="stat-label">Bay Area</p>
             <p className="stat-value tabular">{formatValue(v("bay-area"), ed)}</p>
             <p className="stat-unit">
-              {isSeriesHigh ? `Highest of ${firstYear} to ${year}; ` : ""}low of {formatValue(low, ed)} in {lowYear}
+              {isVintageHigh ? `Highest of ${vintageYears[0]} to ${year} (same population estimates); ` : ""}
+              low of {formatValue(low, ed)} in {lowYear}
             </p>
           </div>
           <div className="stat">

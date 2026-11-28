@@ -82,3 +82,21 @@ export function ordinal(n: number): string {
   if (rem100 >= 11 && rem100 <= 13) return `${n}th`;
   return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
 }
+
+/**
+ * Text for the map's break badge: which side of the measure's trend break the
+ * selected year is on, and a stronger warning right next to it.
+ */
+export function describeBreak(breaks: { after: number; label: string }[], year: number) {
+  if (breaks.length === 0) return null;
+  const b = breaks.reduce((best, x) =>
+    Math.abs(x.after + 0.5 - year) < Math.abs(best.after + 0.5 - year) ? x : best,
+  );
+  const span = `${b.after}/${String(b.after + 1).slice(2)}`;
+  const near = year === b.after || year === b.after + 1;
+  const side = year <= b.after ? "before" : "after";
+  const text = near
+    ? `${year} sits right ${side} the break. ${b.label}. Do not compare it with years on the other side.`
+    : `${year} is ${side} the break. ${b.label}. Compare only with years on the same side.`;
+  return { span, near, text };
+}

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { formatValue, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
+import { describeBreak, formatValue, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
 import { projectCounties } from "@/lib/geo";
 import { PALETTES, measureBins } from "@/lib/scale";
 import type { Atlas } from "@pipeline/types";
@@ -44,5 +44,20 @@ describe("projection", () => {
     expect(map.counties).toHaveLength(9);
     expect(map.height).toBeGreaterThan(400);
     for (const c of map.counties) expect(c.d.startsWith("M")).toBe(true);
+  });
+});
+
+describe("break badge text", () => {
+  const breaks = [{ after: 2019, label: "Population estimates change vintage (2019 to 2020)" }];
+
+  it("warns strongly right next to a break", () => {
+    expect(describeBreak(breaks, 2020)).toMatchObject({ span: "2019/20", near: true });
+    expect(describeBreak(breaks, 2019)?.text).toMatch(/right before the break/);
+  });
+
+  it("names the side of the break otherwise, and is absent without breaks", () => {
+    expect(describeBreak(breaks, 2025)).toMatchObject({ near: false });
+    expect(describeBreak(breaks, 2025)?.text).toMatch(/2025 is after the break/);
+    expect(describeBreak([], 2025)).toBeNull();
   });
 });

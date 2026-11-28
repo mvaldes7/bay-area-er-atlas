@@ -53,6 +53,8 @@ export interface CountyMeta {
 
 export interface SourceFile {
   path: string;
+  /** input: read by the pipeline; reference: documentation only; derivation: used to build an input. */
+  role: "input" | "reference" | "derivation";
   sha256: string;
   rows: number;
 }

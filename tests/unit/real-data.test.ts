@@ -73,6 +73,14 @@ describe("pipeline output on the real HCAI files", () => {
     expect(v("pqi_90", "alameda", 2016).era).toBe("ICD-10");
   });
 
+  it("records a checksum for every input, reference and derivation file", () => {
+    const paths = atlas.sources.map((s) => s.path);
+    expect(paths).toContain("data/raw/pqi_data_dictionary.csv");
+    expect(paths).toContain("data/raw/dof/dof_e2_county_population_2020-2025.xlsx");
+    expect(atlas.sources.find((s) => s.path.endsWith("pqi_data_dictionary.csv"))?.role).toBe("reference");
+    for (const s of atlas.sources) expect(s.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+
   it("covers the nine Bay Area counties with boundaries", () => {
     const atlasTyped: Atlas = atlas;
     expect(atlasTyped.counties.map((c) => c.slug)).toHaveLength(9);

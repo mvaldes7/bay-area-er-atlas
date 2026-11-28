@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   type Atlas,
   type Selection,
+  describeBreak,
   formatValue,
   getCell,
   getMeasure,
@@ -39,6 +40,7 @@ export function AtlasExplorer({ atlas, map }: Props) {
   const prelim = measure.preliminaryYears.includes(sel.year);
   const yearLabel = `${sel.year}${prelim ? " (preliminary)" : ""}`;
   const county = atlas.counties.find((c) => c.slug === sel.county) ?? null;
+  const breakNote = describeBreak(measure.breaks, sel.year);
 
   useEffect(() => {
     if (pendingFocus.current === "detail" && county) {
@@ -159,6 +161,12 @@ export function AtlasExplorer({ atlas, map }: Props) {
               {prelim ? <span className="badge">Preliminary</span> : null}
             </p>
           </div>
+          {breakNote ? (
+            <p className="break-note" data-testid="map-break-note" data-near-break={breakNote.near ? "true" : "false"}>
+              <span className="badge badge-break">Trend break {breakNote.span}</span>
+              <span>{breakNote.text}</span>
+            </p>
+          ) : null}
           <CountyMap
             width={map.width}
             height={map.height}
@@ -187,7 +195,10 @@ export function AtlasExplorer({ atlas, map }: Props) {
                 Suppressed or no data
               </li>
             </ul>
-            <p className="fine">Colors use one scale per measure across all years, so years can be compared.</p>
+            <p className="fine" data-testid="legend-note">
+              Color bins pool every year of this measure, including years on both sides of a trend break, so colors are
+              a rough guide. Compare exact numbers only within the same side of a break.
+            </p>
           </div>
         </div>
 
