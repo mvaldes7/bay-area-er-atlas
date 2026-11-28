@@ -84,3 +84,21 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); confirm license before launch (M3) |
 | A-10 | REV-064 wording: "Bay Area or statewide" suppressed-PQI note split into county and statewide counts; PQI dictionary now hashed in `sources` (role `reference`); "Highest of 2010 to 2025" scoped to 2020-2025 (same population vintage). | Done (PR 1) |
 | A-5 | Map hit area for San Francisco is small on phones. The county picker and the table give 44px targets for every county. | Done (PR 1) |
+
+## PR 2: QA and Architect follow-ups
+
+Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/workspace/qa-er-atlas-pr1-evidence/` (box).
+
+| ID | Finding | Source | Status |
+|---|---|---|---|
+| A-11 | Map county labels render at about 6.5-6.9px at 360px wide (SVG scales down) | QA, MEDIUM | In progress (PR 2) |
+| A-12 | Trend chart ticks, "Break" and "2025 preliminary" render at about 5.8px at 360px | QA, LOW | In progress (PR 2) |
+| A-13 | Legend note about trend breaks shows for measures with no break (medi_cal_share, ama_rate) | QA, LOW | In progress (PR 2) |
+| A-14 | Legend div has aria-label but no role (axe aria-prohibited-attr) | QA, LOW | In progress (PR 2) |
+| A-15 | "ER" lower-cased to "er" in the table title and live announcements | QA, LOW | In progress (PR 2) |
+| A-16 | Invalid URL params fall back to the earliest year and stay in the URL; should fall back to the default view and clean the URL | QA, LOW | In progress (PR 2) |
+| A-17 | Adjacent legend bins share edge values (for example 237.7) | QA, LOW | In progress (PR 2) |
+| A-18 | Chart key always shows "S Suppressed", even with no suppressed cells | QA, cosmetic | In progress (PR 2) |
+| A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | In progress (PR 2) |
+| A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | In progress (PR 2) |
+| A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | In progress (PR 2) |
