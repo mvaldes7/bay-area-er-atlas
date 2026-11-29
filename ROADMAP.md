@@ -70,6 +70,16 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | M6-1 | Inpatient context, financials | Features | Planned |
 | M6-2 | Yearly refresh runbook and reminder for the 2026 data | Runbook | Planned |
 
+## Mission and narrative review
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M2-10 | Reframe the public mission around comparing ER utilization signals and identifying questions, rather than claiming causal explanations | Updated homepage framing and mission wording | Done |
+| M2-11 | Complete a coherent MVP sequence: Bay Area/California trend, payer mix, preventable-hospitalization context, methods, and evidence-led takeaways | MVP explainer | Planned |
+| M2-12 | Keep resident-based and hospital-location measures explicitly separate in the narrative | Wording and chapter structure | Planned |
+| M2-13 | Redesign the public UI with a clearer editorial visual system while preserving chart, map, table, and mobile accessibility | Redesigned responsive interface | Done |
+| M5-3 | Clinically review and source "where to go instead" guidance before publishing it | Clinical-reviewed clinic guide | Blocked (requires sources and review) |
+
 ## Audit findings
 
 | ID | Finding | Status |
@@ -102,3 +112,5 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 | A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | Done (PR 2) |
 | A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | Done (PR 2): verified via the CHHS CKAN API on Nov 27, 2026 |
 | A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | Done (PR 2): notes for Bay Area and California in the detail view and table footer |
+| A-22 | Mission review: the original "why do people end up in the ER" framing overstates what aggregate public data can establish. Reframe as comparing utilization signals and identifying gaps for further investigation. | Mission/narrative review | Done |
+| A-23 | CI source fingerprints differed between Windows and Linux checkouts because text-file line endings were hashed as raw bytes. Normalize text inputs before hashing. | CI reproducibility | Done |

@@ -4,6 +4,7 @@ All inputs are public. The pipeline (`pnpm data:build`) reads only the files in 
 
 - `input`: parsed by the pipeline (the five CSVs and the boundary GeoJSON).
 - `reference`: committed for documentation but not parsed (`pqi_data_dictionary.csv`). It is hashed so a changed dictionary shows up in review even though it cannot change any number.
+- Text source fingerprints normalize CRLF to LF before hashing, so the recorded SHA-256 is stable across Windows and Linux checkouts. Binary workbook fingerprints use their original bytes.
 - `derivation`: used to build an input (the two DOF workbooks behind the population CSV).
 
 **Date accessed:** all HCAI and DOF files were downloaded on November 27, 2026 (PT), per `docs/data-inventory.md`. Source update dates were verified on November 27, 2026 from the CHHS portal's public CKAN API (`https://data.chhs.ca.gov/api/3/action/package_show?id=<dataset>`), using each resource's `last_modified` field. The API returns these timestamps without a time zone; they are shown here as returned.

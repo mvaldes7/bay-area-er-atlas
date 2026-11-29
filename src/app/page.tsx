@@ -29,12 +29,13 @@ export default function Home() {
     <main id="main">
       <header className="hero">
         <p className="eyebrow">Bay Area ER Atlas</p>
-        <h1>Is my county&rsquo;s ER use unusual, and why?</h1>
+        <h1>How does emergency care use differ across Bay Area counties?</h1>
         <p className="lede">
           In {year}, Solano residents made <strong className="tabular">{formatValue(solano, ed)}</strong> ER
           treat-and-release visits per 1,000 people. San Francisco residents made{" "}
           <strong className="tabular">{formatValue(sf, ed)}</strong>. That is{" "}
           {ratio ? `${ratio.toFixed(1)} times` : "far"} as many. Same region, very different patterns.
+          The difference raises questions that public data can signal, but not answer on its own.
         </p>
       </header>
 
@@ -78,12 +79,12 @@ export default function Home() {
       </section>
 
       <section className="why" aria-labelledby="why-title">
-        <h2 id="why-title">Why might it differ?</h2>
+        <h2 id="why-title">What do the differences raise?</h2>
         <p>
-          Public data shows signals, not reasons for any one visit. Use the measures below to look for patterns: who
-          pays for ER care (Medi-Cal share), how often patients leave before treatment ends, and how many hospital
-          admissions good outpatient care can often prevent. Each measure keeps its own unit, so per-1,000 and
-          per-100,000 numbers are never drawn on the same axis or color scale.
+          Public data shows signals, not reasons for any one visit or a diagnosis of gaps in care. Use the measures
+          below to compare payer mix, departures before treatment, preventable hospitalizations, and ER use across
+          counties. Each measure keeps its own unit and denominator, so per-1,000 and per-100,000 numbers are never
+          drawn on the same axis or color scale.
         </p>
       </section>
 

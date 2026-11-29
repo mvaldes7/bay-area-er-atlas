@@ -1,12 +1,12 @@
 # Bay Area ER Atlas: Project Plan
 
-Prepared for Mike Valdes, Nov 27, 2026 (PT). Revised after Mike's direction: not a map of ER visit counts and outcomes, but an explainer on why people end up in the ER and what that says about gaps in care. Based on Researcher's brief and the data in `/workspace/er-project/` (HCAI, California DOF). Status of everything below: Planned.
+Prepared for Mike Valdes, Nov 27, 2026 (PT). Revised after the mission review: an explainer that compares Bay Area emergency-care utilization signals and identifies gaps worth investigating. Based on Researcher's brief and the data in `/workspace/er-project/` (HCAI, California DOF). Status of everything below: Planned.
 
 Approvals needed first: creating the GitHub repo (mvaldes7) and creating the Cloudflare Pages project each need Mike's OK. Nothing has been created.
 
 ## 1. The reframe
 
-**The question:** Why do people end up in the ER, and what does that say about gaps in care?
+**The question:** How does emergency care use differ across Bay Area counties, and what questions do those differences raise?
 
 **Honest scope.** Public data can show signals of gaps in care. It cannot show reasons for an individual visit, and it has no direct count of "preventable ER visits".
 - Closest direct signal: preventable hospitalizations (AHRQ Prevention Quality Indicators, PQI) by county, 2005-2024. These are admissions, adults at risk, not ER visits.
@@ -27,7 +27,7 @@ Approvals needed first: creating the GitHub repo (mvaldes7) and creating the Clo
 **Audience:** Bay Area residents and local journalists; county health staff and health nonprofits; health-tech, data, and AI hiring managers who open the repo.
 
 **Product goals**
-1. Answer "why do people end up in the ER, and what does that say about gaps in care?" with evidence, in plain language, on a phone.
+1. Answer "how does emergency care use differ across Bay Area counties, and what questions do those differences raise?" with evidence, in plain language, on a phone.
 2. Let a reader pick their county and see its signals: ER rate, payer mix, preventable hospitalizations, change since 2020.
 3. End with concrete takeaways: for residents, what the data supports (and, in a later phase, where to go instead); for policymakers and health organizations, which gaps to investigate.
 4. Be honest about limits on the page (hidden cells, missing same-hospital admissions, no wait times, preliminary 2025, no clinic data yet).
