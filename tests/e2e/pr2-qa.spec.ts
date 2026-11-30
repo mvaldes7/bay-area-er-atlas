@@ -28,6 +28,19 @@ async function expectAxeClean(page: Page) {
   expect(summary).toEqual([]);
 }
 
+test("design refinement removes decorative page and side accents", async ({ page }) => {
+  await page.goto("/");
+  const bodyBackground = await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(bodyBackground).toBe("none");
+
+  const limits = page.locator(".limits");
+  await expect(limits).toHaveCSS("border-left-width", "1px");
+  await expect(limits).toHaveCSS("border-top-width", "3px");
+
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f6f3ec");
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute("content", "light");
+});
+
 test.describe("at 360px wide", () => {
   test.use({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
 
