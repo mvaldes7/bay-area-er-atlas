@@ -67,7 +67,9 @@ export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
     }
     // A-31: the ICD break carries the risk-adjustment note.
     const brk = m.breaks.find((b) => b.after === ICD_BREAK);
-    if (!brk?.detail?.includes("reference population")) problems.push(`${id}: ICD break has no risk-adjustment note`);
+    if (!brk?.detail?.includes("2010 reference population") || !brk?.detail?.includes("2020, 2021 or 2022") || !brk?.detail?.includes("software versions")) {
+      problems.push(`${id}: ICD break is missing the release-specific risk-adjustment note`);
+    }
   }
 
   return problems;

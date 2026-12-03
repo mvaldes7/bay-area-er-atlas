@@ -147,7 +147,7 @@ These data notes came from Architect REV-066 (originally logged in unmerged PR #
 |---|---|---|---|
 | A-29 | State 2015 PQI as Q1–Q3 as fact, with a line on the page | Architect, REV-066 | Done (PR 10): every 2015 PQI cell has `coverage: "Q1-Q3"`; the measure has `partialYears`; a badge and one visible line show on the map, county table, county detail, trend chart and trend table, and in the limits and data notes |
 | A-30 | Hide or document the 18 Marin/Napa PQI #15 cells from 2005–2015 that have a blank count | Architect, REV-066 | Done (PR 10): hidden. A blank count with a printed rate becomes `value: null` plus `suppressed: { code: 1, inferred: true }`; the UI says Suppressed with an explanation; `pnpm data:check` runs `scripts/pipeline/check.ts` to enforce it |
-| A-31 | Note the risk-adjustment reference changes at the ICD break | Architect, REV-066 | Done (PR 10): the ICD break carries a `detail` (2010 reference population, age and sex, to 2022, age, sex and poverty), shown next to the break note on the map and chart, in the limits section and in the data notes |
+| A-31 | Note the risk-adjustment reference changes at the ICD break | Architect, REV-066 | Done (PR 10; wording corrected in REV-067): through 2015, a 2010 reference (age and sex); from 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release (2016–2022 / v2023 → 2020; 2023 / v2024 → 2021; 2024 / v2025 → 2022). HCAI cautions against comparing rates across software versions. Shown next to the break note on the map and chart, in the limits section and in the data notes |
 
 ## PR 10: data notes, footer and attribution, citation fixes
 
@@ -163,12 +163,16 @@ New findings from this PR:
 
 | ID | Finding | Status |
 |---|---|---|
-| A-32 | The PQI dataset's preferred citation in the portal metadata covers software through v2023 (2016-2022), but the file runs to 2024 (v2025 software). The footer quotes the metadata verbatim. | Open question for Architect: add a "2023–2024 use v2025" clause to the footer? |
+| A-32 | The PQI dataset's preferred citation in the portal metadata covers software through v2023 (2016-2022), but the file runs to 2024 (v2025 software). The footer quotes the metadata verbatim. | Done (PR 10, REV-067): the footer still quotes the portal citation, then adds that 2023 data use AHRQ software v2024 and 2024 data use v2025 |
 | A-33 | The DOF E-2 page header says "February 2026" while its suggested citation says "December 2025". The footer uses the citation as the page gives it. | Done (documented in `docs/data-sources.md`) |
 | A-34 | The 2015 PQI rows end at September (Q1–Q3) and the ICD-10 series starts in 2016, so October to December 2015 appears in neither series. Not stated by HCAI; inferred from the file labels. | Planned: confirm with HCAI before saying so on the page |
 | A-35 | "Pines et al. 2013 note ecological bias" is not in the abstract and could not be verified. Flagged in `docs/clinical-evidence.md` (two places and the key-papers table). | Open: check the full text or drop the attribution (M2-19) |
-| A-36 | The data dictionary describes the 2022 reference population for all ICD-10 columns, including 2023 and 2024, but the portal's citation field lists v2023 for 2016-2022 only. A-31 follows the dictionary. | Open question for Architect (with A-32) |
+| A-36 | The data dictionary describes the 2022 reference population for all ICD-10 columns, including 2023 and 2024, but the portal's citation field lists v2023 for 2016-2022 only. A-31 follows the dictionary. | Done (PR 10, REV-067): Architect confirmed the dictionary only describes the latest release. A-31 now follows the HCAI ReadMe PDFs (2020 / 2021 / 2022 references by release), not a single 2022 reference |
 | A-37 | The ICD-9-era PQI rows for the other Bay Area counties never have blank counts, so A-30 affects only Marin and Napa PQI #15. The check script fails if that changes. | Done |
+
+## PR 10 follow-up (Architect REV-067)
+
+Architect requested changes on PR 10. The A-31 wording that said all ICD-10 rates use a 2022 reference was wrong (the dictionary only describes the latest release). Corrected as above. A-32 and A-36 resolved. Wilder 2025, North 2023 and Pines 2013 claims in `docs/clinical-evidence.md` were tightened to match their abstracts (doc stays drafted; M2-19 unchanged).
 
 ## PR 9: MIT license, hosting docs, and roadmap alignment
 

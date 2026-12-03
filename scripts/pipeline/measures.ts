@@ -503,7 +503,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
     payerGapIssue(ed.values, medi.values, last(ed.years)),
     `${PQI_PARTIAL_YEAR.year} PQI data cover January to September (${PQI_PARTIAL_YEAR.label.replace(" only", "")}) only: HCAI labels its ICD-9-era files "2005-2015Q3". ${PQI_PARTIAL_YEAR.year} is not a full year, so read it with the 2015/16 trend break.`,
     `${pqi15.blankCountCells.length + pqi90.blankCountCells.length} Bay Area PQI cells (${blankSummary}) have a blank count and population but still print a rate, with no annotation code. HCAI's dictionary says counts under 11 are not displayed for PQI #15, so the atlas treats these as suppressed (code 1, marked inferred) and shows no value, never zero.`,
-    "Risk adjustment changes at the ICD-9 to ICD-10 break: through 2015 the reference population is 2010 (age and sex); from 2016 it is 2022 (age, sex and poverty). Risk-adjusted rates on either side are not comparable.",
+    RISK_ADJUSTMENT_BREAK_DETAIL,
     "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
     "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals.",
   ];

@@ -115,8 +115,9 @@ export default function Home() {
           <li>
             <strong>Trend breaks.</strong> Population estimates change vintage between 2019 and 2020. Preventable
             hospitalization coding changes from ICD-9 to ICD-10 between 2015 and 2016, and risk adjustment changes
-            with it: the reference population moves from 2010 (age and sex) to 2022 (age, sex and poverty). Charts
-            break the line at both.
+            with it: through 2015 the reference is 2010 (age and sex); from 2016 it is the AHRQ State Inpatient
+            Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across
+            software versions. Charts break the line at both.
           </li>
           <li>
             <strong>2015 preventable hospitalizations cover only January to September (Q1&ndash;Q3).</strong> HCAI
@@ -157,6 +158,7 @@ export default function Home() {
                   </cite>
                   . HCAI. {d.updated ? `Portal last updated ${d.updated}. ` : ""}Accessed {ACCESSED}.
                   {d.preferred ? <> Preferred citation: &ldquo;{d.preferred}&rdquo;</> : null}
+                  {d.note ? <> {d.note}</> : null}
                 </li>
               ))}
             </ul>

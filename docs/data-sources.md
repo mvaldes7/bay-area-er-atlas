@@ -25,7 +25,15 @@ For PQI #15 the data dictionary says counts under 11 are not displayed. In the I
 
 ### Risk-adjustment reference change (A-31)
 
-Per the data dictionary, ICD-9-era risk-adjusted rates use a 2010 reference population (2010 State Inpatient Database numerator, 2010 U.S. Census denominator) adjusted for age and sex. ICD-10-era rates use a 2022 reference population (2022 State Inpatient Database and Census) adjusted for age, sex and poverty. The change lands at the same 2015/16 break as the coding change, so risk-adjusted rates on either side are not comparable. The break note on the map and chart says so.
+ICD-9-era risk-adjusted rates (through 2015) use a 2010 reference population (2010 State Inpatient Database numerator, 2010 U.S. Census denominator) adjusted for age and sex, as described in the HCAI data dictionary. The dictionary's ICD-10 paragraph only describes the latest release. Per the HCAI ReadMe PDFs (Architect REV-067):
+
+- 2016 to 2022 data (AHRQ software v2023) use a 2020 reference.
+- 2023 data (v2024) use a 2021 reference.
+- 2024 data (v2025) use a 2022 reference.
+
+The change lands at the same 2015/16 coding break, and the reference also moves between later releases, so risk-adjusted rates should not be compared across the break or across software versions. HCAI cautions against comparing rates across software versions. The break note on the map and chart says so.
+
+The portal's preferred citation covers software only through v2023 (2016–2022). The footer quotes that citation and adds that 2023 data use v2024 and 2024 data use v2025.
 
 ## Committed raw files (`data/raw/`, about 2.8 MB)
 

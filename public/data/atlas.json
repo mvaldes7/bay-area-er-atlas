@@ -251,7 +251,7 @@
     {
      "after": 2015,
      "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)",
-     "detail": "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016, they are adjusted to a 2022 reference population (age, sex and poverty). Both the coding and the reference population change, so risk-adjusted rates on either side are not comparable."
+     "detail": "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across software versions."
     }
    ],
    "preliminaryYears": [],
@@ -310,7 +310,7 @@
     {
      "after": 2015,
      "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)",
-     "detail": "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016, they are adjusted to a 2022 reference population (age, sex and poverty). Both the coding and the reference population change, so risk-adjusted rates on either side are not comparable."
+     "detail": "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across software versions."
     }
    ],
    "preliminaryYears": [],
@@ -6265,7 +6265,7 @@
   "In 2025, the Bay Area payer file totals 244 fewer ER visits than the sex file (2,376,690 vs 2,376,934), with no suppressed Bay Area payer cells to explain it. Visit totals use the sex file; payer shares use the payer file's own total.",
   "2015 PQI data cover January to September (Q1–Q3) only: HCAI labels its ICD-9-era files \"2005-2015Q3\". 2015 is not a full year, so read it with the 2015/16 trend break.",
   "18 Bay Area PQI cells (Napa 2005–2009 and 2012–2015, Marin 2007–2015) have a blank count and population but still print a rate, with no annotation code. HCAI's dictionary says counts under 11 are not displayed for PQI #15, so the atlas treats these as suppressed (code 1, marked inferred) and shows no value, never zero.",
-  "Risk adjustment changes at the ICD-9 to ICD-10 break: through 2015 the reference population is 2010 (age and sex); from 2016 it is 2022 (age, sex and poverty). Risk-adjusted rates on either side are not comparable.",
+  "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across software versions.",
   "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
   "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals."
  ]

@@ -34,11 +34,18 @@ export const PQI_PARTIAL_YEAR = {
 } as const;
 
 /**
- * What changed in risk adjustment at the ICD-9 to ICD-10 break (A-31), from the
- * HCAI data dictionary (data/raw/pqi_data_dictionary.csv).
+ * What changed in risk adjustment at the ICD-9 to ICD-10 break (A-31).
+ * The pre-2016 wording follows the HCAI data dictionary (2010 reference,
+ * age and sex). The ICD-10 wording follows the HCAI ReadMe PDFs, not the
+ * dictionary, which only describes the latest release: 2016–2022 (v2023)
+ * uses a 2020 reference, 2023 (v2024) uses 2021, and 2024 (v2025) uses 2022.
  */
 export const RISK_ADJUSTMENT_BREAK_DETAIL =
-  "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016, they are adjusted to a 2022 reference population (age, sex and poverty). Both the coding and the reference population change, so risk-adjusted rates on either side are not comparable.";
+  "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across software versions.";
+
+/** The portal citation stops at v2023 (2016–2022). Later years use later software. */
+export const PQI_SOFTWARE_NOTE =
+  "2023 data use AHRQ software v2024 and 2024 data use v2025.";
 
 export const RAW_FILES = {
   edSex: "data/raw/ed_sex_by_county.csv",

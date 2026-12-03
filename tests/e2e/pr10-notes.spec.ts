@@ -69,14 +69,15 @@ test.describe("A-31: risk-adjustment note sits next to the trend-break note", ()
   test("map and chart show the reference-population change", async ({ page }) => {
     await page.goto(url);
     await expect(page.getByTestId("map-break-detail")).toContainText("2010 reference population");
-    await expect(page.getByTestId("trend-break-detail")).toContainText("2022 reference population");
+    await expect(page.getByTestId("trend-break-detail")).toContainText("2020, 2021 or 2022");
     await page.goto("/?measure=ed_rate&county=solano");
     await expect(page.getByTestId("trend-break-detail")).toHaveCount(0);
   });
 
   test("the limits section mentions it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#limits")).toContainText("reference population moves from 2010");
+    await expect(page.locator("#limits")).toContainText("through 2015 the reference is 2010");
+    await expect(page.locator("#limits")).toContainText("2020, 2021 or 2022, depending on the release");
     await expect(page.locator("#limits")).toContainText("Q1–Q3");
   });
 });
@@ -94,6 +95,7 @@ test.describe("site footer and data attribution", () => {
     await expect(footer).toContainText("Portal last updated January 9, 2026");
     await expect(footer).toContainText("Accessed November 27, 2026");
     await expect(footer).toContainText("Version 5.0 (2005-2015Q3, ICD-9-CM)");
+    await expect(footer).toContainText("2023 data use AHRQ software v2024 and 2024 data use v2025");
     await expect(footer).toContainText(
       "State of California, Department of Finance, E-2. California County Population Estimates and Components of Change by Year, July 1, 2020-2025. Sacramento, California, December 2025.",
     );

@@ -132,7 +132,7 @@ describe("REV-066 data notes (A-29, A-30, A-31)", () => {
 
   it("A-31: the ICD break explains the risk-adjustment reference change", () => {
     for (const id of ["pqi_90", "pqi_15"]) {
-      expect(m(id).breaks[0].detail).toMatch(/2010 reference population.*2022 reference population/);
+      expect(m(id).breaks[0].detail).toMatch(/2010 reference population.*2020, 2021 or 2022.*software versions/);
     }
     expect(m("ed_rate").breaks[0].detail).toBeUndefined();
   });

@@ -1,3 +1,5 @@
+import { PQI_SOFTWARE_NOTE } from "@pipeline/constants";
+
 /**
  * Data sources and citations shown in the site footer. Text follows the
  * Researcher's license check (docs/data-sources.md, "Licenses and terms").
@@ -14,6 +16,8 @@ export interface DatasetCitation {
   updated: string | null;
   /** Preferred citation from the dataset metadata, verbatim, when it has one. */
   preferred?: string;
+  /** Extra sentence after the citation, for example a later software version. */
+  note?: string;
 }
 
 export const HCAI_DATASETS: DatasetCitation[] = [
@@ -30,6 +34,7 @@ export const HCAI_DATASETS: DatasetCitation[] = [
     updated: "January 9, 2026",
     preferred:
       "HCAI Patient Discharge Data; Agency for Healthcare Research and Quality (AHRQ) Prevention Quality Indicators, SAS Software, Version 5.0 (2005-2015Q3, ICD-9-CM) and Version v2023 (2016-2022, ICD-10-CM).",
+    note: PQI_SOFTWARE_NOTE,
   },
 ];
 
