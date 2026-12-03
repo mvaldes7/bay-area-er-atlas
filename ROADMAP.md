@@ -2,14 +2,14 @@
 
 Every feature, bug fix and audit finding goes here with its status, in the same PR or before work starts, and is marked done when it ships. Architect flags PRs that skip it. Source plan: `docs/project-plan.md` (section 7).
 
-Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **Dropped**.
+Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **Blocked**, **Dropped**.
 
 ## M0 Setup
 
 | ID | Task | Output | Status |
 |---|---|---|---|
 | M0-1 | Mike approves creating repo `mvaldes7/bay-area-er-atlas` | Approval | Done (Nov 27, 2026; private repo) |
-| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | In progress (PR 1 merged). LICENSE waits on Mike's choice |
+| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | Done (PR 9): MIT license on the code (Copyright (c) 2026 Michael A. Valdés). Data stays under each source's own terms. |
 | M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1 merged: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
 | M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | Done (PR 1, merged 62ed57b) |
 | M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | Done (PR 1, merged 62ed57b) |
@@ -37,7 +37,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | M2-4 | Chapter 3: V6, V7, V8 | Section | Planned (PR 1 has PQI #90 on the map and trend) |
 | M2-5 | Chapter 4: V9, V10 and limits panel | Section | In progress (PR 1 merged: AMA on the map and the limits panel; V10 planned) |
 | M2-6 | Chapter 5 takeaways; methods and data page; downloads | Pages | Planned (PR 1 links the JSON downloads) |
-| M2-7 | Accessibility pass (web-interface-guidelines, make-interfaces-feel-better) | Checklist done | In progress (PR 1 merged; PR 2 adds axe checks and 360px legibility) |
+| M2-7 | Accessibility pass (web-interface-guidelines, make-interfaces-feel-better) | Checklist done | In progress (PR 1 merged; PR 2 added axe checks and 360px legibility) |
 | M2-8 | Playwright tests; GitHub Actions CI | Green CI | Done (PR 1, merged 62ed57b) |
 | M2-9 | Interactive county map: click or keyboard to drill into a county; year and measure filters in URL params; table alternative | Map | Done (PR 1, merged 62ed57b; pulled forward from M4-1 / V14) |
 
@@ -45,9 +45,10 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Planned |
-| M3-2 | Connect repo to Cloudflare Pages; preview deploys on PRs | Live `*.pages.dev` URL | Planned (needs M3-1) |
+| M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Done (Nov 27, 2026; "setup the hosting") |
+| M3-2 | Host the static export on free Cloudflare Pages | Live `*.pages.dev` URL | Done (Nov 27, 2026): direct-upload project `bay-area-er-atlas` (no Git connection); production branch `main`; https://bay-area-er-atlas.pages.dev; production deployment `2f4fe927-271b-488f-ac1c-01ebf74408e9` of `21740ac` (PR 2). Later merges on main (PRs 4–8) have not been published yet. See `docs/deploy.md`. Automatic PR previews were not set up (connecting Git needs a GitHub app install and a separate OK). |
 | M3-3 | Write-up and post drafts (Mike posts) | Drafts | Planned |
+| M3-4 | Confirm dataset licenses now that the site is public | Updated `docs/data-sources.md` | Planned. HCAI (the two CalHHS datasets) and DOF E-2 licenses are still marked unverified in `docs/data-sources.md` (A-9). Confirm them now that https://bay-area-er-atlas.pages.dev is live. |
 
 ## M4 v1.1
 
@@ -74,10 +75,10 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M2-10 | Reframe the public mission around comparing ER utilization signals and identifying questions, rather than claiming causal explanations | Updated homepage framing and mission wording | Done |
+| M2-10 | Reframe the public mission around comparing ER utilization signals and identifying questions, rather than claiming causal explanations | Updated homepage framing and mission wording | Done (PR 4) |
 | M2-11 | Complete a coherent MVP sequence: Bay Area/California trend, payer mix, preventable-hospitalization context, methods, and evidence-led takeaways | MVP explainer | Planned |
 | M2-12 | Keep resident-based and hospital-location measures explicitly separate in the narrative | Wording and chapter structure | Planned |
-| M2-13 | Redesign the public UI with a clearer editorial visual system while preserving chart, map, table, and mobile accessibility | Redesigned responsive interface | Done |
+| M2-13 | Redesign the public UI with a clearer editorial visual system while preserving chart, map, table, and mobile accessibility | Redesigned responsive interface | Done (PR 4) |
 | M5-3 | Clinically review and source "where to go instead" guidance before publishing it | Clinical-reviewed clinic guide | Blocked (requires sources and review) |
 
 ## County comparison lead and clinical evidence
@@ -91,7 +92,7 @@ Mike chose the county comparison as the lead story (Dec 3, 2026) and leans towar
 | M2-16 | County brief: printable one-page view and CSV per county, with measures, trend, caveats and data vintage | Page and download | Planned |
 | M2-17 | Two or three questions to bring to a supervisor, health plan or community meeting, per county, worded as questions and not conclusions | Copy in county detail | Planned (wording review before publishing, same standard as M5-3) |
 | M2-18 | Freshness strip: data years, HCAI last-updated date, date accessed, preliminary flag | Component; source metadata in `atlas.json` | Planned |
-| M2-19 | Evidence section on the methods page (M2-6) and `docs/clinical-evidence.md` citing the reviewed literature; label the Feinglass and Reyes Cook County study as a preprint | Doc and page section | Planned |
+| M2-19 | Evidence section on the methods page (M2-6) and `docs/clinical-evidence.md` citing the reviewed literature; label the Feinglass and Reyes Cook County study as a preprint | Doc and page section | Drafted (PR 8): `docs/clinical-evidence.md` written. Waiting on citation verification and clinician review. Methods-page section still planned (M2-6). |
 | M2-20 | Wording rule: say "potentially avoidable" or "potentially preventable", never "avoidable"; show no number for avoidable ER visits; describe PQI as a signal, not an access measure; treat Medi-Cal share as context, not explanation | Copy rule in docs | Planned |
 | M2-21 | If an ER vs PQI view is built, use ranks or separate scales only. Architect confirms it against data rule 3 first | Decision | Planned (needs Architect) |
 
@@ -112,7 +113,7 @@ Mike chose the county comparison as the lead story (Dec 3, 2026) and leans towar
 | A-6 | REV-064: map legend said colors let years be compared, but bins pool across the ICD and population-vintage breaks. Legend reworded; map shows a trend-break badge for measures with a break. | Done (PR 1) |
 | A-7 | REV-064: visit totals use `count ?? 0` from the ED sex file. Pipeline now throws if that file ever has a suppressed or blank cell (unit tested). | Done (PR 1) |
 | A-8 | REV-064: DOF population CSV derivation was undocumented. Workbooks committed, `scripts/dof/derive_population.py --check` reproduces the CSV, CI checks it, documented in `docs/data-sources.md`. | Done (PR 1) |
-| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); confirm license before launch (M3) |
+| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); licenses still unverified and should be confirmed now that the site is public (M3-4) |
 | A-10 | REV-064 wording: "Bay Area or statewide" suppressed-PQI note split into county and statewide counts; PQI dictionary now hashed in `sources` (role `reference`); "Highest of 2010 to 2025" scoped to 2020-2025 (same population vintage). | Done (PR 1) |
 | A-5 | Map hit area for San Francisco is small on phones. The county picker and the table give 44px targets for every county. | Done (PR 1) |
 
@@ -133,7 +134,27 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 | A-19 | Committed `scripts/dof/__pycache__/*.pyc`; add `__pycache__/` to .gitignore | Architect nit | Done (PR 2) |
 | A-20 | Verify or mark unverified the "Sep 17, 2026" HCAI update date in docs/data-sources.md | Architect nit | Done (PR 2): verified via the CHHS CKAN API on Nov 27, 2026 |
 | A-21 | Show denominatorSuppressedCells in the Bay Area comparison, with a plain note | Architect nit | Done (PR 2): notes for Bay Area and California in the detail view and table footer |
-| A-22 | Mission review: the original "why do people end up in the ER" framing overstates what aggregate public data can establish. Reframe as comparing utilization signals and identifying gaps for further investigation. | Mission/narrative review | Done |
-| A-23 | CI source fingerprints differed between Windows and Linux checkouts because text-file line endings were hashed as raw bytes. Normalize text inputs before hashing. | CI reproducibility | Done |
+| A-22 | Mission review: the original "why do people end up in the ER" framing overstates what aggregate public data can establish. Reframe as comparing utilization signals and identifying gaps for further investigation. | Mission/narrative review | Done (PR 4) |
+| A-23 | CI source fingerprints differed between Windows and Linux checkouts because text-file line endings were hashed as raw bytes. Normalize text inputs before hashing. | CI reproducibility | Done (PR 4) |
 | A-24 | PR 5: Impeccable design audit found 15/20 overall; keep the accessible and data-specific core, and identify decorative grid/side-border patterns, browser theme metadata, and hard-coded surfaces for refinement. | Design audit | Done (PR 6) |
-| A-25 | Implement the verified design-audit refinements: plain paper background, quieter summary cards, a non-side limits accent, and light browser theme metadata. | Design refinement | In review |
+| A-25 | Implement the verified design-audit refinements: plain paper background, quieter summary cards, a non-side limits accent, and light browser theme metadata. | Design refinement | Done (PR 6) |
+
+## Architect REV-066 follow-ups
+
+These data notes came from Architect REV-066 (originally logged in unmerged PR #3). They are planned, not implemented in this PR. IDs start at A-29 because A-22 to A-28 are already used.
+
+| ID | Finding | Source | Status |
+|---|---|---|---|
+| A-29 | State 2015 PQI as Q1–Q3 as fact, with a line on the page | Architect, REV-066 | Planned |
+| A-30 | Hide or document the 18 Marin/Napa PQI #15 cells from 2005–2015 that have a blank count | Architect, REV-066 | Planned |
+| A-31 | Note the risk-adjustment reference changes at the ICD break | Architect, REV-066 | Planned |
+
+## PR 9: MIT license, hosting docs, and roadmap alignment
+
+Mike: "go ahead and implement both" (MIT license) and "in that same PR ... clean up the PRs and roadmap.md file so they align in addition to getting the site getting published with the latest version" (relayed by Product Lead).
+
+- M0-2: MIT `LICENSE` added for the code only; data stays under each source's own terms.
+- M3-1 and M3-2 marked done; hosting documented in `docs/deploy.md` (direct-upload Cloudflare Pages; no Git connection). Production is still the Nov 27 deploy of `21740ac`; later merges have not been published yet.
+- A-25 marked done (shipped in PR 6).
+- M2-19 marked drafted (`docs/clinical-evidence.md` from PR 8); waiting on citation verification and clinician review.
+- PR #3's REV-066 notes logged as A-29 to A-31.

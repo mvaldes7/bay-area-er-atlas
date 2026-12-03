@@ -2,6 +2,8 @@
 
 **How does emergency care use differ across Bay Area counties, and what questions do those differences raise?** An explainer comparing utilization signals across the nine counties, without claiming that aggregate public data establishes causes for individual visits or gaps in care. Built from California HCAI and Department of Finance open data, as a static site with no database.
 
+Live site: https://bay-area-er-atlas.pages.dev (see `docs/deploy.md`). Each deploy needs Mike's OK.
+
 In 2025, Solano residents made 424.6 ER treat-and-release visits per 1,000 people; San Francisco residents made 255.8.
 
 ## What is here
@@ -28,3 +30,9 @@ pnpm exec playwright install chromium && pnpm test:e2e
 County ER counts leave out visits that ended in an admission to the same hospital. There is no public ER wait-time data. Small cells are suppressed by HCAI and shown as suppressed, never zero. 2025 data and population are preliminary. See the page's "What this data cannot tell you" section and `docs/data-sources.md`.
 
 Not medical advice. In an emergency, call 911.
+
+## License
+
+The code in this repository is licensed under the [MIT License](LICENSE).
+
+The data (California HCAI hospital/ED data, CA Department of Finance population data, Census cartographic boundary files, and any other sources the repo uses) stays under each source's own terms and is not covered by the MIT license.
