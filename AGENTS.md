@@ -27,10 +27,10 @@ These rules apply to everyone who works in this repo: Builder, Architect, Produc
 
 ## Data rules (from Architect)
 
-1. Suppressed cells are `null` plus their annotation code, never zero, and the UI shows them as suppressed.
+1. Suppressed cells are `null` plus their annotation code, never zero, and the UI shows them as suppressed. A blank count with a printed rate counts as suppressed (code 1, marked `inferred`). `pnpm data:check` enforces this.
 2. Every rate is labeled with its denominator.
 3. Per-1,000 and per-100,000 measures never share an axis or a color scale.
-4. Trend breaks at 2015/16 (ICD-9 to ICD-10) and 2019/20 (population vintage). 2025 is marked preliminary.
+4. Trend breaks at 2015/16 (ICD-9 to ICD-10, which also changes the risk-adjustment reference population) and 2019/20 (population vintage). 2025 is marked preliminary. 2015 PQI covers Q1–Q3 only and is labeled so wherever it appears.
 5. The page states that county ER counts exclude same-hospital admissions and that no public wait-time data exists.
 6. Hospital-based figures are labeled by hospital location, never by where patients live, and never divided by county population.
 

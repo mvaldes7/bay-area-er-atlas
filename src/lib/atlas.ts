@@ -27,6 +27,20 @@ export function missingText(cell: Cell | undefined): string {
   return "No data";
 }
 
+/** The partial-year entry (for example 2015 PQI covers Q1–Q3 only) for a year, if any. */
+export function partialYearFor(measure: MeasureMeta, year: number) {
+  return measure.partialYears?.find((p) => p.year === year) ?? null;
+}
+
+/** Text after a year in lists and table rows, such as " (preliminary)" or " (Q1–Q3 only)". */
+export function yearSuffix(measure: MeasureMeta, year: number): string {
+  const parts = [
+    measure.preliminaryYears.includes(year) ? "preliminary" : null,
+    partialYearFor(measure, year)?.label ?? null,
+  ].filter(Boolean);
+  return parts.length ? ` (${parts.join(", ")})` : "";
+}
+
 export function getMeasure(atlas: Atlas, id: string): MeasureMeta {
   return atlas.measures.find((m) => m.id === id) ?? atlas.measures[0];
 }
@@ -89,7 +103,7 @@ export function ordinal(n: number): string {
  * Text for the map's break badge: which side of the measure's trend break the
  * selected year is on, and a stronger warning right next to it.
  */
-export function describeBreak(breaks: { after: number; label: string }[], year: number) {
+export function describeBreak(breaks: { after: number; label: string; detail?: string }[], year: number) {
   if (breaks.length === 0) return null;
   const b = breaks.reduce((best, x) =>
     Math.abs(x.after + 0.5 - year) < Math.abs(best.after + 0.5 - year) ? x : best,
@@ -100,7 +114,7 @@ export function describeBreak(breaks: { after: number; label: string }[], year: 
   const text = near
     ? `${year} sits right ${side} the break. ${b.label}. Do not compare it with years on the other side.`
     : `${year} is ${side} the break. ${b.label}. Compare only with years on the same side.`;
-  return { span, near, text };
+  return { span, near, text, detail: b.detail ?? null };
 }
 
 /**

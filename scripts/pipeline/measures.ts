@@ -6,7 +6,9 @@ import {
   ICD_BREAK,
   NON_RESIDENT_ED_COUNTIES,
   POPULATION_VINTAGE_BREAK,
+  PQI_PARTIAL_YEAR,
   PRELIMINARY_YEARS,
+  RISK_ADJUSTMENT_BREAK_DETAIL,
 } from "./constants";
 import type { Atlas, Cell, MeasureMeta, SourceFile, Suppression } from "./types";
 
@@ -254,26 +256,66 @@ export function buildPqi(text: string, pqiCode: string) {
   const values = emptyValues();
   let suppressedWithPublishedRate = 0;
   let suppressedWithPublishedRateStatewide = 0;
+  /** County-years (Bay Area) with a blank count and a printed rate but no annotation code (A-30). */
+  const blankCountCells: { county: string; year: number }[] = [];
 
   const toCell = (r: Record<string, string> | undefined, year: number): Cell => {
     const era = year <= ICD_BREAK ? "ICD-9" : "ICD-10";
     const sfx = era === "ICD-9" ? "ICD9" : "ICD10";
-    if (!r) return { value: null, numerator: null, denominator: null, missing: "no_data", era };
+    if (!r) {
+      return {
+        value: null,
+        numerator: null,
+        denominator: null,
+        missing: "no_data",
+        era,
+        ...(year === PQI_PARTIAL_YEAR.year ? { coverage: PQI_PARTIAL_YEAR.coverage } : {}),
+      };
+    }
     const suppressed = readSuppression(r);
     if (suppressed) {
       if (parseNumber(r[`RiskAdjRate_${sfx}`]) !== null) {
         if (r["County"] === "STATEWIDE") suppressedWithPublishedRateStatewide++;
         else suppressedWithPublishedRate++;
       }
-      return { value: null, numerator: null, denominator: null, suppressed, era };
+      return {
+        value: null,
+        numerator: null,
+        denominator: null,
+        suppressed,
+        era,
+        ...(year === PQI_PARTIAL_YEAR.year ? { coverage: PQI_PARTIAL_YEAR.coverage } : {}),
+      };
     }
     const rate = parseNumber(r[`RiskAdjRate_${sfx}`]);
+    const count = parseNumber(r[`Count_${sfx}`]);
+    // A-30: HCAI blanks counts under 11 for PQI #15 (see the data dictionary), but
+    // the ICD-9-era rows print a rate with no annotation code. Treat a blank count
+    // with a printed rate as a small-number suppression: null value plus code 1,
+    // never zero, and flag it as inferred because the source gave no code.
+    if (count === null && rate !== null) {
+      if (r["County"] !== "STATEWIDE") blankCountCells.push({ county: r["County"], year });
+      return {
+        value: null,
+        numerator: null,
+        denominator: null,
+        suppressed: {
+          code: 1,
+          description:
+            "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+          inferred: true,
+        },
+        era,
+        ...(year === PQI_PARTIAL_YEAR.year ? { coverage: PQI_PARTIAL_YEAR.coverage } : {}),
+      };
+    }
     return {
       value: rate === null ? null : round1(rate),
-      numerator: parseNumber(r[`Count_${sfx}`]),
+      numerator: count,
       denominator: parseNumber(r[`Population_${sfx}`]),
       ...(rate === null ? { missing: "no_data" as const } : {}),
       era,
+      ...(year === PQI_PARTIAL_YEAR.year ? { coverage: PQI_PARTIAL_YEAR.coverage } : {}),
     };
   };
 
@@ -287,11 +329,30 @@ export function buildPqi(text: string, pqiCode: string) {
       denominator: null,
       missing: "not_published",
       era: year <= ICD_BREAK ? "ICD-9" : "ICD-10",
+      ...(year === PQI_PARTIAL_YEAR.year ? { coverage: PQI_PARTIAL_YEAR.coverage } : {}),
     };
     values[CALIFORNIA.slug][String(year)] = toCell(byKey.get(`STATEWIDE|${year}`), year);
   }
   const description = recs.find((r) => Number(r["Year"]) === years[years.length - 1])?.["PQIDescription"] ?? "";
-  return { values, years, suppressedWithPublishedRate, suppressedWithPublishedRateStatewide, description };
+  return { values, years, suppressedWithPublishedRate, suppressedWithPublishedRateStatewide, blankCountCells, description };
+}
+
+/** "PQI #15 Marin 2007–2015, Napa 2005–2009 and 2012–2015" style summary for the data notes. */
+export function summarizeBlankCountCells(cells: { county: string; year: number }[]): string {
+  const byCounty = new Map<string, number[]>();
+  for (const c of cells) byCounty.set(c.county, [...(byCounty.get(c.county) ?? []), c.year]);
+  const ranges = (years: number[]): string => {
+    const ys = [...new Set(years)].sort((a, b) => a - b);
+    const out: string[] = [];
+    for (let i = 0; i < ys.length; ) {
+      let j = i;
+      while (j + 1 < ys.length && ys[j + 1] === ys[j] + 1) j++;
+      out.push(j > i ? `${ys[i]}–${ys[j]}` : `${ys[i]}`);
+      i = j + 1;
+    }
+    return out.length > 1 ? `${out.slice(0, -1).join(", ")} and ${out[out.length - 1]}` : out[0];
+  };
+  return [...byCounty.entries()].map(([county, years]) => `${county} ${ranges(years)}`).join(", ");
 }
 
 const ED_COMPARISON = [
@@ -321,7 +382,14 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
 
   const last = (ys: number[]) => ys[ys.length - 1];
   const popBreak = { after: POPULATION_VINTAGE_BREAK, label: "Population estimates change vintage (2019 to 2020)" };
-  const icdBreak = { after: ICD_BREAK, label: "Coding changes from ICD-9 to ICD-10 (2015 to 2016)" };
+  const icdBreak = {
+    after: ICD_BREAK,
+    label: "Coding changes from ICD-9 to ICD-10 (2015 to 2016)",
+    detail: RISK_ADJUSTMENT_BREAK_DETAIL,
+  };
+  const pqiPartialYears = [
+    { year: PQI_PARTIAL_YEAR.year, label: PQI_PARTIAL_YEAR.label, note: PQI_PARTIAL_YEAR.note },
+  ];
 
   const measures: MeasureMeta[] = [
     {
@@ -335,6 +403,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
       defaultYear: last(ed.years),
       breaks: [popBreak],
       preliminaryYears: PRELIMINARY_YEARS,
+      partialYears: [],
       comparison: ED_COMPARISON,
       source: "HCAI ED characteristics by patient county (sex file) and California DOF E-2",
       sqlQuery: "sql/03_analysis_queries.sql Q1 and Q2; sql/04_atlas_measures.sql A1",
@@ -352,6 +421,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
       defaultYear: last(ama.years),
       breaks: [],
       preliminaryYears: PRELIMINARY_YEARS,
+      partialYears: [],
       comparison: ED_COMPARISON,
       source: "HCAI ED characteristics by patient county (disposition file)",
       sqlQuery: "sql/03_analysis_queries.sql Q5; sql/04_atlas_measures.sql A2",
@@ -369,6 +439,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
       defaultYear: last(medi.years),
       breaks: [],
       preliminaryYears: PRELIMINARY_YEARS,
+      partialYears: [],
       comparison: ED_COMPARISON,
       source: "HCAI ED characteristics by patient county (expected payer file)",
       sqlQuery: "sql/03_analysis_queries.sql Q3 and Q4; sql/04_atlas_measures.sql A3",
@@ -390,6 +461,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
       defaultYear: last(pqi90.years),
       breaks: [icdBreak],
       preliminaryYears: [],
+      partialYears: pqiPartialYears,
       comparison: PQI_COMPARISON,
       source: "HCAI rates of preventable hospitalizations by county (PQI #90 overall composite)",
       sqlQuery: "sql/03_analysis_queries.sql Q8; sql/04_atlas_measures.sql A4",
@@ -410,22 +482,28 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
       defaultYear: last(pqi15.years),
       breaks: [icdBreak],
       preliminaryYears: [],
+      partialYears: pqiPartialYears,
       comparison: PQI_COMPARISON,
       source: "HCAI rates of preventable hospitalizations by county (PQI #15)",
       sqlQuery: "sql/04_atlas_measures.sql A4 (PqiCode = '15')",
       notes: [
         "Small counties often have too few cases to publish. Those cells are shown as suppressed.",
+        "Marin and Napa have several 2005 to 2015 cells with no published count. HCAI still prints a rate for them, but the atlas hides it and shows Suppressed.",
         "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change.",
       ],
       higherIs: "More preventable asthma admissions in young adults",
     },
   ];
 
+  const blankSummary = summarizeBlankCountCells(pqi15.blankCountCells.concat(pqi90.blankCountCells));
   const dataIssues = [
     `ED visit rates start in ${ed.years[0]}: the ED files go back to ${ed.droppedYears.join(" and ")}, but no DOF E-2 population file for those years is in the repo, so they are left out.`,
     `PQI rows marked suppressed (annotation code 1) still print a risk-adjusted rate in ${pqi15.suppressedWithPublishedRate + pqi90.suppressedWithPublishedRate} Bay Area county cells (PQI #15: ${pqi15.suppressedWithPublishedRate}, PQI #90: ${pqi90.suppressedWithPublishedRate}) and ${pqi15.suppressedWithPublishedRateStatewide + pqi90.suppressedWithPublishedRateStatewide} statewide cells. Following the data rules, the atlas treats them as suppressed and shows no value.`,
     `${ama.suppressedBay} Bay Area disposition cells and ${medi.suppressedBay} Bay Area payer cells are suppressed. They are left out of the denominators and counted on each value.`,
     payerGapIssue(ed.values, medi.values, last(ed.years)),
+    `${PQI_PARTIAL_YEAR.year} PQI data cover January to September (${PQI_PARTIAL_YEAR.label.replace(" only", "")}) only: HCAI labels its ICD-9-era files "2005-2015Q3". ${PQI_PARTIAL_YEAR.year} is not a full year, so read it with the 2015/16 trend break.`,
+    `${pqi15.blankCountCells.length + pqi90.blankCountCells.length} Bay Area PQI cells (${blankSummary}) have a blank count and population but still print a rate, with no annotation code. HCAI's dictionary says counts under 11 are not displayed for PQI #15, so the atlas treats these as suppressed (code 1, marked inferred) and shows no value, never zero.`,
+    RISK_ADJUSTMENT_BREAK_DETAIL,
     "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
     "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals.",
   ];

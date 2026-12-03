@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildAmaRate, buildEdRate, buildMediCalShare, buildPqi, readPopulation, round1 } from "@pipeline/measures";
+import { buildAmaRate, buildEdRate, buildMediCalShare, buildPqi, readPopulation, round1, summarizeBlankCountCells } from "@pipeline/measures";
 
 const POP = `county,year,population
 Alameda,2025,1000
@@ -64,6 +64,43 @@ Napa,2024,Other,,1,Cell suppressed for small numbers
     expect(values.california["2016"]).toMatchObject({ value: 12.3, numerator: 1000, denominator: 100000 });
     expect(values.napa["2015"]).toMatchObject({ value: 25.5, era: "ICD-9" });
     expect(values["bay-area"]["2016"].missing).toBe("not_published");
+  });
+});
+
+describe("PQI blank counts and the 2015 partial year (A-29, A-30)", () => {
+  const header = `Year,County,PQI,PQIDescription,Count_ICD9,Population_ICD9,ObsRate_ICD9,RiskAdjRate_ICD9,Count_ICD10,Population_ICD10,ObsRate_ICD10,RiskAdjRate_ICD10,AnnotationCode,AnnotationDesc`;
+  const pqi = `${header}
+2014,Marin,15,Asthma,,,2,1.9,,,,,,
+2015,Marin,15,Asthma,,,5.4,5.2,,,,,,
+2015,Napa,15,Asthma,13,"37,394",34.8,35,,,,,,
+2015,STATEWIDE,15,Asthma,900,"9,000,000",10,9.5,,,,,,
+2016,Alameda,15,Asthma,50,"500,000",10,9,,,,,,
+`;
+
+  it("treats a blank count with a printed rate as suppressed (code 1, inferred), never a number or zero", () => {
+    const { values, blankCountCells } = buildPqi(pqi, "15");
+    expect(values.marin["2014"]).toMatchObject({ value: null, numerator: null, suppressed: { code: 1, inferred: true } });
+    expect(values.marin["2015"].value).toBeNull();
+    expect(values.napa["2015"]).toMatchObject({ value: 35, numerator: 13 });
+    expect(blankCountCells).toEqual([
+      { county: "Marin", year: 2014 },
+      { county: "Marin", year: 2015 },
+    ]);
+  });
+
+  it("marks only 2015 as Q1-Q3", () => {
+    const { values } = buildPqi(pqi, "15");
+    expect(values.marin["2015"].coverage).toBe("Q1-Q3");
+    expect(values.napa["2015"].coverage).toBe("Q1-Q3");
+    expect(values.california["2015"].coverage).toBe("Q1-Q3");
+    expect(values["bay-area"]["2015"].coverage).toBe("Q1-Q3");
+    expect(values.marin["2014"].coverage).toBeUndefined();
+    expect(values.alameda["2016"].coverage).toBeUndefined();
+  });
+
+  it("summarizes blank-count cells as year ranges per county", () => {
+    const cells = [2005, 2006, 2008].map((year) => ({ county: "Napa", year })).concat([{ county: "Marin", year: 2007 }]);
+    expect(summarizeBlankCountCells(cells)).toBe("Napa 2005–2006 and 2008, Marin 2007");
   });
 });
 

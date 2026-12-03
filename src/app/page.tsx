@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { AtlasExplorer } from "@/components/AtlasExplorer";
 import { type Atlas, formatValue, getCell, getMeasure } from "@/lib/atlas";
 import { type CountyFeature, projectCounties } from "@/lib/geo";
+import { ACCESSED, DOF_E2, HCAI_DATASETS, TERMS_URL } from "@/lib/sources";
 
 // Read the pipeline output at build time. The page is prerendered to static HTML.
 const readData = (name: string) => JSON.parse(readFileSync(join(process.cwd(), "public", "data", name), "utf8"));
@@ -113,7 +114,18 @@ export default function Home() {
           </li>
           <li>
             <strong>Trend breaks.</strong> Population estimates change vintage between 2019 and 2020. Preventable
-            hospitalization coding changes from ICD-9 to ICD-10 between 2015 and 2016. Charts break the line at both.
+            hospitalization coding changes from ICD-9 to ICD-10 between 2015 and 2016, and risk adjustment changes
+            with it: through 2015 the reference is 2010 (age and sex); from 2016 it is the AHRQ State Inpatient
+            Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across
+            software versions. Charts break the line at both.
+          </li>
+          <li>
+            <strong>2015 preventable hospitalizations cover only January to September (Q1&ndash;Q3).</strong> HCAI
+            labels its ICD-9-era files 2005&ndash;2015 Q3, so 2015 is not a full year.
+          </li>
+          <li>
+            <strong>Some Marin and Napa asthma cells have no published count.</strong> Where HCAI left the count
+            blank but still printed a rate (2005 to 2015), this page treats the cell as suppressed and shows no rate.
           </li>
           <li>
             <strong>Preventable hospitalizations are admissions, not ER visits,</strong> and use adults at risk as the
@@ -137,20 +149,41 @@ export default function Home() {
         <ul>
           <li>
             California Department of Health Care Access and Information (HCAI), via the{" "}
-            <a href="https://data.chhs.ca.gov/">California Health and Human Services Open Data Portal</a>: ED
-            characteristics by patient county; rates of preventable hospitalizations by county.
+            <a href="https://data.chhs.ca.gov/">CalHHS Open Data Portal</a>:
+            <ul className="sources-sub">
+              {HCAI_DATASETS.map((d) => (
+                <li key={d.id}>
+                  <cite>
+                    <a href={d.url}>{d.title}</a>
+                  </cite>
+                  . HCAI. {d.updated ? `Portal last updated ${d.updated}. ` : ""}Accessed {ACCESSED}.
+                  {d.preferred ? <> Preferred citation: &ldquo;{d.preferred}&rdquo;</> : null}
+                  {d.note ? <> {d.note}</> : null}
+                </li>
+              ))}
+            </ul>
           </li>
           <li>
-            California Department of Finance, <a href="https://dof.ca.gov/forecasting/demographics/estimates/E-2/">E-2 county population estimates</a>.
+            California Department of Finance, <a href={DOF_E2.url}>E-2 county population estimates</a>:{" "}
+            &ldquo;{DOF_E2.citation}&rdquo; Accessed {ACCESSED}. The 2010 to 2019 years come from the E-2 revised
+            2010&ndash;2019 workbook on the same page.
           </li>
           <li>
             County boundaries: U.S. Census Bureau, 2023 cartographic boundary file (1:500,000), public domain,
             simplified.
           </li>
         </ul>
+        <p className="terms" data-testid="data-terms">
+          <strong>About these data.</strong> The data were processed, combined and analyzed for this site, so they have
+          been modified from the originals and are not official government data. Analyses, interpretations and
+          conclusions are this site&rsquo;s own and should not be attributed to HCAI, the California Health and Human
+          Services Agency or the Department of Finance. HCAI data are provided as is, with no warranty, under the{" "}
+          <a href={TERMS_URL}>CalHHS Open Data Portal Terms of Use</a>.
+        </p>
         <p className="fine">
           Download the data behind this page: <a href="data/atlas.json">atlas.json</a> and{" "}
-          <a href="data/counties.geojson">counties.geojson</a>.
+          <a href="data/counties.geojson">counties.geojson</a>. Code is MIT licensed; the data keep their sources&rsquo;
+          terms.
         </p>
       </footer>
     </main>

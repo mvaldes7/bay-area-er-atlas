@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Atlas, MeasureMeta } from "@/lib/atlas";
-import { formatValue, getCell, missingText } from "@/lib/atlas";
+import { formatValue, getCell, missingText, yearSuffix } from "@/lib/atlas";
 
 interface Props {
   atlas: Atlas;
@@ -186,11 +186,23 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
           </li>
         ) : null}
       </ul>
+      {measure.partialYears.map((p) => (
+        <p key={p.year} className="fine partial-note" data-testid="trend-partial-note">
+          {p.note}
+        </p>
+      ))}
       {measure.breaks.length ? (
         <p className="fine">
           {measure.breaks.map((b) => `Break: ${b.label}. Do not compare across it.`).join(" ")}
         </p>
       ) : null}
+      {measure.breaks.map((b) =>
+        b.detail ? (
+          <p key={b.after} className="fine break-detail" data-testid="trend-break-detail">
+            {b.detail}
+          </p>
+        ) : null,
+      )}
       <details className="data-table">
         <summary>Show the numbers</summary>
         <div className="table-scroll">
@@ -213,7 +225,7 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
                 <tr key={yr}>
                   <th scope="row">
                     {yr}
-                    {measure.preliminaryYears.includes(yr) ? " (preliminary)" : ""}
+                    {yearSuffix(measure, yr)}
                   </th>
                   {series.map((s) => {
                     const cell = getCell(atlas, measure.id, s.id, yr);
