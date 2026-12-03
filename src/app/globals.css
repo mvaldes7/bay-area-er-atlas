@@ -415,6 +415,15 @@ select:hover {
   font-size: 13px;
 }
 
+.partial-note {
+  margin-top: 8px;
+}
+
+.break-detail {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+}
+
 .badge-break {
   margin-left: 0;
   border-color: #c79a4b;
@@ -938,6 +947,29 @@ tr[data-selected="true"] {
 .footer h2 {
   font-family: var(--font-sans);
   font-size: 18px;
+}
+
+.footer li {
+  margin-bottom: 10px;
+}
+
+.footer .sources-sub {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.footer .terms {
+  max-width: 75ch;
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.footer cite {
+  font-style: normal;
 }
 
 @media (max-width: 860px) {

@@ -4,6 +4,11 @@ export interface Suppression {
   /** HCAI annotation code: 1 = small numbers, 2 = complementary cell. */
   code: number;
   description: string;
+  /**
+   * True when the source row has no annotation code, so the pipeline treated the
+   * cell as suppressed itself (blank count with a printed rate) and assigned code 1.
+   */
+  inferred?: boolean;
 }
 
 export interface Cell {
@@ -19,12 +24,25 @@ export interface Cell {
   denominatorSuppressedCells?: number;
   /** ICD coding era for preventable-hospitalization measures. */
   era?: "ICD-9" | "ICD-10";
+  /** Set when the year only covers part of the calendar year (2015 PQI: "Q1-Q3"). */
+  coverage?: string;
 }
 
 export interface TrendBreak {
   /** The break sits between `after` and `after + 1`. */
   after: number;
   label: string;
+  /** Extra plain-language caveat shown next to the break. */
+  detail?: string;
+}
+
+/** A year whose data covers only part of the calendar year. */
+export interface PartialYear {
+  year: number;
+  /** Short badge text, for example "Q1-Q3 only". */
+  label: string;
+  /** One visible line shown wherever this year's values appear. */
+  note: string;
 }
 
 export interface MeasureMeta {
@@ -38,6 +56,7 @@ export interface MeasureMeta {
   defaultYear: number;
   breaks: TrendBreak[];
   preliminaryYears: number[];
+  partialYears: PartialYear[];
   comparison: { id: string; label: string }[];
   source: string;
   sqlQuery: string;

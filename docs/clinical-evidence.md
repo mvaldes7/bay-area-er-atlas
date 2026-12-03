@@ -1,6 +1,6 @@
 # Clinical evidence review
 
-Status: draft, Dec 3, 2026. Roadmap item: M2-19. Not yet reviewed by a clinician or epidemiologist.
+Status: draft, Dec 3, 2026. Roadmap item: M2-19 (stays drafted). Not yet reviewed by a clinician or epidemiologist. None of this wording is on the live site.
 
 This note summarizes what published research says about the measures the atlas uses, so the page wording stays within what the evidence supports. It is an evidence summary for the team, not medical advice, and not a systematic review.
 
@@ -8,7 +8,7 @@ This note summarizes what published research says about the measures the atlas u
 
 - A PubMed search on ambulatory care sensitive conditions and area-level validity (four papers retained).
 - An AI-assisted literature search (Consensus, pro mode, run Dec 3, 2026). It screened about 107,000 records, judged 122 eligible and used 20 papers in its synthesis.
-- The summaries below are in our own words and are based on abstracts and excerpts. Full texts were not read. Check each DOI and the numbers against the paper before quoting any of them on the site.
+- The summaries below are in our own words and are based on abstracts and excerpts. Full texts were not read. Check each DOI and the numbers against the paper before quoting any of them on the site. Researcher checked the citations on Dec 3, 2026 and the corrections are listed under "Citation check" below.
 
 ## What the atlas measures
 
@@ -33,7 +33,7 @@ Most studies below measure something slightly different (admission rates, indivi
 - Feinglass and Reyes studied Cook County, Illinois (2016 to 2018). Rates for these conditions were up to 70% higher in the poorest ZIP areas than in the most affluent, but other medical admissions were 102% higher, and surgical admissions only 6%. The authors argue the rates mirror general illness burden. This is a preprint and has not been peer reviewed. ([DOI](https://doi.org/10.21203/rs.3.rs-131593/v1))
 - A multi-country comparison found higher rates in the most disadvantaged areas whichever socioeconomic measure was used. ([DOI](https://doi.org/10.1186/s12913-026-14406-4))
 - National US norms show rates rising with age and differing by sex and race, so unadjusted comparisons partly reflect who lives in a place. The norms are meant to flag systems with higher-than-expected rates for follow-up, not to assign a cause. ([DOI](https://doi.org/10.1007/s11606-023-08161-z))
-- A clinician panel (earlier PubMed search) supported area-level comparison for some of these indicators and none for pay-for-performance, and stressed risk adjustment. ([DOI](https://doi.org/10.1097/MLR.0b013e3182159e65))
+- In a panel of 64 clinicians (Delphi and nominal-group methods) rating 12 PQIs at area, payer and physician-group levels, panelists fully supported only two indicators (asthma and congestive heart failure) for comparative reporting and none for pay-for-performance. They rated age, comorbidities, earlier hospitalization and socioeconomic status as the most important risk-adjustment factors, and the authors concluded that expanded uses need careful denominator definitions and risk adjustment (Davies et al. 2011). ([DOI](https://doi.org/10.1097/MLR.0b013e3182159e65))
 
 Takeaway: comparison and surveillance are supported uses. Treating a PQI rate as proof of poor access, or as a grade for a county, is not.
 
@@ -42,7 +42,7 @@ Takeaway: comparison and surveillance are supported uses. Treating a PQI rate as
 - Nath and colleagues studied 58 California counties from 2005 to 2013. Higher density of federally qualified health centers went with 26% to 35% lower ER use among uninsured adults, but not among Medicaid-insured adults. Most other measures showed no association. ([DOI](https://doi.org/10.1111/acem.13494))
 - Melnikow and colleagues made simulated calls to 581 California primary care clinicians. Only 19% offered a new Medi-Cal patient an appointment within the state's 10 business-day standard, and counties with worse new-patient access had more ER visits per Medi-Cal enrollee. ([DOI](https://doi.org/10.1370/afm.2502))
 - In Chicago, living in a medically underserved area or farther from primary care clinics was linked to higher odds of preventable ER use (individual-level). ([DOI](https://doi.org/10.1111/1475-6773.12617))
-- Hospitals in counties with fewer primary care physicians per capita had higher ER admission rates. The authors note ecological bias. ([DOI](https://doi.org/10.1177/1077558712470565))
+- Hospitals in counties with fewer primary care physicians per capita had higher ER admission rates. The ecological-bias caution attributed to this paper is **unverified**: it is not in the abstract and no open full text was available (Pines et al. 2013). ([DOI](https://doi.org/10.1177/1077558712470565))
 - Medicaid expansion states saw about 4.7 fewer ER visits per 1,000 residents than non-expansion states, mostly for non-emergent, primary-care-treatable and potentially preventable conditions (four states, 2011 to 2017). ([DOI](https://doi.org/10.1001/jamanetworkopen.2022.16913))
 - At one large urban medical center, Medicaid/Medi-Cal coverage was linked to higher odds of non-urgent ER use regardless of how often patients saw a primary care clinician. Single site and self-reported visits. ([DOI](https://doi.org/10.1177/21501319261420566))
 - A Medicaid analysis found ER and primary care act as substitutes statewide but as complements in highly urban, poorer counties at nights and weekends. ([DOI](https://doi.org/10.1017/s1744133123000270))
@@ -51,9 +51,9 @@ Takeaway: the direction depends on the measure, insurance status and place. A hi
 
 ## 3. "Avoidable" or "non-urgent" ER visits
 
-- A systematic review of 26 US studies found no two used the same definition. The average non-urgent share was 37%, with a range of 8% to 62%. It also notes that some patients triaged as non-urgent need immediate admission. ([PubMed entry; no DOI listed](https://pubmed.ncbi.nlm.nih.gov/?term=Emergency+department+visits+for+nonurgent+conditions+systematic+literature+review))
+- A systematic review of 26 US studies found no two used the same definition. The average non-urgent share was 37%, with a range of 8% to 62%. It also notes that some patients triaged as non-urgent need immediate admission. (Uscher-Pines L, Pines J, Kellermann A, Gillen E, Mehrotra A. Am J Manag Care. 2013;19(1):47-59. [PMID 23379744](https://pubmed.ncbi.nlm.nih.gov/23379744/); PMCID PMC4156292; no DOI is registered.)
 - Under a very strict definition (no tests, procedures or medications, sent home), 3.3% of national ER visits for ages 18 to 64 were avoidable. ([DOI](https://doi.org/10.1093/intqhc/mzx081))
-- The NYU algorithm sorts visits by probability using diagnosis codes. Presenting complaint and discharge diagnosis often disagree, so results depend on which code is used. ([DOI](https://doi.org/10.1017/s1744133123000270))
+- The NYU algorithm sorts visits by probability using diagnosis codes. Presenting complaint and discharge diagnosis often disagree, so results depend on which code is used. (Raven MC, Lowe RA, Maselli J, Hsia RY. JAMA. 2013;309(11):1145-1153. [doi:10.1001/jama.2013.1948](https://doi.org/10.1001/jama.2013.1948))
 - Preventability sits on a spectrum, and area-level ED PQIs do not capture all of it. ([DOI](https://doi.org/10.1016/j.acepjo.2025.100183))
 - There is no consensus on how to identify an unnecessary or avoidable ER visit. ([DOI](https://doi.org/10.1177/23333928231214169))
 
@@ -63,7 +63,7 @@ Takeaway: any single "avoidable share" is a product of the definition chosen. Th
 
 - Among Medicare beneficiaries, county ER admission rates differed two-fold between the lowest and highest quintiles even after risk adjustment. This measures the share of ER visits that end in admission, not visit rates. ([DOI](https://doi.org/10.1016/j.annemergmed.2016.03.019))
 - The predictors of those rates differed from county to county, so one explanation does not fit all places. ([DOI](https://doi.org/10.1016/j.ajem.2018.08.060))
-- County-level data cannot show differences inside a county, and inferences about patients from area-level data are subject to ecological bias. ([DOI](https://doi.org/10.1177/1077558712470565))
+- County-level data cannot show differences inside a county, and inferences about patients from area-level data are subject to ecological bias. This is a general statistical caution. Attributing it to Pines et al. 2013 is **unverified** (see the citation check). ([DOI](https://doi.org/10.1177/1077558712470565))
 - A review of migrant populations found higher rates of leaving against medical advice, with no clear pattern in ER use overall. So an AMA rate partly reflects population mix. ([DOI](https://doi.org/10.1186/s12889-024-18472-3))
 - Pediatric work on area-level preventable-hospitalization indicators calls for validating coding accuracy. ([DOI](https://doi.org/10.1542/peds.2007-2477))
 
@@ -100,8 +100,9 @@ Proposed limits-panel bullet (A-26): "These rates are crude. They are not adjust
 | Melnikow et al. 2020 | Simulated patient calls | 581 California clinicians | Access measure, not ER rates |
 | Giannouchos et al. 2022 | Difference-in-differences | 4 states, 2011 to 2017 | State-level policy |
 | Uscher-Pines et al. 2013 | Systematic review | 26 US studies | Definitions vary |
+| Raven et al. 2013 | Cross-sectional comparison of ED visit classification | US ED visits | Presenting complaint vs discharge diagnosis |
 | Hsia and Niedzwiecki 2017 | Retrospective national survey | US ER visits, ages 18 to 64 | One strict definition |
-| Pines et al. 2013 | Generalized linear models | 1,376 US EDs | Ecological bias noted |
+| Pines et al. 2013 | Generalized linear models | 1,376 US EDs | Ecological-bias caution unverified |
 | Caines et al. 2016 | County variation | Medicare beneficiaries | Admission rate measure |
 | Chandekar et al. 2026 | Observational | One urban medical center | Single site, self-reported visits |
 
@@ -109,4 +110,14 @@ Proposed limits-panel bullet (A-26): "These rates are crude. They are not adjust
 
 1. Have a clinician or epidemiologist review this note (same standard as M5-3).
 2. Verify every DOI and number against the source.
-3. Replace the PubMed search link for the 2013 systematic review with its DOI once confirmed.
+3. Resolve the unverified "Pines 2013 ecological bias" attribution against the full text, or remove it.
+
+## Citation check (Researcher, Dec 3, 2026)
+
+Applied in PR 10. Source: `/workspace/er-project/notes/LICENSE_AND_CITATION_CHECK.md` (Researcher's working note on the box, not in this repo).
+
+- **Corrected:** the NYU-algorithm claim was cited to Denham et al. 2023 (doi:10.1017/s1744133123000270), a Medicaid substitutes/complements study that does not cover the NYU algorithm. It now cites Raven et al., JAMA 2013;309(11):1145-1153, doi:10.1001/jama.2013.1948. Denham stays only on the substitutes/complements sentence, which it supports.
+- **Corrected:** Uscher-Pines et al. 2013 has no registered DOI (PubMed, Europe PMC, OpenAlex and PMC list none), so the PubMed search link was replaced with the journal reference, Am J Manag Care 2013;19(1):47-59, PMID 23379744, PMCID PMC4156292. The 26 studies, 37% (range 8% to 62%) and the "no two definitions alike" figures match the paper.
+- **Tightened:** the Davies et al. 2011 line now matches the abstract: full support for two indicators (asthma, congestive heart failure) for comparative reporting, none for pay-for-performance.
+- **Unverified:** "Pines et al. 2013 note ecological bias" is not in the abstract, and no open full text was available. It is flagged in place and stays flagged until someone checks the PDF.
+- **Valid:** both 2026 DOIs (10.1186/s12913-026-14406-4 and 10.1177/21501319261420566) resolve and match the summaries. The other citations were checked and match, apart from the items above.

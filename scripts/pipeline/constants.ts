@@ -22,6 +22,24 @@ export const POPULATION_VINTAGE_BREAK = 2019;
 export const ICD_BREAK = 2015;
 export const PRELIMINARY_YEARS = [2025];
 
+/**
+ * HCAI's ICD-9-era PQI files are labelled "2005-2015Q3", so the 2015 rows cover
+ * the first three quarters only (A-29). The CSV itself has no quarter column.
+ */
+export const PQI_PARTIAL_YEAR = {
+  year: 2015,
+  coverage: "Q1-Q3",
+  label: "Q1–Q3 only",
+  note: "2015 covers January to September (Q1–Q3) only, not a full year. HCAI labels its ICD-9-era files 2005–2015 Q3.",
+} as const;
+
+/**
+ * What changed in risk adjustment at the ICD-9 to ICD-10 break (A-31), from the
+ * HCAI data dictionary (data/raw/pqi_data_dictionary.csv).
+ */
+export const RISK_ADJUSTMENT_BREAK_DETAIL =
+  "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016, they are adjusted to a 2022 reference population (age, sex and poverty). Both the coding and the reference population change, so risk-adjusted rates on either side are not comparable.";
+
 export const RAW_FILES = {
   edSex: "data/raw/ed_sex_by_county.csv",
   edPayer: "data/raw/ed_expected_payer_by_county.csv",

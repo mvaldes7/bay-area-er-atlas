@@ -27,7 +27,7 @@ pnpm exec playwright install chromium && pnpm test:e2e
 
 ## Limits
 
-County ER counts leave out visits that ended in an admission to the same hospital. There is no public ER wait-time data. Small cells are suppressed by HCAI and shown as suppressed, never zero. 2025 data and population are preliminary. See the page's "What this data cannot tell you" section and `docs/data-sources.md`.
+County ER counts leave out visits that ended in an admission to the same hospital. There is no public ER wait-time data. Small cells are suppressed by HCAI and shown as suppressed, never zero. 2025 data and population are preliminary. 2015 preventable-hospitalization data cover January to September only, and risk adjustment changes at the 2015/16 ICD break. See the page's "What this data cannot tell you" section and `docs/data-sources.md`.
 
 Not medical advice. In an emergency, call 911.
 

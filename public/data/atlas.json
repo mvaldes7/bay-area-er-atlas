@@ -94,6 +94,7 @@
    "preliminaryYears": [
     2025
    ],
+   "partialYears": [],
    "comparison": [
     {
      "id": "bay-area",
@@ -144,6 +145,7 @@
    "preliminaryYears": [
     2025
    ],
+   "partialYears": [],
    "comparison": [
     {
      "id": "bay-area",
@@ -195,6 +197,7 @@
    "preliminaryYears": [
     2025
    ],
+   "partialYears": [],
    "comparison": [
     {
      "id": "bay-area",
@@ -247,10 +250,18 @@
    "breaks": [
     {
      "after": 2015,
-     "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)"
+     "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)",
+     "detail": "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016, they are adjusted to a 2022 reference population (age, sex and poverty). Both the coding and the reference population change, so risk-adjusted rates on either side are not comparable."
     }
    ],
    "preliminaryYears": [],
+   "partialYears": [
+    {
+     "year": 2015,
+     "label": "Q1–Q3 only",
+     "note": "2015 covers January to September (Q1–Q3) only, not a full year. HCAI labels its ICD-9-era files 2005–2015 Q3."
+    }
+   ],
    "comparison": [
     {
      "id": "california",
@@ -298,10 +309,18 @@
    "breaks": [
     {
      "after": 2015,
-     "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)"
+     "label": "Coding changes from ICD-9 to ICD-10 (2015 to 2016)",
+     "detail": "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016, they are adjusted to a 2022 reference population (age, sex and poverty). Both the coding and the reference population change, so risk-adjusted rates on either side are not comparable."
     }
    ],
    "preliminaryYears": [],
+   "partialYears": [
+    {
+     "year": 2015,
+     "label": "Q1–Q3 only",
+     "note": "2015 covers January to September (Q1–Q3) only, not a full year. HCAI labels its ICD-9-era files 2005–2015 Q3."
+    }
+   ],
    "comparison": [
     {
      "id": "california",
@@ -312,6 +331,7 @@
    "sqlQuery": "sql/04_atlas_measures.sql A4 (PqiCode = '15')",
    "notes": [
     "Small counties often have too few cases to publish. Those cells are shown as suppressed.",
+    "Marin and Napa have several 2005 to 2015 cells with no published count. HCAI still prints a rate for them, but the atlas hides it and shows Suppressed.",
     "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change."
    ],
    "higherIs": "More preventable asthma admissions in young adults"
@@ -3327,7 +3347,8 @@
      "value": 961.9,
      "numerator": 8497,
      "denominator": 923607,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1131.4,
@@ -3449,7 +3470,8 @@
      "value": 1030.2,
      "numerator": 6781,
      "denominator": 620275,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1297.3,
@@ -3571,7 +3593,8 @@
      "value": 527.6,
      "numerator": 1021,
      "denominator": 152906,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 787,
@@ -3693,7 +3716,8 @@
      "value": 810.8,
      "numerator": 760,
      "denominator": 82361,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1093.6,
@@ -3815,7 +3839,8 @@
      "value": 926.6,
      "numerator": 4901,
      "denominator": 548383,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1072.9,
@@ -3937,7 +3962,8 @@
      "value": 696.2,
      "numerator": 3250,
      "denominator": 438734,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 939.3,
@@ -4059,7 +4085,8 @@
      "value": 835.6,
      "numerator": 8586,
      "denominator": 1063381,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1278.3,
@@ -4181,7 +4208,8 @@
      "value": 990.8,
      "numerator": 2408,
      "denominator": 242676,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1278.1,
@@ -4303,7 +4331,8 @@
      "value": 705.7,
      "numerator": 2319,
      "denominator": 289219,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 897.3,
@@ -4436,7 +4465,8 @@
      "numerator": null,
      "denominator": null,
      "missing": "not_published",
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": null,
@@ -4567,7 +4597,8 @@
      "value": 1108.8,
      "numerator": 235765,
      "denominator": 21475326,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 1183.7,
@@ -4691,7 +4722,8 @@
      "value": 30,
      "numerator": 112,
      "denominator": 356530,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 28,
@@ -4813,7 +4845,8 @@
      "value": 34,
      "numerator": 73,
      "denominator": 204481,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 34.3,
@@ -4884,58 +4917,104 @@
      "era": "ICD-9"
     },
     "2007": {
-     "value": 6.7,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2008": {
-     "value": 5,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2009": {
-     "value": 10.2,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2010": {
-     "value": 10.3,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2011": {
-     "value": 10.5,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2012": {
-     "value": 14.9,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2013": {
-     "value": 7.5,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2014": {
-     "value": 1.9,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2015": {
-     "value": 5.2,
+     "value": null,
      "numerator": null,
      "denominator": null,
-     "era": "ICD-9"
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": null,
@@ -5022,33 +5101,58 @@
    },
    "napa": {
     "2005": {
-     "value": 27.5,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2006": {
-     "value": 27.7,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2007": {
-     "value": 13.7,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2008": {
-     "value": 16.3,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2009": {
-     "value": 8.1,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2010": {
@@ -5064,28 +5168,49 @@
      "era": "ICD-9"
     },
     "2012": {
-     "value": 13.7,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2013": {
-     "value": 2.7,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2014": {
-     "value": 8.1,
+     "value": null,
      "numerator": null,
      "denominator": null,
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
      "era": "ICD-9"
     },
     "2015": {
-     "value": 7.1,
+     "value": null,
      "numerator": null,
      "denominator": null,
-     "era": "ICD-9"
+     "suppressed": {
+      "code": 1,
+      "description": "Small numbers (count under 11 not displayed; the source row has no annotation code, so code 1 was assigned here)",
+      "inferred": true
+     },
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": null,
@@ -5235,7 +5360,8 @@
      "value": 13.6,
      "numerator": 33,
      "denominator": 237312,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 17.8,
@@ -5357,7 +5483,8 @@
      "value": 12.6,
      "numerator": 20,
      "denominator": 151335,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 22.7,
@@ -5487,7 +5614,8 @@
      "value": 16.7,
      "numerator": 69,
      "denominator": 400842,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 25.8,
@@ -5609,7 +5737,8 @@
      "value": 15.7,
      "numerator": 14,
      "denominator": 88761,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 35.4,
@@ -5735,7 +5864,8 @@
      "value": 21.9,
      "numerator": 21,
      "denominator": 93742,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 20,
@@ -5880,7 +6010,8 @@
      "numerator": null,
      "denominator": null,
      "missing": "not_published",
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": null,
@@ -6011,7 +6142,8 @@
      "value": 25,
      "numerator": 2095,
      "denominator": 8228254,
-     "era": "ICD-9"
+     "era": "ICD-9",
+     "coverage": "Q1-Q3"
     },
     "2016": {
      "value": 26.5,
@@ -6131,6 +6263,9 @@
   "PQI rows marked suppressed (annotation code 1) still print a risk-adjusted rate in 18 Bay Area county cells (PQI #15: 18, PQI #90: 0) and 0 statewide cells. Following the data rules, the atlas treats them as suppressed and shows no value.",
   "12 Bay Area disposition cells and 0 Bay Area payer cells are suppressed. They are left out of the denominators and counted on each value.",
   "In 2025, the Bay Area payer file totals 244 fewer ER visits than the sex file (2,376,690 vs 2,376,934), with no suppressed Bay Area payer cells to explain it. Visit totals use the sex file; payer shares use the payer file's own total.",
+  "2015 PQI data cover January to September (Q1–Q3) only: HCAI labels its ICD-9-era files \"2005-2015Q3\". 2015 is not a full year, so read it with the 2015/16 trend break.",
+  "18 Bay Area PQI cells (Napa 2005–2009 and 2012–2015, Marin 2007–2015) have a blank count and population but still print a rate, with no annotation code. HCAI's dictionary says counts under 11 are not displayed for PQI #15, so the atlas treats these as suppressed (code 1, marked inferred) and shows no value, never zero.",
+  "Risk adjustment changes at the ICD-9 to ICD-10 break: through 2015 the reference population is 2010 (age and sex); from 2016 it is 2022 (age, sex and poverty). Risk-adjusted rates on either side are not comparable.",
   "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
   "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals."
  ]

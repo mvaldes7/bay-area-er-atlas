@@ -9,9 +9,10 @@ Everything here fits the Cloudflare free plan. Do not enable a paid plan, add a 
 | Resource | Type | ID / URL | State |
 | --- | --- | --- | --- |
 | `bay-area-er-atlas` | Pages project (direct upload, no Git) | https://bay-area-er-atlas.pages.dev | Created Nov 27, 2026, 10:33 PM PT; production branch `main` |
-| Production deploy of `21740ac` | Pages deployment | `2f4fe927-271b-488f-ac1c-01ebf74408e9` (https://2f4fe927.bay-area-er-atlas.pages.dev) | Deployed Nov 27, 2026, about 10:34 PM PT. This is still the live production deploy as of Dec 3, 2026. |
+| Production deploy of `d57b91a` (current) | Pages deployment | `bf250019-7534-4174-a872-af8eb98ca36f` (https://bf250019.bay-area-er-atlas.pages.dev) | Deployed Dec 3, 2026, 2:20 PM PT, production branch `main`, commit `d57b91ab0245948672cfb06e068bbc08808279ee` (includes PRs 4–9). Direct upload through the Cloudflare Pages API, using the Cloudflare connector. |
+| Production deploy of `21740ac` (superseded) | Pages deployment | `2f4fe927-271b-488f-ac1c-01ebf74408e9` (https://2f4fe927.bay-area-er-atlas.pages.dev) | Deployed Nov 27, 2026, about 10:34 PM PT. Replaced by `bf250019` on Dec 3, 2026. |
 
-`main` has since moved through PRs 4–8 (mission reframe, design audit and refinements, and the clinical-evidence draft). Those commits have not been published. A new production deploy needs **Mike's own OK**. After it ships, log the new deployment id and commit in this file and in `ROADMAP.md`.
+Any deploy after this one needs **Mike's own OK** and a new row here, plus a line in `ROADMAP.md`. Either upload route works: the Cloudflare Pages API (for example through a connected Cloudflare connector) or `wrangler pages deploy` with a Cloudflare token set up on the machine doing the deploy. Never commit tokens.
 
 Each production (or preview) deploy needs **Mike's own OK**. Do not redeploy because CI is green, because a docs PR landed, or because verification found a bug. Report the bug and wait.
 

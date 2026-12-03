@@ -17,7 +17,15 @@ All inputs are public. The pipeline (`pnpm data:build`) reads only the files in 
 | ED characteristics by patient county | Expected payer | 2026-09-17T21:32:31 |
 | PQI by county | Combined CSV | 2026-01-09T18:26:28 |
 
-The ED dataset's package metadata was last modified 2026-09-17T21:35:08. The PQI dataset's ICD-9 era PDF reports and technical notes are labelled "2005-2015Q3" and "2015-Q1-Q3 (v5.0)", so the 2015 PQI rates likely cover January to September only (not confirmed from the CSV itself, so treat as unverified). This is one more reason to read 2015 against the 2015/16 trend break.
+The ED dataset's package metadata was last modified 2026-09-17T21:35:08. The PQI dataset's ICD-9-era reports and technical notes are labelled "2005-2015Q3" and "2015-Q1-Q3 (v5.0)", so the 2015 PQI rates cover January to September only. The CSV has no quarter column, so this comes from HCAI's labels, not from the rows. The pipeline marks every 2015 PQI cell `coverage: "Q1-Q3"` and the page says so wherever 2015 values appear (A-29).
+
+### PQI blank counts (A-30)
+
+For PQI #15 the data dictionary says counts under 11 are not displayed. In the ICD-10 era, HCAI marks those rows with annotation code 1 or 2. In the ICD-9 era (2005 to 2015) there is no annotation column, so the count and population are simply blank. In the Bay Area, 18 such PQI #15 cells (Marin 2007 to 2015; Napa 2005 to 2009 and 2012 to 2015) still print an observed and a risk-adjusted rate. The pipeline treats a blank count with a printed rate as a small-number suppression: `value: null`, `suppressed: { code: 1, inferred: true }`, never zero. `inferred` records that the code came from the pipeline, not the source. `pnpm data:check` runs `scripts/pipeline/check.ts`, which re-reads the raw CSV and fails if any such cell shows a value, if a suppressed cell has a number, or if 2015 loses its Q1-Q3 label.
+
+### Risk-adjustment reference change (A-31)
+
+Per the data dictionary, ICD-9-era risk-adjusted rates use a 2010 reference population (2010 State Inpatient Database numerator, 2010 U.S. Census denominator) adjusted for age and sex. ICD-10-era rates use a 2022 reference population (2022 State Inpatient Database and Census) adjusted for age, sex and poverty. The change lands at the same 2015/16 break as the coding change, so risk-adjusted rates on either side are not comparable. The break note on the map and chart says so.
 
 ## Committed raw files (`data/raw/`, about 2.8 MB)
 
@@ -51,11 +59,36 @@ Transformations, all in `scripts/dof/derive_population.py`:
 
 `python3 scripts/dof/derive_population.py --check` confirms the committed CSV matches the workbooks byte for byte, and CI runs it. Because the two workbooks use different vintages, the site breaks population-based trend lines between 2019 and 2020.
 
-## Licenses and terms
+## Licenses and terms (confirmed Dec 3, 2026)
 
-- **HCAI data (CalHHS Open Data Portal):** use is governed by the [CalHHS Open Data Portal Terms of Use](https://data.chhs.ca.gov/pages/terms) (last modified January 27, 2023). They grant "a non-exclusive, non-transferable, revocable license to use and distribute the Content" consistent with the terms, provided "as is". Other HCAI datasets on the portal list "License: Terms of Use". **Unverified for these two datasets:** on November 27, 2026 the dataset pages returned HTTP 403 or timed out to our fetch, and the portal API returned no license field, so the license field on these two specific pages could not be confirmed. Check the dataset pages before publishing.
-- **DOF E-2 estimates:** public state government data. **Unverified:** no license statement was checked on the DOF site.
-- **County boundaries:** U.S. Census Bureau, public domain (see below).
+Researcher checked these on Dec 3, 2026 (working note on the box: `/workspace/er-project/notes/LICENSE_AND_CITATION_CHECK.md`). The site footer follows this section.
+
+### HCAI datasets on the CalHHS Open Data Portal
+
+- **License:** "Terms of Use" (not Creative Commons, not public domain). The portal's CKAN `data_license` field says "Terms of Use", `license_id` is empty and `isopen` is false; `isopen` is metadata only, not a ban on use. Terms: https://data.chhs.ca.gov/pages/terms (last modified January 27, 2023). The live page sits behind a bot check, so the wording was verified from a Wayback copy dated May 2, 2026 plus search snippets with the same text.
+- **Dataset limitations field:** "Use of this data is subject to the CHHS Terms of Use and any copyright and proprietary notices incorporated in or accompanying the individual files."
+- **Commercial use and public republication:** allowed. The Terms grant "a non-exclusive, non-transferable, revocable license to use and distribute the Content" in a manner consistent with the Terms. These datasets have no commercial-use limitation. Do not copy the "no commercial use" language that some other CalHHS (CDPH) datasets carry.
+- **Attribution (verbatim from the Terms):** "Your reuse, publication, and/or distribution of the Content on the CalHHS Open Data Portal requires attribution of credit to the CalHHS department or office providing such Content and a citation to the webpage and date of publication of the material cited. Preferred citation language will be provided in the metadata of each data table. Any analyses, interpretations, or conclusions reached by your use or analysis of the Content shall be credited to the author and not to the State or Content Source Organizations. If you modify the Content for your own purposes in any way, you may not claim the data is 'official government data' and must clearly indicate that the data and/or data table has been modified."
+- **Other conditions:** data are provided as is, with no warranty. Logos and trademarks are not licensed. The license is revocable and the Terms can change without notice. The CHHS de-identification guidelines (a small cell is fewer than 11 people) govern HCAI's release, not reuse, and there is no "do not re-identify" clause on these pages.
+- **Preferred citations from the dataset metadata:**
+  - ED characteristics by patient county: the citation field is empty. The site credits HCAI and cites the dataset page and date.
+  - Preventable hospitalizations: "HCAI Patient Discharge Data; Agency for Healthcare Research and Quality (AHRQ) Prevention Quality Indicators, SAS Software, Version 5.0 (2005-2015Q3, ICD-9-CM) and Version v2023 (2016-2022, ICD-10-CM)." The file also has 2023 and 2024, which use v2025 software (see `docs/data-inventory.md`).
+- A `lab.data.ca.gov` copy of the PQI dataset is labeled CC BY. That is a different catalog entry. We use the CHHS copy, under the Terms of Use.
+
+### What the site does about it (PR 10)
+
+The footer credits HCAI, links each dataset page with the portal's last-updated date and our access date (`src/lib/sources.ts`), says the data were modified and are not official government data, says the analysis is ours and not the State's, and states "as is, with no warranty". The PQI preferred citation is quoted as given.
+
+### DOF E-2 population estimates
+
+- **License:** none stated. The Department of Finance conditions of use (https://dof.ca.gov/conditions-of-use/, dated December 7, 2000) say information on the site, unless otherwise indicated, is considered in the public domain and may be distributed or copied as permitted by law. Third-party copyrighted material needs permission. No commercial-use ban was found.
+- **Suggested citation (verbatim from the E-2 page):** "State of California, Department of Finance, E-2. California County Population Estimates and Components of Change by Year, July 1, 2020-2025. Sacramento, California, December 2025." The footer quotes it with the access date, November 27, 2026.
+- **Note:** the E-2 page header says "February 2026" while the suggested citation says "December 2025". We use the citation as the page gives it. The 2010 to 2019 years come from the separate revised workbook (December 2021 release), which the footer mentions.
+- No warranty and no endorsement implied.
+
+### County boundaries
+
+U.S. Census Bureau, public domain (see below).
 
 ## County boundaries (`data/geo/`)
 

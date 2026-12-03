@@ -46,9 +46,9 @@ Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **
 | ID | Task | Output | Status |
 |---|---|---|---|
 | M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Done (Nov 27, 2026; "setup the hosting") |
-| M3-2 | Host the static export on free Cloudflare Pages | Live `*.pages.dev` URL | Done (Nov 27, 2026): direct-upload project `bay-area-er-atlas` (no Git connection); production branch `main`; https://bay-area-er-atlas.pages.dev; production deployment `2f4fe927-271b-488f-ac1c-01ebf74408e9` of `21740ac` (PR 2). Later merges on main (PRs 4–8) have not been published yet. See `docs/deploy.md`. Automatic PR previews were not set up (connecting Git needs a GitHub app install and a separate OK). |
+| M3-2 | Host the static export on free Cloudflare Pages | Live `*.pages.dev` URL | Done (Nov 27, 2026): direct-upload project `bay-area-er-atlas` (no Git connection); production branch `main`; https://bay-area-er-atlas.pages.dev; first production deployment `2f4fe927-271b-488f-ac1c-01ebf74408e9` of `21740ac` (PR 2). Redeployed Dec 3, 2026, 2:20 PM PT (Mike's OK): production deployment `bf250019-7534-4174-a872-af8eb98ca36f` of `d57b91a` (main through PR 9), direct upload through the Cloudflare Pages API. See `docs/deploy.md`. Automatic PR previews were not set up (connecting Git needs a GitHub app install and a separate OK). |
 | M3-3 | Write-up and post drafts (Mike posts) | Drafts | Planned |
-| M3-4 | Confirm dataset licenses now that the site is public | Updated `docs/data-sources.md` | Planned. HCAI (the two CalHHS datasets) and DOF E-2 licenses are still marked unverified in `docs/data-sources.md` (A-9). Confirm them now that https://bay-area-er-atlas.pages.dev is live. |
+| M3-4 | Confirm dataset licenses now that the site is public | Updated `docs/data-sources.md` | Done (PR 10): Researcher confirmed HCAI (CalHHS Terms of Use; attribution, citation and modification rules) and DOF E-2 (public domain by the site's conditions of use). Footer and `docs/data-sources.md` updated. Repo license for the code is MIT (M0-2). |
 
 ## M4 v1.1
 
@@ -106,14 +106,14 @@ Mike chose the county comparison as the lead story (Dec 3, 2026) and leans towar
 
 | ID | Finding | Status |
 |---|---|---|
-| A-1 | PQI rows marked suppressed (code 1) still print a rate in 18 Bay Area county cells (all PQI #15; none statewide). The atlas treats them as suppressed. Ask HCAI or document as a known quirk. | Done in pipeline (PR 1); follow-up planned |
+| A-1 | PQI rows marked suppressed (code 1) still print a rate in 18 Bay Area county cells (all PQI #15; none statewide). The atlas treats them as suppressed. Ask HCAI or document as a known quirk. | Done in pipeline (PR 1). The 18 annotated cells are separate from the 18 unannotated blank-count cells handled in A-30 (PR 10). |
 | A-2 | Bay Area 2025 payer file totals 244 fewer ER visits than the sex file, with no suppressed Bay Area payer cells. Totals use the sex file. | Documented (PR 1); root cause planned |
 | A-3 | No DOF E-2 file for 2008-2009, so ED rates start in 2010. | Documented (PR 1); add the 2000-2010 E-2 file later if wanted |
 | A-4 | PQI labels change wording in 2016; the ED sex file has two "unknown" labels. Pipeline matches on codes and counts both. | Done (PR 1) |
 | A-6 | REV-064: map legend said colors let years be compared, but bins pool across the ICD and population-vintage breaks. Legend reworded; map shows a trend-break badge for measures with a break. | Done (PR 1) |
 | A-7 | REV-064: visit totals use `count ?? 0` from the ED sex file. Pipeline now throws if that file ever has a suppressed or blank cell (unit tested). | Done (PR 1) |
 | A-8 | REV-064: DOF population CSV derivation was undocumented. Workbooks committed, `scripts/dof/derive_population.py --check` reproduces the CSV, CI checks it, documented in `docs/data-sources.md`. | Done (PR 1) |
-| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); licenses still unverified and should be confirmed now that the site is public (M3-4) |
+| A-9 | REV-064: CHHS license and date accessed missing. Added to `docs/data-sources.md`; per-dataset license field marked unverified. | Done (PR 1); licenses confirmed and the unverified flags removed in PR 10 (M3-4) |
 | A-10 | REV-064 wording: "Bay Area or statewide" suppressed-PQI note split into county and statewide counts; PQI dictionary now hashed in `sources` (role `reference`); "Highest of 2010 to 2025" scoped to 2020-2025 (same population vintage). | Done (PR 1) |
 | A-5 | Map hit area for San Francisco is small on phones. The county picker and the table give 44px targets for every county. | Done (PR 1) |
 
@@ -141,20 +141,41 @@ Mike: "Merge ER Atlas PR 1 and fix the QA defects in PR 2". QA evidence: `/works
 
 ## Architect REV-066 follow-ups
 
-These data notes came from Architect REV-066 (originally logged in unmerged PR #3). They are planned, not implemented in this PR. IDs start at A-29 because A-22 to A-28 are already used.
+These data notes came from Architect REV-066 (originally logged in unmerged PR #3). Implemented in PR 10 (see below). IDs start at A-29 because A-22 to A-28 are already used.
 
 | ID | Finding | Source | Status |
 |---|---|---|---|
-| A-29 | State 2015 PQI as Q1–Q3 as fact, with a line on the page | Architect, REV-066 | Planned |
-| A-30 | Hide or document the 18 Marin/Napa PQI #15 cells from 2005–2015 that have a blank count | Architect, REV-066 | Planned |
-| A-31 | Note the risk-adjustment reference changes at the ICD break | Architect, REV-066 | Planned |
+| A-29 | State 2015 PQI as Q1–Q3 as fact, with a line on the page | Architect, REV-066 | Done (PR 10): every 2015 PQI cell has `coverage: "Q1-Q3"`; the measure has `partialYears`; a badge and one visible line show on the map, county table, county detail, trend chart and trend table, and in the limits and data notes |
+| A-30 | Hide or document the 18 Marin/Napa PQI #15 cells from 2005–2015 that have a blank count | Architect, REV-066 | Done (PR 10): hidden. A blank count with a printed rate becomes `value: null` plus `suppressed: { code: 1, inferred: true }`; the UI says Suppressed with an explanation; `pnpm data:check` runs `scripts/pipeline/check.ts` to enforce it |
+| A-31 | Note the risk-adjustment reference changes at the ICD break | Architect, REV-066 | Done (PR 10): the ICD break carries a `detail` (2010 reference population, age and sex, to 2022, age, sex and poverty), shown next to the break note on the map and chart, in the limits section and in the data notes |
+
+## PR 10: data notes, footer and attribution, citation fixes
+
+Mike: "begin the next item in the roadmap" and "go ahead and implement both" (license and data-terms check), relayed by Product Lead. Researcher's report: `/workspace/er-project/notes/LICENSE_AND_CITATION_CHECK.md` (box).
+
+- A-29, A-30, A-31 done (above). M3-4 and A-9 done.
+- Site footer now credits HCAI, cites each dataset page with the portal's last-updated date and our access date, quotes the DOF E-2 suggested citation with an access date, and says the data are modified, not official, with the analysis ours and no warranty.
+- `docs/data-sources.md`: licenses moved from unverified to the confirmed terms.
+- `docs/clinical-evidence.md` citation fixes (stays drafted, M2-19; nothing added to the live site).
+- `docs/deploy.md`: production row updated for the Dec 3 deploy of `d57b91a`.
+
+New findings from this PR:
+
+| ID | Finding | Status |
+|---|---|---|
+| A-32 | The PQI dataset's preferred citation in the portal metadata covers software through v2023 (2016-2022), but the file runs to 2024 (v2025 software). The footer quotes the metadata verbatim. | Open question for Architect: add a "2023–2024 use v2025" clause to the footer? |
+| A-33 | The DOF E-2 page header says "February 2026" while its suggested citation says "December 2025". The footer uses the citation as the page gives it. | Done (documented in `docs/data-sources.md`) |
+| A-34 | The 2015 PQI rows end at September (Q1–Q3) and the ICD-10 series starts in 2016, so October to December 2015 appears in neither series. Not stated by HCAI; inferred from the file labels. | Planned: confirm with HCAI before saying so on the page |
+| A-35 | "Pines et al. 2013 note ecological bias" is not in the abstract and could not be verified. Flagged in `docs/clinical-evidence.md` (two places and the key-papers table). | Open: check the full text or drop the attribution (M2-19) |
+| A-36 | The data dictionary describes the 2022 reference population for all ICD-10 columns, including 2023 and 2024, but the portal's citation field lists v2023 for 2016-2022 only. A-31 follows the dictionary. | Open question for Architect (with A-32) |
+| A-37 | The ICD-9-era PQI rows for the other Bay Area counties never have blank counts, so A-30 affects only Marin and Napa PQI #15. The check script fails if that changes. | Done |
 
 ## PR 9: MIT license, hosting docs, and roadmap alignment
 
 Mike: "go ahead and implement both" (MIT license) and "in that same PR ... clean up the PRs and roadmap.md file so they align in addition to getting the site getting published with the latest version" (relayed by Product Lead).
 
 - M0-2: MIT `LICENSE` added for the code only; data stays under each source's own terms.
-- M3-1 and M3-2 marked done; hosting documented in `docs/deploy.md` (direct-upload Cloudflare Pages; no Git connection). Production is still the Nov 27 deploy of `21740ac`; later merges have not been published yet.
+- M3-1 and M3-2 marked done; hosting documented in `docs/deploy.md` (direct-upload Cloudflare Pages; no Git connection). At that time production was still the Nov 27 deploy of `21740ac`; it was redeployed from `d57b91a` on Dec 3 (see M3-2).
 - A-25 marked done (shipped in PR 6).
 - M2-19 marked drafted (`docs/clinical-evidence.md` from PR 8); waiting on citation verification and clinician review.
 - PR #3's REV-066 notes logged as A-29 to A-31.

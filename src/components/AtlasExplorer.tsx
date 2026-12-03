@@ -13,8 +13,10 @@ import {
   nearestYear,
   ordinal,
   parseSelection,
+  partialYearFor,
   rankCounties,
   selectionToSearch,
+  yearSuffix,
 } from "@/lib/atlas";
 import type { ProjectedCounty } from "@/lib/geo";
 import { navigate, useLocationSearch } from "@/lib/location";
@@ -39,7 +41,8 @@ export function AtlasExplorer({ atlas, map }: Props) {
   const bins = useMemo(() => measureBins(atlas, measure.id, measure.scaleGroup), [atlas, measure]);
   const { rows, rankOf, rankedCount } = rankCounties(atlas, measure.id, sel.year);
   const prelim = measure.preliminaryYears.includes(sel.year);
-  const yearLabel = `${sel.year}${prelim ? " (preliminary)" : ""}`;
+  const partial = partialYearFor(measure, sel.year);
+  const yearLabel = `${sel.year}${yearSuffix(measure, sel.year)}`;
   const county = atlas.counties.find((c) => c.slug === sel.county) ?? null;
   const breakNote = describeBreak(measure.breaks, sel.year);
 
@@ -135,7 +138,7 @@ export function AtlasExplorer({ atlas, map }: Props) {
             {[...measure.years].reverse().map((y) => (
               <option key={y} value={y}>
                 {y}
-                {measure.preliminaryYears.includes(y) ? " (preliminary)" : ""}
+                {yearSuffix(measure, y)}
               </option>
             ))}
           </select>
@@ -170,12 +173,23 @@ export function AtlasExplorer({ atlas, map }: Props) {
             <p className="measure-sub">
               <span className="tabular">{sel.year}</span>
               {prelim ? <span className="badge">Preliminary</span> : null}
+              {partial ? <span className="badge">{partial.label}</span> : null}
             </p>
           </div>
+          {partial ? (
+            <p className="fine partial-note" data-testid="map-partial-note">
+              {partial.note}
+            </p>
+          ) : null}
           {breakNote ? (
             <p className="break-note" data-testid="map-break-note" data-near-break={breakNote.near ? "true" : "false"}>
               <span className="badge badge-break">Trend break {breakNote.span}</span>
               <span>{breakNote.text}</span>
+              {breakNote.detail ? (
+                <span className="break-detail" data-testid="map-break-detail">
+                  {breakNote.detail}
+                </span>
+              ) : null}
             </p>
           ) : null}
           <CountyMap
@@ -263,6 +277,11 @@ export function AtlasExplorer({ atlas, map }: Props) {
         <h3 id="table-title">
           All counties: {inlineLabel(measure.shortLabel)}, {yearLabel}
         </h3>
+        {partial ? (
+          <p className="fine partial-note" data-testid="table-partial-note">
+            {partial.note}
+          </p>
+        ) : null}
         <div className="table-scroll">
           <table aria-labelledby="table-title" data-testid="county-table">
             <thead>
@@ -342,6 +361,7 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
   const cell = getCell(atlas, measure.id, county.slug, sel.year);
   const has = cell?.value !== null && cell?.value !== undefined;
   const prelim = measure.preliminaryYears.includes(sel.year);
+  const partial = partialYearFor(measure, sel.year);
 
   return (
     <div className="detail" data-testid="county-detail">
@@ -367,8 +387,20 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
         <p className="big-unit">
           {measure.unit}, {sel.year}
           {prelim ? <span className="badge">Preliminary</span> : null}
+          {partial ? <span className="badge">{partial.label}</span> : null}
         </p>
-        {cell?.suppressed ? (
+        {partial ? (
+          <p className="fine partial-note" data-testid="detail-partial-note">
+            {partial.note}
+          </p>
+        ) : null}
+        {cell?.suppressed?.inferred ? (
+          <p className="fine" data-testid="detail-inferred-note">
+            HCAI did not publish the count for this year (fewer than 11). The source file still prints a rate but gives
+            no annotation code, so this site treats the cell as suppressed (code {cell.suppressed.code}, inferred) and
+            shows no rate. It is not zero.
+          </p>
+        ) : cell?.suppressed ? (
           <p className="fine">
             HCAI hid this number to protect privacy (annotation code {cell.suppressed.code}:{" "}
             {cell.suppressed.description.toLowerCase()}). It is not zero.
@@ -425,7 +457,7 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
                 <span className="signal-value tabular">{ok ? formatValue(c!.value, m) : missingText(c)}</span>
                 <span className="signal-unit">
                   {m.unit}, {y}
-                  {m.preliminaryYears.includes(y) ? " (preliminary)" : ""}
+                  {yearSuffix(m, y)}
                 </span>
               </li>
             );

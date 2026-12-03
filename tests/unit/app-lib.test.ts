@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { describeBreak, formatValue, inlineLabel, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
+import { describeBreak, formatValue, partialYearFor, yearSuffix, inlineLabel, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
 import { projectCounties } from "@/lib/geo";
 import { PALETTES, colorFor, measureBins } from "@/lib/scale";
 import { spacedTicks } from "@/components/TrendChart";
@@ -121,5 +121,24 @@ describe("chart ticks (A-12)", () => {
     expect(t).toContain(2025);
     expect(t).not.toContain(2010);
     for (let i = 1; i < t.length; i++) expect(x(t[i]) - x(t[i - 1])).toBeGreaterThanOrEqual(44);
+  });
+});
+
+describe("partial years (A-29) and break details (A-31)", () => {
+  const pqi15 = atlas.measures.find((m) => m.id === "pqi_15")!;
+  const ed = atlas.measures.find((m) => m.id === "ed_rate")!;
+
+  it("flags only 2015 PQI", () => {
+    expect(partialYearFor(pqi15, 2015)?.label).toBe("Q1–Q3 only");
+    expect(partialYearFor(pqi15, 2016)).toBeNull();
+    expect(partialYearFor(ed, 2015)).toBeNull();
+    expect(yearSuffix(pqi15, 2015)).toBe(" (Q1–Q3 only)");
+    expect(yearSuffix(ed, 2025)).toBe(" (preliminary)");
+    expect(yearSuffix(ed, 2020)).toBe("");
+  });
+
+  it("passes the risk-adjustment detail through describeBreak", () => {
+    expect(describeBreak(pqi15.breaks, 2015)?.detail).toMatch(/Risk adjustment changes/);
+    expect(describeBreak(ed.breaks, 2020)?.detail).toBeNull();
   });
 });
