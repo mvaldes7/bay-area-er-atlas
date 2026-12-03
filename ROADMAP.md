@@ -9,7 +9,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | ID | Task | Output | Status |
 |---|---|---|---|
 | M0-1 | Mike approves creating repo `mvaldes7/bay-area-er-atlas` | Approval | Done (Nov 27, 2026; private repo) |
-| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | In progress (PR 1 merged). LICENSE waits on Mike's choice |
+| M0-2 | Create repo; README, `.gitignore` (large raw CSVs excluded); LICENSE | Repo | Done (this PR): MIT license on the code (Copyright (c) 2026 Michael A. Valdés). Data stays under each source's own terms. |
 | M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1 merged: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
 | M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | Done (PR 1, merged 62ed57b) |
 | M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | Done (PR 1, merged 62ed57b) |
