@@ -46,7 +46,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **
 | ID | Task | Output | Status |
 |---|---|---|---|
 | M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Done (Nov 27, 2026; "setup the hosting") |
-| M3-2 | Host the static export on free Cloudflare Pages | Live `*.pages.dev` URL | Done (Nov 27, 2026): direct-upload project `bay-area-er-atlas` (no Git connection); production branch `main`; https://bay-area-er-atlas.pages.dev; first production deployment `2f4fe927-271b-488f-ac1c-01ebf74408e9` of `21740ac` (PR 2). Redeployed Dec 3, 2026, 2:20 PM PT (Mike's OK): production deployment `bf250019-7534-4174-a872-af8eb98ca36f` of `d57b91a` (main through PR 9), direct upload through the Cloudflare Pages API. See `docs/deploy.md`. Automatic PR previews were not set up (connecting Git needs a GitHub app install and a separate OK). |
+| M3-2 | Host the static export on free Cloudflare Pages | Live `*.pages.dev` URL | Done (Nov 27, 2026): direct-upload project `bay-area-er-atlas` (no Git connection); production branch `main`; https://bay-area-er-atlas.pages.dev; first production deployment `2f4fe927-271b-488f-ac1c-01ebf74408e9` of `21740ac` (PR 2). Redeployed Dec 3, 2026, 2:20 PM PT (Mike's OK): production deployment `bf250019-7534-4174-a872-af8eb98ca36f` of `d57b91a` (main through PR 9). Redeployed Dec 3, 2026, 2:46 PM PT (Mike's OK: "Merge ER Atlas PR #10 and deploy it"): production deployment `0eb35717-ac6e-4169-ab00-2065d68b3b02` of `7581328` (main through PR 10), direct upload through the Cloudflare Pages API; `bf250019` is the rollback target. See `docs/deploy.md`. Automatic PR previews were not set up (connecting Git needs a GitHub app install and a separate OK). |
 | M3-3 | Write-up and post drafts (Mike posts) | Drafts | Planned |
 | M3-4 | Confirm dataset licenses now that the site is public | Updated `docs/data-sources.md` | Done (PR 10): Researcher confirmed HCAI (CalHHS Terms of Use; attribution, citation and modification rules) and DOF E-2 (public domain by the site's conditions of use). Footer and `docs/data-sources.md` updated. Repo license for the code is MIT (M0-2). |
 
@@ -169,10 +169,18 @@ New findings from this PR:
 | A-35 | "Pines et al. 2013 note ecological bias" is not in the abstract and could not be verified. Flagged in `docs/clinical-evidence.md` (two places and the key-papers table). | Open: check the full text or drop the attribution (M2-19) |
 | A-36 | The data dictionary describes the 2022 reference population for all ICD-10 columns, including 2023 and 2024, but the portal's citation field lists v2023 for 2016-2022 only. A-31 follows the dictionary. | Done (PR 10, REV-067): Architect confirmed the dictionary only describes the latest release. A-31 now follows the HCAI ReadMe PDFs (2020 / 2021 / 2022 references by release), not a single 2022 reference |
 | A-37 | The ICD-9-era PQI rows for the other Bay Area counties never have blank counts, so A-30 affects only Marin and Napa PQI #15. The check script fails if that changes. | Done |
+| A-38 | Architect REV-068 nit: put the age-sex-poverty adjustment back in the on-page ICD-10 note. The current note names the AHRQ State Inpatient Database year by release but no longer says later rates are also adjusted for age, sex and poverty. | Planned |
 
 ## PR 10 follow-up (Architect REV-067)
 
 Architect requested changes on PR 10. The A-31 wording that said all ICD-10 rates use a 2022 reference was wrong (the dictionary only describes the latest release). Corrected as above. A-32 and A-36 resolved. Wilder 2025, North 2023 and Pines 2013 claims in `docs/clinical-evidence.md` were tightened to match their abstracts (doc stays drafted; M2-19 unchanged).
+
+## PR 11: deploy log and REV-068 nit
+
+Mike: "Merge ER Atlas PR #10 and deploy it". Production is now `0eb35717-ac6e-4169-ab00-2065d68b3b02` of `7581328` (Dec 3, 2026, 2:46 PM PT). `bf250019` of `d57b91a` is the rollback target. `docs/deploy.md` updated.
+
+Architect REV-068 nit logged as A-38 (Planned): restore the age-sex-poverty adjustment mention in the on-page ICD-10 note. Not implemented in this docs-only PR.
+
 
 ## PR 9: MIT license, hosting docs, and roadmap alignment
 
