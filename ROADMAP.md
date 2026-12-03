@@ -80,6 +80,27 @@ Statuses: **Planned**, **In progress**, **In review**, **Done**, **Blocked**, **
 | M2-13 | Redesign the public UI with a clearer editorial visual system while preserving chart, map, table, and mobile accessibility | Redesigned responsive interface | Done |
 | M5-3 | Clinically review and source "where to go instead" guidance before publishing it | Clinical-reviewed clinic guide | Blocked (requires sources and review) |
 
+## County comparison lead and clinical evidence
+
+Mike chose the county comparison as the lead story (Dec 3, 2026) and leans toward a public audience that still gets actionable next steps. Sources: review of the deep research report against this repo, and a literature review (PubMed, Consensus). Evidence write-up: `docs/clinical-evidence.md` (M2-19).
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M2-14 | Lead with the county comparison (Solano vs San Francisco). Move the ER vs PQI contrast to a later chapter | Chapter order | Done (decision, Dec 3, 2026) |
+| M2-15 | "How to use this" panel with two paths: residents, and people who work in a county | Homepage section | Planned |
+| M2-16 | County brief: printable one-page view and CSV per county, with measures, trend, caveats and data vintage | Page and download | Planned |
+| M2-17 | Two or three questions to bring to a supervisor, health plan or community meeting, per county, worded as questions and not conclusions | Copy in county detail | Planned (wording review before publishing, same standard as M5-3) |
+| M2-18 | Freshness strip: data years, HCAI last-updated date, date accessed, preliminary flag | Component; source metadata in `atlas.json` | Planned |
+| M2-19 | Evidence section on the methods page (M2-6) and `docs/clinical-evidence.md` citing the reviewed literature; label the Feinglass and Reyes Cook County study as a preprint | Doc and page section | Planned |
+| M2-20 | Wording rule: say "potentially avoidable" or "potentially preventable", never "avoidable"; show no number for avoidable ER visits; describe PQI as a signal, not an access measure; treat Medi-Cal share as context, not explanation | Copy rule in docs | Planned |
+| M2-21 | If an ER vs PQI view is built, use ranks or separate scales only. Architect confirms it against data rule 3 first | Decision | Planned (needs Architect) |
+
+| ID | Finding | Source | Status |
+|---|---|---|---|
+| A-26 | The limits panel does not say rates are crude, not age-adjusted. The ER county files have no age field, so counties with older populations will differ for that reason alone. Add a limits bullet | Literature review | Planned |
+| A-27 | PQIs are a contested access proxy: area-level rates track poverty and general illness burden as well as primary care supply. Copy must call them a signal | Literature review | Planned (covered by M2-20) |
+| A-28 | The literature review did not settle the same-hospital admission effect or the against-medical-advice question. Keep the existing caveats and the M1-5 data request | Literature review | Planned (see M1-5) |
+
 ## Audit findings
 
 | ID | Finding | Status |
