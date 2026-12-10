@@ -13,6 +13,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **
 | M0-3 | ROADMAP.md with every feature and its status; claims ledger doc | ROADMAP.md, `docs/` | In progress (PR 1 merged: ROADMAP.md, plan copied to `docs/project-plan.md`; standalone claims ledger planned) |
 | M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | Done (PR 1, merged 62ed57b) |
 | M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | Done (PR 1, merged 62ed57b) |
+| M0-6 | Add the "After a work item ships: roadmap and deploy log" checklist to `AGENTS.md` and a pointer in `CLAUDE.md`, so agents keep statuses here current and log each production deploy in `docs/deploy.md` and the M3-2 deploy log. Mike: "yes" (to adding the same rules to the other app repos; relayed by Product Lead). | `AGENTS.md`, `CLAUDE.md` | In review (this PR, docs only) |
 
 ## M1 Data
 
