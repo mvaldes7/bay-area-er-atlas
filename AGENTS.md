@@ -45,6 +45,22 @@ pnpm build        # static export to out/
 pnpm test:e2e     # Playwright against out/
 ```
 
+## After a work item ships: roadmap and deploy log
+
+Follow this checklist whenever a work item (feature, bug fix or audit finding) is built, merged or deployed, so the records stay current for the next agent.
+
+- [ ] **Roadmap entry with a status.** Every work item has an entry in `ROADMAP.md` with a status, added in the same PR or before work starts. Keep that status current as the item moves: planned, in progress, in review, merged, then deployed or done. Use the status words from the `Statuses:` legend at the top of `ROADMAP.md` (Planned, In progress, In review, Drafted, Done, Blocked, Dropped), and put merge or deploy details in the Status cell.
+- [ ] **Update `docs/deploy.md` after a deploy.** The atlas is Cloudflare Pages by direct upload (no Git integration). Once an item is merged and deployed with Mike's OK, add a row to the table under "What already exists" in `docs/deploy.md` and mark the previous production row superseded. Record:
+  - the production deployment ID,
+  - the commit SHA that was deployed,
+  - the date and time in PT,
+  - the rollback deployment ID and its commit,
+  - Mike's approval for that deploy, quoted word for word.
+- [ ] **Record the deploy in `ROADMAP.md`.** Add it to the existing deploy log in the M3-2 row of the `## M3 Launch` table with the PR number, the commit and the deployment ID.
+- [ ] **Docs-only PR.** Make these doc updates in a docs-only PR right after the deploy, or in the same PR when possible.
+- [ ] **Only record what is live.** Never mark something deployed unless it is actually live in production. A merge is not a deploy here: never deploy just because a PR merged. Every deploy needs Mike's own OK, and one OK covers one deploy.
+- [ ] **Follow the structure and status legend in `ROADMAP.md`.** Update the existing table rows (M, A and other IDs) and the M3-2 deploy log, and use a new ID for new work. Do not add duplicate sections.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
