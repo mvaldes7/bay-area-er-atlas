@@ -351,6 +351,24 @@ section {
   margin: -10px 0;
 }
 
+.research-intro {
+  max-width: 75ch;
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.research a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  overflow-wrap: anywhere;
+}
+
+.how-to-path a {
+  overflow-wrap: anywhere;
+}
+
 .explorer {
   margin-top: 56px;
 }
@@ -973,6 +991,7 @@ tr[data-selected="true"] {
 }
 
 .limits,
+.research,
 .notes-section,
 .footer {
   max-width: 980px;
@@ -980,14 +999,22 @@ tr[data-selected="true"] {
   margin-left: auto;
 }
 
-.limits {
+.limits,
+.research {
   padding: 28px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold);
   background: var(--limits-tint);
 }
 
+/* M2-19: "What the research says" matches the limits panel, with a teal top rule to tell them apart. */
+.research {
+  border-top-color: var(--teal);
+  background: var(--card);
+}
+
 .limits ul,
+.research ul,
 .notes-section ul,
 .footer ul {
   max-width: 75ch;
@@ -996,6 +1023,7 @@ tr[data-selected="true"] {
 }
 
 .limits li,
+.research li,
 .notes-section li {
   margin-bottom: 8px;
 }
@@ -1145,7 +1173,8 @@ tr[data-selected="true"] {
   .map-card,
   .detail-card,
   .table-card,
-  .limits {
+  .limits,
+  .research {
     padding: 14px;
   }
 

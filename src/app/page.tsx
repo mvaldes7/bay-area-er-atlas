@@ -190,6 +190,54 @@ export default function Home() {
         </ul>
       </section>
 
+      <section id="research" className="research" aria-labelledby="research-title">
+        <h2 id="research-title">What the research says</h2>
+        <p className="research-intro">
+          These are findings from published research on the kinds of measures this atlas uses. Many of the studies
+          measure something slightly different, such as hospital admission rates, individual visits or single sites,
+          rather than county ER treat-and-release rates.
+        </p>
+        <ul>
+          <li data-testid="research-pqi">
+            <strong>Preventable hospitalization rates are a contested proxy, so this atlas calls them a signal.</strong>{" "}
+            Across six states, admission rates for these conditions were lower where more primary care physicians were
+            available and higher with poverty, minority share and older age (Basu and colleagues,{" "}
+            <a href="https://doi.org/10.1080/19371918.2013.776316">doi:10.1080/19371918.2013.776316</a>). In Cook
+            County, Illinois, the authors argued that these rates mirror general illness burden (Feinglass and Reyes, a
+            preprint that has not been peer reviewed,{" "}
+            <a href="https://doi.org/10.21203/rs.3.rs-131593/v1">doi:10.21203/rs.3.rs-131593/v1</a>).
+          </li>
+          <li data-testid="research-primary-care">
+            <strong>The evidence on primary care and ER use is mixed.</strong> In 58 California counties, a higher
+            density of federally qualified health centers went with lower ER use among uninsured adults, but not among
+            Medicaid-insured adults (Nath and colleagues,{" "}
+            <a href="https://doi.org/10.1111/acem.13494">doi:10.1111/acem.13494</a>). Counties with worse new-patient
+            access for Medi-Cal patients had more ER visits per Medi-Cal enrollee (Melnikow and colleagues,{" "}
+            <a href="https://doi.org/10.1370/afm.2502">doi:10.1370/afm.2502</a>). A high Medi-Cal share is context, not
+            an explanation of a county&rsquo;s ER rate.
+          </li>
+          <li data-testid="research-avoidable">
+            <strong>There is no single share of ER visits that is potentially avoidable.</strong> A systematic review
+            of 26 US studies found no two used the same definition, and published estimates vary widely depending on
+            the method (Uscher-Pines and colleagues,{" "}
+            <a href="https://pubmed.ncbi.nlm.nih.gov/23379744/">PMID 23379744</a>). This atlas shows no such number.
+          </li>
+          <li data-testid="research-counties">
+            <strong>County comparisons need caveats.</strong> Among Medicare beneficiaries, county ER admission rates
+            differed two-fold between the lowest and highest quintiles even after risk adjustment (Caines and
+            colleagues,{" "}
+            <a href="https://doi.org/10.1016/j.annemergmed.2016.03.019">doi:10.1016/j.annemergmed.2016.03.019</a>), and
+            the predictors of those rates differed from county to county (
+            <a href="https://doi.org/10.1016/j.ajem.2018.08.060">doi:10.1016/j.ajem.2018.08.060</a>). County-level data
+            cannot show differences inside a county, and the ER rates here are crude, not age-adjusted.
+          </li>
+        </ul>
+        <p className="fine" data-testid="research-note">
+          This is a literature summary based on published abstracts and papers. It has not been reviewed by a clinician
+          or epidemiologist, and it is not medical advice.
+        </p>
+      </section>
+
       <section className="notes-section" aria-labelledby="notes-title">
         <h2 id="notes-title">Data notes</h2>
         <ul>
