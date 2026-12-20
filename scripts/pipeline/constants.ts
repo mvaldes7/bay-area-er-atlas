@@ -41,7 +41,7 @@ export const PQI_PARTIAL_YEAR = {
  * uses a 2020 reference, 2023 (v2024) uses 2021, and 2024 (v2025) uses 2022.
  */
 export const RISK_ADJUSTMENT_BREAK_DETAIL =
-  "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across software versions.";
+  "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release, adjusted for age, sex and poverty. HCAI cautions against comparing rates across software versions.";
 
 /** The portal citation stops at v2023 (2016–2022). Later years use later software. */
 export const PQI_SOFTWARE_NOTE =

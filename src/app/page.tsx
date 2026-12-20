@@ -89,6 +89,56 @@ export default function Home() {
         </p>
       </section>
 
+      <section id="how-to-use" className="how-to" aria-labelledby="how-to-title">
+        <div className="how-to-head">
+          <h2 id="how-to-title">How to use this</h2>
+          <p>
+            This page compares ER use and related measures across the nine Bay Area counties. It shows signals and
+            raises questions. It does not explain why any one visit happened.
+          </p>
+        </div>
+        <div className="how-to-grid">
+          <div className="how-to-path" data-testid="how-to-residents">
+            <h3>For residents</h3>
+            <ul>
+              <li>
+                Choose your county in <a href="#explorer">Compare the nine counties</a> to see its ER
+                treat-and-release visits per 1,000 residents, how that has changed over time, and how it compares with
+                other counties, the Bay Area and California.
+              </li>
+              <li>
+                Switch the measure to see your county&rsquo;s Medi-Cal share of ER visits, how often people left
+                against medical advice, and preventable hospitalizations.
+              </li>
+              <li>
+                Read <a href="#limits">what this data cannot tell you</a> before drawing conclusions.
+              </li>
+            </ul>
+            <p className="fine">This page does not give medical advice. In an emergency, call 911.</p>
+          </div>
+          <div className="how-to-path" data-testid="how-to-county-workers">
+            <h3>For people who work in a county</h3>
+            <ul>
+              <li>
+                Compare counties in the map and the table, and follow one county&rsquo;s trend over time. Keep each
+                measure&rsquo;s unit and denominator in view, and read across trend breaks with care.
+              </li>
+              <li>
+                Medi-Cal share is context about who used the ER. It does not explain why a county&rsquo;s ER rate
+                differs.
+              </li>
+              <li>
+                Preventable hospitalization rates are one signal for further questions, not a measure of access to
+                care.
+              </li>
+              <li>
+                Treat county differences as questions worth investigating, not as conclusions about causes.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <AtlasExplorer atlas={atlas} map={map} />
 
       <section id="limits" className="limits" aria-labelledby="limits-title">
@@ -105,6 +155,11 @@ export default function Home() {
             leave.
           </li>
           <li>
+            <strong>ER rates are crude, not age-adjusted.</strong> They are not adjusted for age or illness burden, and
+            the county ER files have no age field, so a county with an older population can differ for that reason
+            alone.
+          </li>
+          <li>
             <strong>Small numbers are hidden.</strong> HCAI suppresses small cells to protect privacy. They show as
             &ldquo;Suppressed&rdquo; here, never as zero.
           </li>
@@ -116,8 +171,8 @@ export default function Home() {
             <strong>Trend breaks.</strong> Population estimates change vintage between 2019 and 2020. Preventable
             hospitalization coding changes from ICD-9 to ICD-10 between 2015 and 2016, and risk adjustment changes
             with it: through 2015 the reference is 2010 (age and sex); from 2016 it is the AHRQ State Inpatient
-            Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across
-            software versions. Charts break the line at both.
+            Database for 2020, 2021 or 2022, depending on the release, adjusted for age, sex and poverty. HCAI
+            cautions against comparing rates across software versions. Charts break the line at both.
           </li>
           <li>
             <strong>2015 preventable hospitalizations cover only January to September (Q1&ndash;Q3).</strong> HCAI

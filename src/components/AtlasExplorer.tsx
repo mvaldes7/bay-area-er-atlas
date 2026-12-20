@@ -115,7 +115,7 @@ export function AtlasExplorer({ atlas, map }: Props) {
   const bayCell = getCell(atlas, measure.id, "bay-area", sel.year);
 
   return (
-    <section className="explorer" aria-labelledby="explorer-title">
+    <section id="explorer" className="explorer" aria-labelledby="explorer-title">
       <div className="section-head">
         <h2 id="explorer-title">Compare the nine counties</h2>
         <p className="lede-sm">Pick a measure and a year, then select a county to see its trend.</p>

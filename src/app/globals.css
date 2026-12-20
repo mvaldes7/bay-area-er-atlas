@@ -288,6 +288,69 @@ section {
   line-height: 1.55;
 }
 
+/* M2-15: "How to use this" panel. Plain paper, matching the limits panel's top rule. */
+.how-to {
+  max-width: 980px;
+  margin: 52px auto 0;
+}
+
+.how-to-head {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.how-to-head p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.how-to-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  background: var(--card);
+}
+
+.how-to-path {
+  min-width: 0;
+  padding: 24px 28px 28px;
+}
+
+.how-to-path + .how-to-path {
+  border-left: 1px solid var(--line);
+}
+
+.how-to-path h3 {
+  color: var(--navy);
+}
+
+.how-to-path ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.how-to-path li {
+  margin-bottom: 8px;
+}
+
+.how-to-path a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+
 .explorer {
   margin-top: 56px;
 }
@@ -998,6 +1061,10 @@ tr[data-selected="true"] {
     grid-template-columns: 160px minmax(0, 1fr);
   }
 
+  .how-to-head {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
   .controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1047,6 +1114,24 @@ tr[data-selected="true"] {
 
   .why h2 {
     position: static;
+  }
+
+  .how-to-head,
+  .how-to-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how-to-head p {
+    font-size: 18px;
+  }
+
+  .how-to-path {
+    padding: 18px 14px 20px;
+  }
+
+  .how-to-path + .how-to-path {
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 
   .why p {
