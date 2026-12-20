@@ -89,6 +89,56 @@ export default function Home() {
         </p>
       </section>
 
+      <section id="how-to-use" className="how-to" aria-labelledby="how-to-title">
+        <div className="how-to-head">
+          <h2 id="how-to-title">How to use this</h2>
+          <p>
+            This page compares ER use and related measures across the nine Bay Area counties. It shows signals and
+            raises questions. It does not explain why any one visit happened.
+          </p>
+        </div>
+        <div className="how-to-grid">
+          <div className="how-to-path" data-testid="how-to-residents">
+            <h3>For residents</h3>
+            <ul>
+              <li>
+                Choose your county in <a href="#explorer">Compare the nine counties</a> to see its ER
+                treat-and-release visits per 1,000 residents, how that has changed over time, and how it compares with
+                other counties, the Bay Area and California.
+              </li>
+              <li>
+                Switch the measure to see your county&rsquo;s Medi-Cal share of ER visits, how often people left
+                against medical advice, and preventable hospitalizations.
+              </li>
+              <li>
+                Read <a href="#limits">what this data cannot tell you</a> before drawing conclusions.
+              </li>
+            </ul>
+            <p className="fine">This page does not give medical advice. In an emergency, call 911.</p>
+          </div>
+          <div className="how-to-path" data-testid="how-to-county-workers">
+            <h3>For people who work in a county</h3>
+            <ul>
+              <li>
+                Compare counties in the map and the table, and follow one county&rsquo;s trend over time. Keep each
+                measure&rsquo;s unit and denominator in view, and read across trend breaks with care.
+              </li>
+              <li>
+                Medi-Cal share is context about who used the ER. It does not explain why a county&rsquo;s ER rate
+                differs.
+              </li>
+              <li>
+                Preventable hospitalization rates are one signal for further questions, not a measure of access to
+                care.
+              </li>
+              <li>
+                Treat county differences as questions worth investigating, not as conclusions about causes.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <AtlasExplorer atlas={atlas} map={map} />
 
       <section id="limits" className="limits" aria-labelledby="limits-title">
@@ -105,6 +155,11 @@ export default function Home() {
             leave.
           </li>
           <li>
+            <strong>ER rates are crude, not age-adjusted.</strong> They are not adjusted for age or illness burden, and
+            the county ER files have no age field, so a county with an older population can differ for that reason
+            alone.
+          </li>
+          <li>
             <strong>Small numbers are hidden.</strong> HCAI suppresses small cells to protect privacy. They show as
             &ldquo;Suppressed&rdquo; here, never as zero.
           </li>
@@ -116,8 +171,8 @@ export default function Home() {
             <strong>Trend breaks.</strong> Population estimates change vintage between 2019 and 2020. Preventable
             hospitalization coding changes from ICD-9 to ICD-10 between 2015 and 2016, and risk adjustment changes
             with it: through 2015 the reference is 2010 (age and sex); from 2016 it is the AHRQ State Inpatient
-            Database for 2020, 2021 or 2022, depending on the release. HCAI cautions against comparing rates across
-            software versions. Charts break the line at both.
+            Database for 2020, 2021 or 2022, depending on the release, adjusted for age, sex and poverty. HCAI
+            cautions against comparing rates across software versions. Charts break the line at both.
           </li>
           <li>
             <strong>2015 preventable hospitalizations cover only January to September (Q1&ndash;Q3).</strong> HCAI
@@ -133,6 +188,54 @@ export default function Home() {
           </li>
           <li>This page does not give medical advice. In an emergency, call 911.</li>
         </ul>
+      </section>
+
+      <section id="research" className="research" aria-labelledby="research-title">
+        <h2 id="research-title">What the research says</h2>
+        <p className="research-intro">
+          These are findings from published research on the kinds of measures this atlas uses. Many of the studies
+          measure something slightly different, such as hospital admission rates, individual visits or single sites,
+          rather than county ER treat-and-release rates.
+        </p>
+        <ul>
+          <li data-testid="research-pqi">
+            <strong>Preventable hospitalization rates are a contested proxy, so this atlas calls them a signal.</strong>{" "}
+            Across six states, admission rates for these conditions were lower where more primary care physicians were
+            available and higher with poverty, minority share and older age (Basu and colleagues,{" "}
+            <a href="https://doi.org/10.1080/19371918.2013.776316">doi:10.1080/19371918.2013.776316</a>). In Cook
+            County, Illinois, the authors argued that these rates mirror general illness burden (Feinglass and Reyes, a
+            preprint that has not been peer reviewed,{" "}
+            <a href="https://doi.org/10.21203/rs.3.rs-131593/v1">doi:10.21203/rs.3.rs-131593/v1</a>).
+          </li>
+          <li data-testid="research-primary-care">
+            <strong>The evidence on primary care and ER use is mixed.</strong> In 58 California counties, a higher
+            density of federally qualified health centers went with lower ER use among uninsured adults, but not among
+            Medicaid-insured adults (Nath and colleagues,{" "}
+            <a href="https://doi.org/10.1111/acem.13494">doi:10.1111/acem.13494</a>). Counties with worse new-patient
+            access for Medi-Cal patients had more ER visits per Medi-Cal enrollee (Melnikow and colleagues,{" "}
+            <a href="https://doi.org/10.1370/afm.2502">doi:10.1370/afm.2502</a>). A high Medi-Cal share is context, not
+            an explanation of a county&rsquo;s ER rate.
+          </li>
+          <li data-testid="research-avoidable">
+            <strong>There is no single share of ER visits that is potentially avoidable.</strong> A systematic review
+            of 26 US studies found no two used the same definition, and published estimates vary widely depending on
+            the method (Uscher-Pines and colleagues,{" "}
+            <a href="https://pubmed.ncbi.nlm.nih.gov/23379744/">PMID 23379744</a>). This atlas shows no such number.
+          </li>
+          <li data-testid="research-counties">
+            <strong>County comparisons need caveats.</strong> Among Medicare beneficiaries, county ER admission rates
+            differed two-fold between the lowest and highest quintiles even after risk adjustment (Caines and
+            colleagues,{" "}
+            <a href="https://doi.org/10.1016/j.annemergmed.2016.03.019">doi:10.1016/j.annemergmed.2016.03.019</a>), and
+            the predictors of those rates differed from county to county (
+            <a href="https://doi.org/10.1016/j.ajem.2018.08.060">doi:10.1016/j.ajem.2018.08.060</a>). County-level data
+            cannot show differences inside a county, and the ER rates here are crude, not age-adjusted.
+          </li>
+        </ul>
+        <p className="fine" data-testid="research-note">
+          This is a literature summary based on published abstracts and papers. It has not been reviewed by a clinician
+          or epidemiologist, and it is not medical advice.
+        </p>
       </section>
 
       <section className="notes-section" aria-labelledby="notes-title">
