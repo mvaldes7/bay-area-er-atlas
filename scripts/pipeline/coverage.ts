@@ -706,7 +706,7 @@ function evidenceFor(
 
 function evidenceScopes(sex: LoadedDataset, includeNonResident = false): { name: string; areas: string[]; extra?: boolean }[] {
   const california = sex.areas.filter((a) => !NON_RESIDENT_ED_COUNTIES.has(a)).sort();
-  const scopes = [
+  const scopes: { name: string; areas: string[]; extra?: boolean }[] = [
     { name: "58 California counties", areas: california },
     { name: "9 Bay Area counties", areas: BAY_AREA_COUNTIES.map((c) => c.name) },
   ];
