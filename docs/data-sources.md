@@ -121,3 +121,210 @@ All file versions are kept in one list, `versions`. Each dataset with a retained
 Required provenance fields are `id`, `name`, `publisher`, `sourceUrl`, `datasetName`, `datasetUrl`, `sourceFileIdentifier`, `localPath`, `accessed`, `updated`, `serviceYears`, `geographicCoverage`, `unitOfObservation`, and `grain`. The pipeline fails if one is missing. To record a field as unknown, set the field itself to `"unknown"` and add an entry for that field to `unknown`, saying where it was looked up. `id` cannot be unknown.
 
 Fields that could not be sourced are listed under `unknown`, with the files that were checked. The register currently covers only these three files. Whether it should cover the rest of the inventory is still open (Q-S2).
+
+## Coverage policy (M7-3)
+
+This section defines expected cells for the ED sex, expected payer, and disposition files, and counts how those cells appear in the committed files. It does not change published values. M7-3 stays in progress until Mike records decisions on Q-A1 and Q-A2.
+
+The minimum coverage threshold is **not set**. In `scripts/pipeline/coverage.ts`, `COVERAGE_POLICY.minimumCoverage` is `null`, `inadequateCoverageDisplay` is `null`, and the status is `pending Mike's decision Q-A1/Q-A2`. No number and no display behavior are chosen here.
+
+### What a cell is
+
+A cell is one patient county, one service year, and one category in one of the three files. The category column is `Gender`, `Expected Payer`, or `Disposition`.
+
+### Expected cells
+
+For each dataset and service year, the expected categories are the distinct category labels that appear anywhere in that file for that year, including the patient-county values `Invalid/Blank` and `Out of State/Homeless`. A label that does not appear in that year is not expected for that year. This keeps year-specific labels separate: the unknown-sex label changes in 2018, the disposition invalid label changes in 2018, and the payer labels change between 2023 and 2024. `Disability` does not appear anywhere in the payer file in 2016, 2019, or 2020, so it is not expected in those years.
+
+Expected geographies:
+
+- **Bay Area counties:** Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, and Sonoma (9).
+- **California counties:** the 58 California counties in the files. This matches the published California resident aggregate. The patient-county values `Invalid/Blank` and `Out of State/Homeless` are not California counties and are excluded. `Invalid/Blank` as a patient county appears only from 2019.
+
+The expected cells for a dataset, year, and scope are every combination of that scope's counties and that year's expected categories. Expected count = number of counties × number of categories in that year.
+
+The source register (`data/source-register.json`) identifies the three files and records their grain and category changes. The category lists themselves come from the committed CSVs.
+
+### Cell classes
+
+Each expected cell is in exactly one class.
+
+| Class | How it appears in the raw file |
+|---|---|
+| Reported | A row exists for that county, year, and category. `AnnotationCode` is blank, and `Encounters` is a non-negative integer. A reported zero would be reported; the committed files have no zero counts. |
+| Suppressed | A row exists. `AnnotationCode` is `1` (small numbers) or `2` (complementary cell), and `Encounters` is blank. The inventory describes these codes this way. |
+| Unannotated blank | A row exists. `AnnotationCode` is blank, and `Encounters` is blank. |
+| Absent | No row exists for that county, year, and category, and the category is expected for that year. |
+
+The check stops if a row has an annotation code other than 1 or 2, an annotation code with a non-blank `Encounters` value, a non-integer `Encounters` value, a duplicate county-year-category row, or a blank county or category. None of those occur in the committed files.
+
+An absent cell is not a suppressed cell. Suppressed cells are present as rows. An absent cell is also not treated as zero.
+
+### Absent cells
+
+Nothing in the committed files, `docs/data-inventory.md`, `docs/data-sources.md`, or the source register says whether an absent row means zero encounters, a category that does not apply, or a row that was left out. **The meaning of an absent cell is unknown.**
+
+Conservative rule, used until that is confirmed: an absent cell is not counted as reported, and it is not filled in as zero. This policy does not decide whether an absent cell reduces coverage. That depends on Q-A1 and Q-A2.
+
+In the Bay Area, the absent sex cells are the unknown-sex category: Napa in 2008, 2013, 2015, 2017, and 2018, and Marin in 2011 and 2012. The absent Bay Area payer cells are mostly `Disability`, `Title V`, and `Medicare Part A`. The absent Bay Area disposition cells are mostly `Disaster_Care_Site`.
+
+### Pre-2024 payer categories
+
+From 2008 through 2023 the payer file uses detailed labels. In 2024 and 2025 it uses six labels: Medi-Cal, Medicare, Private Health Insurance, Self-Pay or Uninsured, Other Government, and All Other Payers. Only `Medi-Cal` appears in both periods.
+
+An absent payer category in 2008–2023 is an absent cell under the definition above. Its meaning is **unknown**. It is not interpreted as zero, as not applicable, or as suppressed.
+
+No official HCAI mapping from the pre-2024 labels to the 2024–2025 categories is in the repo (source register field `officialPayerCrosswalk`). This policy does not map an absent pre-2024 label onto a 2024 category, and it does not treat the six later categories as the expected set for earlier years. Each year uses the labels that appear in that year.
+
+The same unknown interpretation applies to the one absent payer cell in 2024: Alpine County, `Other Government`. That cell is outside the Bay Area.
+
+How pre-2024 `Invalid/Blank` payers should be represented is part of Q-C2, which is not decided here.
+
+### Counts
+
+Reproduce these tables with `pnpm data:coverage`. Add `--json` for machine-readable output. `pnpm data:check` runs the same count and fails if the tables below do not match the committed files.
+
+Expected = reported + suppressed + unannotated blank + absent. There are no unannotated blank cells in the committed files.
+
+#### Bay Area counties
+
+| Dataset | Year | Expected | Reported | Suppressed (code 1 / code 2) | Unannotated blank | Absent |
+|---|---:|---:|---:|---:|---:|---:|
+| Sex | 2008 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2009 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2010 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2011 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2012 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2013 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2014 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2015 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2016 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2017 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2018 | 27 | 26 | 0 (0 / 0) | 0 | 1 |
+| Sex | 2019 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2020 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2021 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2022 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2023 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2024 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Sex | 2025 | 27 | 27 | 0 (0 / 0) | 0 | 0 |
+| Expected payer | 2008 | 189 | 183 | 0 (0 / 0) | 0 | 6 |
+| Expected payer | 2009 | 189 | 183 | 0 (0 / 0) | 0 | 6 |
+| Expected payer | 2010 | 189 | 182 | 0 (0 / 0) | 0 | 7 |
+| Expected payer | 2011 | 189 | 184 | 0 (0 / 0) | 0 | 5 |
+| Expected payer | 2012 | 189 | 183 | 0 (0 / 0) | 0 | 6 |
+| Expected payer | 2013 | 189 | 185 | 0 (0 / 0) | 0 | 4 |
+| Expected payer | 2014 | 189 | 180 | 0 (0 / 0) | 0 | 9 |
+| Expected payer | 2015 | 189 | 178 | 0 (0 / 0) | 0 | 11 |
+| Expected payer | 2016 | 180 | 176 | 0 (0 / 0) | 0 | 4 |
+| Expected payer | 2017 | 189 | 176 | 0 (0 / 0) | 0 | 13 |
+| Expected payer | 2018 | 189 | 178 | 0 (0 / 0) | 0 | 11 |
+| Expected payer | 2019 | 180 | 172 | 0 (0 / 0) | 0 | 8 |
+| Expected payer | 2020 | 180 | 176 | 0 (0 / 0) | 0 | 4 |
+| Expected payer | 2021 | 189 | 175 | 0 (0 / 0) | 0 | 14 |
+| Expected payer | 2022 | 189 | 176 | 0 (0 / 0) | 0 | 13 |
+| Expected payer | 2023 | 189 | 176 | 0 (0 / 0) | 0 | 13 |
+| Expected payer | 2024 | 54 | 54 | 0 (0 / 0) | 0 | 0 |
+| Expected payer | 2025 | 54 | 54 | 0 (0 / 0) | 0 | 0 |
+| Disposition | 2008 | 135 | 135 | 0 (0 / 0) | 0 | 0 |
+| Disposition | 2009 | 144 | 143 | 0 (0 / 0) | 0 | 1 |
+| Disposition | 2010 | 144 | 144 | 0 (0 / 0) | 0 | 0 |
+| Disposition | 2011 | 144 | 144 | 0 (0 / 0) | 0 | 0 |
+| Disposition | 2012 | 144 | 143 | 0 (0 / 0) | 0 | 1 |
+| Disposition | 2013 | 153 | 143 | 0 (0 / 0) | 0 | 10 |
+| Disposition | 2014 | 153 | 145 | 0 (0 / 0) | 0 | 8 |
+| Disposition | 2015 | 153 | 145 | 0 (0 / 0) | 0 | 8 |
+| Disposition | 2016 | 153 | 145 | 0 (0 / 0) | 0 | 8 |
+| Disposition | 2017 | 153 | 144 | 0 (0 / 0) | 0 | 9 |
+| Disposition | 2018 | 153 | 144 | 0 (0 / 0) | 0 | 9 |
+| Disposition | 2019 | 153 | 145 | 0 (0 / 0) | 0 | 8 |
+| Disposition | 2020 | 153 | 144 | 0 (0 / 0) | 0 | 9 |
+| Disposition | 2021 | 153 | 147 | 0 (0 / 0) | 0 | 6 |
+| Disposition | 2022 | 153 | 149 | 0 (0 / 0) | 0 | 4 |
+| Disposition | 2023 | 153 | 148 | 0 (0 / 0) | 0 | 5 |
+| Disposition | 2024 | 153 | 134 | 12 (10 / 2) | 0 | 7 |
+| Disposition | 2025 | 153 | 149 | 0 (0 / 0) | 0 | 4 |
+
+#### California counties
+
+| Dataset | Year | Expected | Reported | Suppressed (code 1 / code 2) | Unannotated blank | Absent |
+|---|---:|---:|---:|---:|---:|---:|
+| Sex | 2008 | 174 | 153 | 0 (0 / 0) | 0 | 21 |
+| Sex | 2009 | 174 | 151 | 0 (0 / 0) | 0 | 23 |
+| Sex | 2010 | 174 | 150 | 0 (0 / 0) | 0 | 24 |
+| Sex | 2011 | 174 | 147 | 0 (0 / 0) | 0 | 27 |
+| Sex | 2012 | 174 | 150 | 0 (0 / 0) | 0 | 24 |
+| Sex | 2013 | 174 | 154 | 0 (0 / 0) | 0 | 20 |
+| Sex | 2014 | 174 | 152 | 0 (0 / 0) | 0 | 22 |
+| Sex | 2015 | 174 | 155 | 0 (0 / 0) | 0 | 19 |
+| Sex | 2016 | 174 | 153 | 0 (0 / 0) | 0 | 21 |
+| Sex | 2017 | 174 | 151 | 0 (0 / 0) | 0 | 23 |
+| Sex | 2018 | 174 | 150 | 0 (0 / 0) | 0 | 24 |
+| Sex | 2019 | 174 | 154 | 0 (0 / 0) | 0 | 20 |
+| Sex | 2020 | 174 | 155 | 0 (0 / 0) | 0 | 19 |
+| Sex | 2021 | 174 | 155 | 0 (0 / 0) | 0 | 19 |
+| Sex | 2022 | 174 | 160 | 0 (0 / 0) | 0 | 14 |
+| Sex | 2023 | 174 | 163 | 0 (0 / 0) | 0 | 11 |
+| Sex | 2024 | 174 | 164 | 0 (0 / 0) | 0 | 10 |
+| Sex | 2025 | 174 | 163 | 0 (0 / 0) | 0 | 11 |
+| Expected payer | 2008 | 1218 | 1106 | 0 (0 / 0) | 0 | 112 |
+| Expected payer | 2009 | 1218 | 1089 | 0 (0 / 0) | 0 | 129 |
+| Expected payer | 2010 | 1218 | 1097 | 0 (0 / 0) | 0 | 121 |
+| Expected payer | 2011 | 1218 | 1097 | 0 (0 / 0) | 0 | 121 |
+| Expected payer | 2012 | 1218 | 1101 | 0 (0 / 0) | 0 | 117 |
+| Expected payer | 2013 | 1218 | 1113 | 0 (0 / 0) | 0 | 105 |
+| Expected payer | 2014 | 1218 | 1075 | 0 (0 / 0) | 0 | 143 |
+| Expected payer | 2015 | 1218 | 1067 | 0 (0 / 0) | 0 | 151 |
+| Expected payer | 2016 | 1160 | 1065 | 0 (0 / 0) | 0 | 95 |
+| Expected payer | 2017 | 1218 | 1069 | 0 (0 / 0) | 0 | 149 |
+| Expected payer | 2018 | 1218 | 1066 | 0 (0 / 0) | 0 | 152 |
+| Expected payer | 2019 | 1160 | 1064 | 0 (0 / 0) | 0 | 96 |
+| Expected payer | 2020 | 1160 | 1064 | 0 (0 / 0) | 0 | 96 |
+| Expected payer | 2021 | 1218 | 1069 | 0 (0 / 0) | 0 | 149 |
+| Expected payer | 2022 | 1218 | 1068 | 0 (0 / 0) | 0 | 150 |
+| Expected payer | 2023 | 1218 | 1074 | 0 (0 / 0) | 0 | 144 |
+| Expected payer | 2024 | 348 | 345 | 2 (1 / 1) | 0 | 1 |
+| Expected payer | 2025 | 348 | 346 | 2 (2 / 0) | 0 | 0 |
+| Disposition | 2008 | 870 | 769 | 0 (0 / 0) | 0 | 101 |
+| Disposition | 2009 | 928 | 819 | 0 (0 / 0) | 0 | 109 |
+| Disposition | 2010 | 928 | 832 | 0 (0 / 0) | 0 | 96 |
+| Disposition | 2011 | 928 | 841 | 0 (0 / 0) | 0 | 87 |
+| Disposition | 2012 | 928 | 842 | 0 (0 / 0) | 0 | 86 |
+| Disposition | 2013 | 986 | 854 | 0 (0 / 0) | 0 | 132 |
+| Disposition | 2014 | 986 | 871 | 0 (0 / 0) | 0 | 115 |
+| Disposition | 2015 | 986 | 885 | 0 (0 / 0) | 0 | 101 |
+| Disposition | 2016 | 986 | 881 | 0 (0 / 0) | 0 | 105 |
+| Disposition | 2017 | 986 | 861 | 0 (0 / 0) | 0 | 125 |
+| Disposition | 2018 | 986 | 863 | 0 (0 / 0) | 0 | 123 |
+| Disposition | 2019 | 986 | 871 | 0 (0 / 0) | 0 | 115 |
+| Disposition | 2020 | 986 | 863 | 0 (0 / 0) | 0 | 123 |
+| Disposition | 2021 | 986 | 873 | 0 (0 / 0) | 0 | 113 |
+| Disposition | 2022 | 986 | 880 | 0 (0 / 0) | 0 | 106 |
+| Disposition | 2023 | 986 | 887 | 0 (0 / 0) | 0 | 99 |
+| Disposition | 2024 | 986 | 708 | 183 (174 / 9) | 0 | 95 |
+| Disposition | 2025 | 986 | 793 | 87 (87 / 0) | 0 | 106 |
+
+#### Expected categories by year
+
+| Dataset | Years | Categories in the file that year |
+|---|---|---|
+| Sex | 2008–2017 | Female; Male; Unknown/Invalid |
+| Sex | 2018–2025 | Female; Male; Unknown/Invalid/Blank |
+| Expected payer | 2008–2015 | Automobile Medical; Blue Cross/Blue Shield; CHAMPUS (TRICARE); Commercial Insurance Company; Disability; Exclusive Provider Organization (EPO); Health Maintenance Organization; Health Maintenance Organization (HMO) Medicare Risk; Invalid/Blank; Medi-Cal; Medicare Part A; Medicare Part B; Other; Other Federal Program; Other Non-federal Programs; Point of Service (POS); Preferred Provider Organization (PPO); Self Pay; Title V; Veterans Affairs Plan; Workers' Compensation Health Claim |
+| Expected payer | 2016 | Automobile Medical; Blue Cross/Blue Shield; CHAMPUS (TRICARE); Commercial Insurance Company; Exclusive Provider Organization (EPO); Health Maintenance Organization; Health Maintenance Organization (HMO) Medicare Risk; Invalid/Blank; Medi-Cal; Medicare Part A; Medicare Part B; Other; Other Federal Program; Other Non-federal Programs; Point of Service (POS); Preferred Provider Organization (PPO); Self Pay; Title V; Veterans Affairs Plan; Workers' Compensation Health Claim |
+| Expected payer | 2017–2018 | Automobile Medical; Blue Cross/Blue Shield; CHAMPUS (TRICARE); Commercial Insurance Company; Disability; Exclusive Provider Organization (EPO); Health Maintenance Organization; Health Maintenance Organization (HMO) Medicare Risk; Invalid/Blank; Medi-Cal; Medicare Part A; Medicare Part B; Other; Other Federal Program; Other Non-federal Programs; Point of Service (POS); Preferred Provider Organization (PPO); Self Pay; Title V; Veterans Affairs Plan; Workers' Compensation Health Claim |
+| Expected payer | 2019–2020 | Automobile Medical; Blue Cross/Blue Shield; CHAMPUS (TRICARE); Commercial Insurance Company; Exclusive Provider Organization (EPO); Health Maintenance Organization; Health Maintenance Organization (HMO) Medicare Risk; Invalid/Blank; Medi-Cal; Medicare Part A; Medicare Part B; Other; Other Federal Program; Other Non-federal Programs; Point of Service (POS); Preferred Provider Organization (PPO); Self Pay; Title V; Veterans Affairs Plan; Workers' Compensation Health Claim |
+| Expected payer | 2021–2023 | Automobile Medical; Blue Cross/Blue Shield; CHAMPUS (TRICARE); Commercial Insurance Company; Disability; Exclusive Provider Organization (EPO); Health Maintenance Organization; Health Maintenance Organization (HMO) Medicare Risk; Invalid/Blank; Medi-Cal; Medicare Part A; Medicare Part B; Other; Other Federal Program; Other Non-federal Programs; Point of Service (POS); Preferred Provider Organization (PPO); Self Pay; Title V; Veterans Affairs Plan; Workers' Compensation Health Claim |
+| Expected payer | 2024–2025 | All Other Payers; Medi-Cal; Medicare; Other Government; Private Health Insurance; Self-Pay or Uninsured |
+| Disposition | 2008 | Acute Care; Childrens_or_Cancer; Critical Access Hospital; Died; Home Health Service; Hospice_Care; Invalid or Blank; Left Against Medical Advice; Not_Defined_Elsewhere; Other; Psychiatric_Care; Rehab; Residential Care facility; Routine (Home); Skilled Nursing/Intermediate Care (SN/IC) |
+| Disposition | 2009–2011 | Acute Care; Childrens_or_Cancer; Court/Law Enforcement; Critical Access Hospital; Died; Home Health Service; Hospice_Care; Invalid or Blank; Left Against Medical Advice; Not_Defined_Elsewhere; Other; Psychiatric_Care; Rehab; Residential Care facility; Routine (Home); Skilled Nursing/Intermediate Care (SN/IC) |
+| Disposition | 2012 | Acute Care; Childrens_or_Cancer; Critical Access Hospital; Died; Home Health Service; Hospice_Care; Invalid or Blank; Left Against Medical Advice; Not_Defined_Elsewhere; Other; Prison/Jail; Psychiatric_Care; Rehab; Residential Care facility; Routine (Home); Skilled Nursing/Intermediate Care (SN/IC) |
+| Disposition | 2013–2017 | Acute Care; Childrens_or_Cancer; Critical Access Hospital; Died; Disaster_Care_Site; Home Health Service; Hospice_Care; Invalid or Blank; Left Against Medical Advice; Not_Defined_Elsewhere; Other; Prison/Jail; Psychiatric_Care; Rehab; Residential Care facility; Routine (Home); Skilled Nursing/Intermediate Care (SN/IC) |
+| Disposition | 2018–2025 | Acute Care; Childrens_or_Cancer; Critical Access Hospital; Died; Disaster_Care_Site; Home Health Service; Hospice_Care; Invalid/Blank; Left Against Medical Advice; Not_Defined_Elsewhere; Other; Prison/Jail; Psychiatric_Care; Rehab; Residential Care facility; Routine (Home); Skilled Nursing/Intermediate Care (SN/IC) |
+
+### Unknown
+
+- Why a category row is absent for a county.
+- The numeric ED suppression threshold. The register lists `suppressionThreshold` as unknown.
+- The official mapping from pre-2024 payer labels to the 2024–2025 categories.
+- The minimum coverage threshold and the display when coverage is inadequate (Q-A1, Q-A2).
