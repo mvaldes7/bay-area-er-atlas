@@ -9,6 +9,15 @@ test.describe("home page", () => {
     await expect(page.getByTestId("hook-sf")).toHaveText("255.8");
   });
 
+  test("explains the Solano and San Francisco comparison in the homepage intro", async ({ page }) => {
+    await page.goto("/");
+    const intro = page.locator(".hero .lede");
+    await expect(intro).toHaveText(
+      "In 2025, Solano County residents made 424.6 ER visits for every 1,000 people. San Francisco residents made 255.8, so Solano residents went to the ER 1.7 times as often. These counts only include visits where the patient went home without being admitted. This atlas shows how ER use differs across Bay Area counties. Public data can show the gaps, but it can't explain them by itself.",
+    );
+    await expect(intro.locator('strong.tabular')).toHaveText(["424.6", "255.8"]);
+  });
+
   test("states the same-hospital admission gap and the lack of wait-time data", async ({ page }) => {
     await page.goto("/");
     const limits = page.locator("#limits");

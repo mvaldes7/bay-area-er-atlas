@@ -32,11 +32,19 @@ export default function Home() {
         <p className="eyebrow">Bay Area ER Atlas</p>
         <h1>How does emergency care use differ across Bay Area counties?</h1>
         <p className="lede">
-          In {year}, Solano residents made <strong className="tabular">{formatValue(solano, ed)}</strong> ER
-          treat-and-release visits per 1,000 people. San Francisco residents made{" "}
-          <strong className="tabular">{formatValue(sf, ed)}</strong>. That is{" "}
-          {ratio ? `${ratio.toFixed(1)} times` : "far"} as many. Same region, very different patterns.
-          The difference raises questions that public data can signal, but not answer on its own.
+          In {year}, Solano County residents made <strong className="tabular">{formatValue(solano, ed)}</strong> ER
+          visits for every 1,000 people. San Francisco residents made{" "}
+          <strong className="tabular">{formatValue(sf, ed)}</strong>
+          {ratio ? (
+            <>
+              , so Solano residents went to the ER {ratio.toFixed(1)} times as often.{" "}
+            </>
+          ) : (
+            <>. A ratio comparing the two is not available. </>
+          )}
+          These counts only include visits where the patient went home without being admitted. This atlas shows how
+          ER use differs across Bay Area counties. Public data can show the gaps, but it can&apos;t explain them by
+          itself.
         </p>
       </header>
 
