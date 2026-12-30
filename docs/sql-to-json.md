@@ -42,7 +42,7 @@ The site never talks to a database. SQL Server is the analysis layer on Mike's m
 
 ## Quality contract (M7-2)
 
-`schemaVersion` stays `1`. The new fields are optional additions, and no existing field changes meaning.
+`schemaVersion` stays `1`. The pipeline now requires cell `comparisonEligibility` and `rankingEligibility` on every cell, with the value `"undetermined"`. Readers can treat both fields as additive, because existing fields keep their meaning. Cell `completeness` and `qualityFlags` are still optional.
 
 - `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). Completeness is not filled in until coverage is computed in M7-4.
 - `qualityFlags` may be stored on a cell later. `completeness.status` is `complete`, `partial`, or `unavailable`.
