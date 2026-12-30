@@ -72,6 +72,76 @@ Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **
 | M6-1 | Inpatient context, financials | Features | Planned |
 | M6-2 | Yearly refresh runbook and reminder for the 2026 data | Runbook | Planned |
 
+## M7 Data quality foundation (expansion domains A–C)
+
+Planning only. Mike: "Take this project plan and plan out in the roadmap domains A - C. Properly account for the gaps, avoids, redesigns, missing data, and infrastructural changes that may be needed." (relayed by Product Lead). This covers section 4.4 of his expansion plan and the related Phase 0 work. Domains D and E are not included.
+
+Evidence, the comparison between the plan and the current code, and UI details are in [docs/plans/domains-a-c.md](docs/plans/domains-a-c.md). This roadmap remains the source of truth for status. Sizes are relative estimates: **S** = a small, localized change or investigation; **M** = changes across several related files, or pipeline plus tests; **L** = a change spanning several measures and both county and regional calculations.
+
+Suggested order: M7-1 → M7-2; then A (M7-3 to M7-7). The source investigations M7-8 and M7-12 can start after M7-1, in parallel with A. B (M7-9 to M7-11) and C (M7-13 to M7-15) follow the shared contract. Finish with the Data Inspector (M7-16) and the release review (M7-17). When an implementation PR completes an item, mark it Done in that PR.
+
+### Shared foundation
+
+| ID | Size | Task | Output | Depends on | Status |
+|---|---|---|---|---|---|
+| M7-1 | M | Create a machine-readable source register for the ED sex, payer, and disposition files. Record publisher, original URLs, access and update dates, grain, definitions, suppression rules, revision status, retained checksums, and lifecycle state (Discovered through Published, or Deprecated / superseded). Start with these three files and define the format so the rest of the inventory can follow. Rechecking a revised 2025 release must keep the previous version. | Source register, `docs/data-sources.md` | None | Planned |
+| M7-2 | M | Define and document the shared quality contract: a new completeness field on each cell (separate from existing partial-year `coverage`), quality flags, comparison and ranking eligibility, and measure-registry fields for formula, numerator, denominator, geography, source version, and comparability. Decide whether `schemaVersion` changes, and run critical validation before the pipeline writes public output. Extends M1-6 and M1-7. | `scripts/pipeline/types.ts`, JSON schema, `docs/sql-to-json.md` | M7-1 | Planned |
+
+### A. Suppression-aware aggregation
+
+| ID | Size | Task | Output | Depends on | Status |
+|---|---|---|---|---|---|
+| M7-3 | S | Define expected cells for each dataset, year, and county, distinguishing reported, suppressed, unannotated blank, and absent rows. Define how absent pre-2024 payer categories are interpreted. Record Mike's decision on minimum coverage for partial and withheld values (Q-A1, Q-A2). No numeric threshold is set yet. | Coverage policy in `docs/data-sources.md` | M7-1 | Planned |
+| M7-4 | L | Update `categoryShare()` and `aggregateShare()` to publish separate numerator and denominator coverage, completeness status, and eligibility. Keep all-suppressed results marked as suppressed; return null when no numerator cell is reported or the denominator is zero; never treat a blank numerator as zero. Exclude suppressed cells as today, without imputation. | `scripts/pipeline/measures.ts`, `public/data/atlas.json` | M7-2, M7-3 | Planned |
+| M7-5 | M | Audit all existing regional totals and shares, including visit totals and PQI. Add coverage metadata to `buildEdRate()`, including missing county populations, and keep Bay Area PQI unpublished. Add regional comparison queries to the SQL checks. Report every published value or label that changes. | Audit notes, `sql/04_atlas_measures.sql` | M7-4 | Planned |
+| M7-6 | M | Show visible completeness labels on the map, county table, county detail, regional comparisons, and trend charts. Hide precise values, ranks, and differences from the Bay Area when coverage is inadequate. Replace the note that an incomplete figure "may be slightly off". Include desktop and mobile accessibility tests. | `src/components/`, e2e tests | M7-4 | Planned |
+| M7-7 | M | Add unit tests for all suppressed, partially suppressed numerator, partially suppressed denominator, unannotated blank, zero denominator, missing year, missing county, and mixed completeness. Add CI invariants requiring coverage metadata on every aggregate and blocking incomplete values marked as complete. | `tests/unit/`, `scripts/pipeline/check.ts` | M7-4; must ship with or before M7-6 | Planned |
+
+Avoid filling in suppressed values, treating missing cells as zero, revealing hidden values through differences or bounds, and showing precise regional shares when coverage is inadequate. Hidden counts could come only from HCAI restricted data; HCAI documentation for the ED county dataset would clarify suppression rules.
+
+### B. 2025 payer denominator discrepancy
+
+| ID | Size | Task | Output | Depends on | Status |
+|---|---|---|---|---|---|
+| M7-8 | M | Investigate the cause of the payer and sex file differences (A-2): 244 encounters for the Bay Area in 2025, plus 457 for the Bay Area in 2024 and the statewide and 2009 differences. Compare HCAI definitions and extraction logic, and use the disposition file as a cross-check. Record a sourced resolution or an explicit unresolved status. Correct the older risk-table entry that places the 244 difference under suppressed small cells. | Reconciliation record in `docs/data-sources.md`, `docs/project-plan.md` | M7-1 | Planned |
+| M7-9 | M | Replace the single generated payer-gap sentence with structured reconciliation for every year, county, Bay Area, and California resident total. Store both source totals, the signed difference, suppression counts, source versions, and resolution status. Keep visit totals and payer denominators independent. | Pipeline output, `public/data/atlas.json`, SQL reconciliation query | M7-2; can use M7-4 coverage | Planned |
+| M7-10 | S | Relabel payer measures so the denominator is the sum of reported payer encounters, rather than all ER visits. Show both totals, the difference, and its resolved or unresolved status beside affected values. Keep the 2025 preliminary label. | `scripts/pipeline/measures.ts`, `src/components/AtlasExplorer.tsx` | M7-9 | Planned |
+| M7-11 | S | Add regression tests for documented differences and matching years, and synthetic tests for reversed, missing, and zero differences. CI fails on any new or changed difference that is not documented; documented unresolved differences may publish only with a warning. | `tests/unit/`, `scripts/pipeline/check.ts` | M7-9 | Planned |
+
+Verified from the committed files: in 2025 the Bay Area sex file has 2,376,934 encounters and the payer file has 2,376,690, a difference of 244. The cause is unknown. Never force payer totals to equal the sex-file total, rescale categories, or add a residual category. HCAI's Sex and Expected Payer documentation, HCAI itself, or a final 2025 release could explain the difference.
+
+### C. Payer category changes
+
+| ID | Size | Task | Output | Depends on | Status |
+|---|---|---|---|---|---|
+| M7-12 | S | Find HCAI's official mapping between the 21 payer labels used across 2008–2023 and the six labels used in 2024–2025. Confirm whether the Medi-Cal definition is unchanged and where encounters previously labeled "Invalid/Blank" went. Record any mapping without an official source as unreviewed. | Source findings in `docs/data-sources.md` | M7-1 | Planned |
+| M7-13 | M | Add a committed, versioned payer crosswalk with `sourceCategory`, `canonicalCategory`, `validFrom`, `validTo`, `sourceVersion`, `mappingRationale`, and `reviewStatus`. Keep original labels, publish the crosswalk version in `atlas.json`, and retain earlier versions. Use it for `medi_cal_share` without changing reported values unexpectedly. | `data/crosswalks/`, pipeline | M7-2, M7-12 | Planned |
+| M7-14 | M | Show a visible methodology note on payer views in the map, table, county detail, trend chart, and limits panel. Apply Mike's decision for Medi-Cal (Q-C1): a continuous line with an annotation, or a break between 2023 and 2024. Break any other payer series that lacks a reviewed crosswalk, and add a metadata type for annotations that do not break the line. | `src/components/`, `src/app/page.tsx`, e2e tests | M7-13 | Planned |
+| M7-15 | S | Add CI checks that every payer category and year maps to exactly one crosswalk entry, date ranges do not overlap, unknown categories fail, and only reviewed mappings are published. Align `dbo.fn_payer_group`, which currently sends unknown labels to 'Other', and separate ED mapping from inpatient mapping where needed. | Tests, `scripts/pipeline/check.ts`, `sql/` | M7-13 | Planned |
+
+Avoid drawing continuous trends across the 2023–2024 change without a reviewed mapping, and avoid silently grouping unknown categories as "Other". HCAI's Expected Payer documentation or data dictionary is needed for the official crosswalk; none is committed to this repo.
+
+### Shared presentation and completion
+
+| ID | Size | Task | Output | Depends on | Status |
+|---|---|---|---|---|---|
+| M7-16 | M | Add a keyboard- and touch-accessible Data Inspector for the payer and AMA measures, then extend the same component to visit rates and PQI. Show source and link, dates, service period, geography, formula, numerator and denominator, suppressed and missing cells, coverage, preliminary status, definition changes, reconciliation status, and limitations. | Shared inspector component, e2e tests | M7-2, M7-4, M7-9, M7-13 | Planned |
+| M7-17 | S | Review the ED sex, payer, and disposition datasets against the expansion plan's dataset definition of done, and confirm no published aggregate hides incomplete coverage. Run full checks and the UI skills review. Deployment remains a separate step requiring Mike's approval. | Review recorded here; update A-2 status | M7-5, M7-6, M7-7, M7-8, M7-10, M7-11, M7-14, M7-15, M7-16 | Planned |
+
+### Decisions needed from Mike
+
+| ID | Question | Blocks |
+|---|---|---|
+| Q-A1 | What minimum coverage makes a rate or share eligible for comparison or ranking? Should numerator and denominator have separate thresholds, and should any partial value be allowed with a label? (From expansion plan section 15.) | M7-3, M7-4, M7-6 |
+| Q-A2 | When coverage is inadequate, should the site show only "Not enough data", or also show the reported counts with a clear label? Should bounded estimates be ruled out entirely? | M7-3, M7-6 |
+| Q-B1 | What is the authoritative explanation for the 244-encounter 2025 difference? (From expansion plan section 15.) If HCAI documentation does not explain it, can the site continue publishing with an explicit unresolved status? | M7-8, M7-17 |
+| Q-B2 | Does Mike want to contact HCAI about the differences and the payer crosswalk? | M7-8, M7-12 |
+| Q-B3 | Keep the current payer denominator (sum of reported payer encounters), or also publish a separately labeled share using the sex-file total? | M7-10 |
+| Q-C1 | Should the Medi-Cal trend stay continuous across 2023–2024 with a methodology note, or break there until HCAI confirms the definition is unchanged? | M7-14 |
+| Q-C2 | Should the canonical payer groups be HCAI's six 2024–2025 categories or the five groups in the existing SQL function, and how should pre-2024 "Invalid/Blank" payers be represented? | M7-13, M7-15 |
+| Q-S1 | What level of human review is required before publishing crosswalks and public-facing explanations? (From expansion plan section 15.) | M7-13, M7-17 |
+| Q-S2 | Should the first source register and Data Inspector cover only the ED measures in A–C, or all published measures, as planned in M7-16? | M7-1, M7-16 |
+
 ## Mission and narrative review
 
 | ID | Task | Output | Status |
@@ -108,7 +178,7 @@ Mike chose the county comparison as the lead story (Dec 3, 2026) and leans towar
 | ID | Finding | Status |
 |---|---|---|
 | A-1 | PQI rows marked suppressed (code 1) still print a rate in 18 Bay Area county cells (all PQI #15; none statewide). The atlas treats them as suppressed. Ask HCAI or document as a known quirk. | Done in pipeline (PR 1). The 18 annotated cells are separate from the 18 unannotated blank-count cells handled in A-30 (PR 10). |
-| A-2 | Bay Area 2025 payer file totals 244 fewer ER visits than the sex file, with no suppressed Bay Area payer cells. Totals use the sex file. | Documented (PR 1); root cause planned |
+| A-2 | Bay Area 2025 payer file totals 244 fewer ER visits than the sex file, with no suppressed Bay Area payer cells. Totals use the sex file. | Documented (PR 1); root cause planned in M7-8 |
 | A-3 | No DOF E-2 file for 2008-2009, so ED rates start in 2010. | Documented (PR 1); add the 2000-2010 E-2 file later if wanted |
 | A-4 | PQI labels change wording in 2016; the ED sex file has two "unknown" labels. Pipeline matches on codes and counts both. | Done (PR 1) |
 | A-6 | REV-064: map legend said colors let years be compared, but bins pool across the ICD and population-vintage breaks. Legend reworded; map shows a trend-break badge for measures with a break. | Done (PR 1) |
