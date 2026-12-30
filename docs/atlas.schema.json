@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bay Area ER Atlas published JSON (partial documentation)",
+  "description": "Partial documentation only. This file is not executed by pnpm data:check. Enforced validation is in scripts/pipeline/check.ts and scripts/pipeline/foundation.ts. schemaVersion stays 1. The pipeline now requires cell comparisonEligibility and rankingEligibility on every cell, with the value \"undetermined\". Readers can treat both fields as additive, because existing fields keep their meaning.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "title",
+    "counties",
+    "aggregates",
+    "measures",
+    "values",
+    "sources",
+    "dataIssues"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceRegister": {
+      "type": "string"
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "registry": {
+            "type": "object",
+            "required": [
+              "formula",
+              "numerator",
+              "denominator",
+              "geography",
+              "comparisonEligibility",
+              "rankingEligibility"
+            ],
+            "properties": {
+              "comparisonEligibility": {
+                "enum": [
+                  "undetermined",
+                  "eligible",
+                  "ineligible"
+                ]
+              },
+              "rankingEligibility": {
+                "enum": [
+                  "undetermined",
+                  "eligible",
+                  "ineligible"
+                ]
+              },
+              "qualityFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "values": {
+      "type": "object",
+      "description": "values[measure][area][year]",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "value",
+              "numerator",
+              "denominator",
+              "comparisonEligibility",
+              "rankingEligibility"
+            ],
+            "properties": {
+              "completeness": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "complete",
+                      "partial",
+                      "unavailable"
+                    ]
+                  }
+                }
+              },
+              "comparisonEligibility": {
+                "enum": [
+                  "undetermined"
+                ]
+              },
+              "rankingEligibility": {
+                "enum": [
+                  "undetermined"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

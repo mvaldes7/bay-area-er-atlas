@@ -107,3 +107,17 @@ U.S. Census Bureau, public domain (see below).
 - `docs/data-inventory.md`: every downloaded file, its columns and row counts (Researcher's inventory).
 - `docs/research-brief.md`: Researcher's brief with the headline figures the tests check.
 - `docs/sql-to-json.md`: how the SQL Server queries map to the JSON.
+
+## Source register (M7-1)
+
+`data/source-register.json` is the machine-readable register for the ED sex, expected payer, and disposition files. It records publisher, original URLs, access and update dates, grain, definitions, category changes, suppression rules, revision status, lifecycle state, and checksums. The source version is the same SHA-256 recorded in `atlas.json` under `sources`. Each of those three `sources` entries links to the register with `registerId`, and `atlas.json` names the register in `sourceRegister`.
+
+Lifecycle states follow the expansion plan: Discovered, Downloaded, Profiled, Validated, Normalized, Integrated, Published, and Deprecated / superseded. These three files are Published because their pipeline output is available on the site.
+
+All file versions are kept in one list, `versions`. Each dataset with a retained file has one entry with status `current`; earlier releases stay in the same list with status `previous`. If a revised release replaces a file, change the old entry to `previous` and add the new checksum as `current`.
+
+`id` and `localPath` must each be unique across the register. The three ED files above are required, and more inventory datasets can be added. A dataset that has only been discovered may mark `localPath` as `unknown`. A downloaded file that the pipeline does not use yet is checked against its recorded checksum when it is present; large files under gitignored `data/raw-full/` may be absent in CI.
+
+Required provenance fields are `id`, `name`, `publisher`, `sourceUrl`, `datasetName`, `datasetUrl`, `sourceFileIdentifier`, `localPath`, `accessed`, `updated`, `serviceYears`, `geographicCoverage`, `unitOfObservation`, and `grain`. The pipeline fails if one is missing. To record a field as unknown, set the field itself to `"unknown"` and add an entry for that field to `unknown`, saying where it was looked up. `id` cannot be unknown.
+
+Fields that could not be sourced are listed under `unknown`, with the files that were checked. The register currently covers only these three files. Whether it should cover the rest of the inventory is still open (Q-S2).

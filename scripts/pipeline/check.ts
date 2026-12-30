@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvRecords, parseNumber } from "./csv";
 import { BAY_AREA_COUNTIES, ICD_BREAK, PQI_PARTIAL_YEAR, RAW_FILES } from "./constants";
+import { checkQualityContract, checkSourceRegister, readSourceRegister } from "./foundation";
 import type { Atlas } from "./types";
 
 export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
@@ -78,7 +79,12 @@ export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const atlas = JSON.parse(readFileSync(join(root, "public", "data", "atlas.json"), "utf8")) as Atlas;
-  const problems = checkAtlasInvariants(atlas, readFileSync(join(root, RAW_FILES.pqi), "utf8"));
+  const register = readSourceRegister(root);
+  const problems = [
+    ...checkAtlasInvariants(atlas, readFileSync(join(root, RAW_FILES.pqi), "utf8")),
+    ...checkSourceRegister(register, atlas.sources, root),
+    ...checkQualityContract(atlas, register),
+  ];
   if (problems.length) {
     console.error(`Data invariants failed (${problems.length}):\n- ${problems.slice(0, 30).join("\n- ")}`);
     process.exit(1);

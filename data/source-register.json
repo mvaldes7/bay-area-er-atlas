@@ -1,0 +1,257 @@
+{
+  "registerVersion": 1,
+  "scope": "M7-1 covers the ED sex, expected payer, and disposition files by patient county. The format is defined so the rest of the inventory can be added later. Whether the first register should cover only these files is still open (Q-S2).",
+  "lifecycleStates": [
+    {
+      "state": "Discovered",
+      "meaning": "Source identified and documented."
+    },
+    {
+      "state": "Downloaded",
+      "meaning": "Raw file acquired and retained."
+    },
+    {
+      "state": "Profiled",
+      "meaning": "Columns, values, years, geography, and anomalies inspected."
+    },
+    {
+      "state": "Validated",
+      "meaning": "Definitions and quality checks reviewed."
+    },
+    {
+      "state": "Normalized",
+      "meaning": "Mapped into canonical dimensions and measures."
+    },
+    {
+      "state": "Integrated",
+      "meaning": "Pipeline produces validated analytical output."
+    },
+    {
+      "state": "Published",
+      "meaning": "Output is available in the site."
+    },
+    {
+      "state": "Deprecated / superseded",
+      "meaning": "Replaced or no longer recommended, with history retained."
+    }
+  ],
+  "datasets": [
+    {
+      "id": "hcai-ed-patient-county-sex",
+      "name": "Hospital Emergency Department – Characteristics by Patient County of Residence: Sex",
+      "publisher": "HCAI",
+      "sourceUrl": "https://data.chhs.ca.gov/dataset/b91d0f25-d2b1-4c9f-b22d-13be3a6c5c90/resource/3875b73d-4f1f-4fc5-8233-c30e25156961",
+      "datasetName": "Hospital Emergency Department - Characteristics by Patient County of Residence",
+      "datasetUrl": "https://data.chhs.ca.gov/dataset/hospital-emergency-department-characteristics-by-patient-county-of-residence",
+      "sourceFileIdentifier": "3875b73d-4f1f-4fc5-8233-c30e25156961",
+      "localPath": "data/raw/ed_sex_by_county.csv",
+      "accessed": "2026-11-27",
+      "updated": "2026-09-17T21:32:01",
+      "serviceYears": {
+        "from": 2008,
+        "to": 2025
+      },
+      "geographicCoverage": "Patient county of residence. The file also includes the patient-county values Invalid/Blank and Out of State/Homeless.",
+      "unitOfObservation": "Encounters",
+      "grain": "patient county, service year, and sex",
+      "columns": [
+        "Patient County",
+        "Service Year",
+        "Gender",
+        "Encounters",
+        "AnnotationCode",
+        "AnnotationDesc"
+      ],
+      "definitions": {
+        "encounters": "The inventory says the county ED files appear to be treat-and-release (plus transfers out), not same-hospital admissions.",
+        "numerator": "Sum of Encounters across sex categories for the area and year. The pipeline uses this file for visit totals because it has no suppressed cells.",
+        "denominator": "Not a rate in the source file. The published ER rate divides this total by the DOF E-2 July 1 population of the same year.",
+        "units": "Encounter counts"
+      },
+      "categoryChanges": [
+        "In 2018 the unknown-sex label changes from Unknown/Invalid to Unknown/Invalid/Blank. The pipeline counts both labels in totals."
+      ],
+      "suppressionRules": "Small cells are suppressed (AnnotationCode 1 = small numbers, 2 = complementary cell; Encounters is blank). The sex file has no suppressed cells. The pipeline stops if this file ever has a suppressed or blank cell.",
+      "revisionStatus": "2025 HCAI data are preliminary.",
+      "lifecycle": "Published",
+      "versions": [
+        {
+          "sourceVersion": "83d4853c208b16702fff9ed3c6dae97fe5ead14544551b43501e257e9a1929de",
+          "sha256": "83d4853c208b16702fff9ed3c6dae97fe5ead14544551b43501e257e9a1929de",
+          "rows": 2855,
+          "status": "current"
+        }
+      ],
+      "limitations": [
+        "County ER counts leave out visits that ended in an admission to the same hospital.",
+        "Published ER rates start in 2010 because no DOF E-2 population file for 2008 and 2009 is in the repo."
+      ],
+      "unknown": [
+        {
+          "field": "officialEncountersDefinition",
+          "lookedIn": [
+            "docs/data-inventory.md",
+            "docs/data-sources.md",
+            "data/raw/ed_sex_by_county.csv"
+          ],
+          "note": "The inventory says the files appear to be treat-and-release (plus transfers out). ed_county_frequency_notes.docx is listed in the inventory but is not committed."
+        },
+        {
+          "field": "suppressionThreshold",
+          "lookedIn": [
+            "docs/data-inventory.md",
+            "docs/data-sources.md"
+          ],
+          "note": "The inventory names annotation codes 1 and 2 but does not state a numeric ED suppression threshold. The under-11 note in docs/data-sources.md is about PQI #15. The license note says CHHS de-identification guidelines treat a small cell as fewer than 11 people, which governs HCAI's release."
+        }
+      ]
+    },
+    {
+      "id": "hcai-ed-patient-county-expected-payer",
+      "name": "Hospital Emergency Department – Characteristics by Patient County of Residence: Expected Payer",
+      "publisher": "HCAI",
+      "sourceUrl": "https://data.chhs.ca.gov/dataset/b91d0f25-d2b1-4c9f-b22d-13be3a6c5c90/resource/d5369f5c-6152-40a9-9c2a-309fd2086116",
+      "datasetName": "Hospital Emergency Department - Characteristics by Patient County of Residence",
+      "datasetUrl": "https://data.chhs.ca.gov/dataset/hospital-emergency-department-characteristics-by-patient-county-of-residence",
+      "sourceFileIdentifier": "d5369f5c-6152-40a9-9c2a-309fd2086116",
+      "localPath": "data/raw/ed_expected_payer_by_county.csv",
+      "accessed": "2026-11-27",
+      "updated": "2026-09-17T21:32:31",
+      "serviceYears": {
+        "from": 2008,
+        "to": 2025
+      },
+      "geographicCoverage": "Patient county of residence. The file also includes the patient-county values Invalid/Blank and Out of State/Homeless.",
+      "unitOfObservation": "Encounters",
+      "grain": "patient county, service year, and expected payer",
+      "columns": [
+        "Patient County",
+        "Service year",
+        "Expected Payer",
+        "Encounters",
+        "AnnotationCode",
+        "AnnotationDesc"
+      ],
+      "definitions": {
+        "encounters": "The inventory says the county ED files appear to be treat-and-release (plus transfers out), not same-hospital admissions.",
+        "numerator": "Encounters with expected payer Medi-Cal, for the published Medi-Cal share.",
+        "denominator": "Sum of reported payer encounters. Suppressed payer cells are left out of the denominator and counted.",
+        "units": "Encounter counts"
+      },
+      "categoryChanges": [
+        "2008–2023 use detailed payer labels. 2024–2025 are collapsed to Medi-Cal, Medicare, Private Health Insurance, Self-Pay or Uninsured, Other Government, and All Other Payers. The Medi-Cal label is stable across the recode."
+      ],
+      "suppressionRules": "Small cells are suppressed (AnnotationCode 1 = small numbers, 2 = complementary cell; Encounters is blank). Suppressed cells are left out of denominators and counted.",
+      "revisionStatus": "2025 HCAI data are preliminary.",
+      "lifecycle": "Published",
+      "versions": [
+        {
+          "sourceVersion": "ea9a8882abe8c38402eb9bba1cab7a9fdf60af9a43d93306c09ca8c69500fc50",
+          "sha256": "ea9a8882abe8c38402eb9bba1cab7a9fdf60af9a43d93306c09ca8c69500fc50",
+          "rows": 18424,
+          "status": "current"
+        }
+      ],
+      "limitations": [
+        "County ER counts leave out visits that ended in an admission to the same hospital.",
+        "Payer is recorded at the visit. It is not a measure of coverage or access.",
+        "In 2025 the Bay Area payer file totals 244 fewer ER visits than the sex file. The cause is not established (A-2)."
+      ],
+      "unknown": [
+        {
+          "field": "payerDiscrepancyCause",
+          "lookedIn": [
+            "docs/data-inventory.md",
+            "docs/plans/domains-a-c.md",
+            "ROADMAP.md A-2"
+          ],
+          "note": "The 2025 Bay Area difference of 244 encounters is documented, but its cause is not established."
+        },
+        {
+          "field": "officialPayerCrosswalk",
+          "lookedIn": [
+            "docs/data-inventory.md",
+            "docs/plans/domains-a-c.md"
+          ],
+          "note": "No official HCAI mapping from the pre-2024 payer labels to the 2024–2025 categories is committed."
+        },
+        {
+          "field": "suppressionThreshold",
+          "lookedIn": [
+            "docs/data-inventory.md",
+            "docs/data-sources.md"
+          ],
+          "note": "The inventory names annotation codes 1 and 2 but does not state a numeric ED suppression threshold."
+        }
+      ]
+    },
+    {
+      "id": "hcai-ed-patient-county-disposition",
+      "name": "Hospital Emergency Department – Characteristics by Patient County of Residence: Disposition",
+      "publisher": "HCAI",
+      "sourceUrl": "https://data.chhs.ca.gov/dataset/b91d0f25-d2b1-4c9f-b22d-13be3a6c5c90/resource/be06665a-7695-4a0b-af07-f0556d7e6707",
+      "datasetName": "Hospital Emergency Department - Characteristics by Patient County of Residence",
+      "datasetUrl": "https://data.chhs.ca.gov/dataset/hospital-emergency-department-characteristics-by-patient-county-of-residence",
+      "sourceFileIdentifier": "be06665a-7695-4a0b-af07-f0556d7e6707",
+      "localPath": "data/raw/ed_disposition_by_county.csv",
+      "accessed": "2026-11-27",
+      "updated": "2026-09-17T21:30:54",
+      "serviceYears": {
+        "from": 2008,
+        "to": 2025
+      },
+      "geographicCoverage": "Patient county of residence. The file also includes the patient-county values Invalid/Blank and Out of State/Homeless.",
+      "unitOfObservation": "Encounters",
+      "grain": "patient county, service year, and disposition",
+      "columns": [
+        "Patient County",
+        "Service year",
+        "Disposition",
+        "Encounters",
+        "AnnotationCode",
+        "AnnotationDesc"
+      ],
+      "definitions": {
+        "encounters": "The inventory says the county ED files appear to be treat-and-release (plus transfers out), not same-hospital admissions.",
+        "numerator": "Encounters with disposition Left Against Medical Advice, for the published AMA rate.",
+        "denominator": "ER encounters by county residents with a visible disposition. Suppressed disposition cells are left out of the denominator and counted.",
+        "units": "Encounter counts"
+      },
+      "categoryChanges": [
+        "Observed in the committed file: 2009 adds Court/Law Enforcement; 2012 adds Prison/Jail and no longer has Court/Law Enforcement; 2013 adds Disaster_Care_Site; 2018 changes Invalid or Blank to Invalid/Blank. These are label changes in the file, not an HCAI methodology note."
+      ],
+      "suppressionRules": "Small cells are suppressed (AnnotationCode 1 = small numbers, 2 = complementary cell; Encounters is blank). Suppressed cells are left out of denominators and counted.",
+      "revisionStatus": "2025 HCAI data are preliminary.",
+      "lifecycle": "Published",
+      "versions": [
+        {
+          "sourceVersion": "a10305b15b8bda9a514026472dfe5061aa0b8b7a96485942546680253445a032",
+          "sha256": "a10305b15b8bda9a514026472dfe5061aa0b8b7a96485942546680253445a032",
+          "rows": 15870,
+          "status": "current"
+        }
+      ],
+      "limitations": [
+        "County ER counts leave out visits that ended in an admission to the same hospital.",
+        "The data cannot say why people leave. There is no public wait-time data."
+      ],
+      "unknown": [
+        {
+          "field": "dispositionCodeGroupings",
+          "lookedIn": [
+            "docs/data-inventory.md"
+          ],
+          "note": "ed_county_frequency_notes.docx is listed as disposition code groupings but is not committed."
+        },
+        {
+          "field": "suppressionThreshold",
+          "lookedIn": [
+            "docs/data-inventory.md",
+            "docs/data-sources.md"
+          ],
+          "note": "The inventory names annotation codes 1 and 2 but does not state a numeric ED suppression threshold."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { criticalProblems, runPipeline, writePublishedOutputs } from "../../scripts/pipeline/build";
+import {
+  LIFECYCLE_STATES,
+  SOURCE_REGISTER_PATH,
+  checkQualityContract,
+  checkSourceRegister,
+  linkRegisterIds,
+  readSourceRegister,
+} from "../../scripts/pipeline/foundation";
+import type { RegisterDataset } from "../../scripts/pipeline/foundation";
+import type { Atlas } from "@pipeline/types";
+
+const root = process.cwd();
+const atlas = JSON.parse(readFileSync(join(root, "public", "data", "atlas.json"), "utf8")) as Atlas;
+const register = readSourceRegister(root);
+
+describe("source register (M7-1)", () => {
+  it("includes the ED sex, payer, and disposition files", () => {
+    expect(register.datasets.map((d) => d.localPath)).toEqual(
+      expect.arrayContaining([
+      "data/raw/ed_sex_by_county.csv",
+      "data/raw/ed_expected_payer_by_county.csv",
+      "data/raw/ed_disposition_by_county.csv",
+    ]));
+  });
+
+  it("uses the section 4.3 lifecycle states and marks these files Published", () => {
+    expect(register.lifecycleStates.map((s) => s.state)).toEqual([...LIFECYCLE_STATES]);
+    for (const dataset of register.datasets.filter((d) => d.id.startsWith("hcai-ed-patient-county-"))) expect(dataset.lifecycle).toBe("Published");
+  });
+
+  it("uses the file checksum as the source version and keeps previous versions", () => {
+    expect(checkSourceRegister(register, atlas.sources, root)).toEqual([]);
+    for (const dataset of register.datasets) {
+      const source = atlas.sources.find((s) => s.path === dataset.localPath);
+      if (!source) continue;
+      const current = dataset.versions.filter((v) => v.status === "current");
+      expect(current).toHaveLength(1);
+      expect(current[0].sourceVersion).toBe(source.sha256);
+      expect(current[0].sha256).toBe(source.sha256);
+      expect(dataset).not.toHaveProperty("previousVersions");
+    }
+  });
+
+  it("records unknown fields with where they were looked up", () => {
+    for (const dataset of register.datasets) {
+      expect(dataset.unknown.length).toBeGreaterThan(0);
+      for (const item of dataset.unknown) {
+        expect(item.field).toBeTruthy();
+        expect(item.lookedIn.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("fails if a current checksum does not match the file", () => {
+    const broken = structuredClone(register);
+    broken.datasets[0].versions[0].sha256 = "0".repeat(64);
+    broken.datasets[0].versions[0].sourceVersion = "0".repeat(64);
+    expect(checkSourceRegister(broken, atlas.sources, root).join("\n")).toContain("does not match the file checksum");
+  });
+});
+
+describe("quality contract and measure registry (M7-2)", () => {
+  it("keeps schemaVersion 1 and links the source register", () => {
+    expect(atlas.schemaVersion).toBe(1);
+    expect(atlas.sourceRegister).toBe(SOURCE_REGISTER_PATH);
+  });
+
+  it("adds a registry entry to every measure without deciding eligibility", () => {
+    expect(atlas.measures).toHaveLength(5);
+    for (const measure of atlas.measures) {
+      expect(measure.registry?.formula).toBeTruthy();
+      expect(measure.registry?.numerator).toBeTruthy();
+      expect(measure.registry?.denominator).toBeTruthy();
+      expect(measure.registry?.comparisonEligibility).toBe("undetermined");
+      expect(measure.registry?.rankingEligibility).toBe("undetermined");
+    }
+    expect(checkQualityContract(atlas, register)).toEqual([]);
+  });
+
+  it("keeps completeness separate from partial-year coverage", () => {
+    const cell = atlas.values.pqi_90.alameda["2015"];
+    expect(cell.coverage).toBe("Q1-Q3");
+    expect(cell.completeness).toBeUndefined();
+  });
+
+  it("rejects an eligibility decision while the threshold is undecided", () => {
+    const broken = structuredClone(atlas);
+    broken.measures[0].registry!.comparisonEligibility = "eligible";
+    expect(checkQualityContract(broken, register).join("\n")).toContain("eligibility must stay undetermined");
+  });
+});
+
+describe("validation before writing public output", () => {
+  it("does not write atlas.json when a critical check fails", () => {
+    const dir = mkdtempSync(join(tmpdir(), "atlas-prewrite-"));
+    const target = join(dir, "atlas.json");
+    writeFileSync(target, "previous output\n");
+    const broken = structuredClone(atlas);
+    broken.measures[0].registry = undefined;
+    const problems = criticalProblems(broken, readFileSync(join(root, "data", "raw", "pqi_preventable_hospitalizations_by_county_2005-2024.csv"), "utf8"), root);
+    expect(problems.join("\n")).toContain("measure registry missing");
+    expect(() => writePublishedOutputs(dir, broken, {}, problems)).toThrow(/before writing public output/);
+    expect(readFileSync(target, "utf8")).toBe("previous output\n");
+    expect(existsSync(join(dir, "counties.geojson"))).toBe(false);
+  });
+
+  it("writes output only after the critical checks pass", () => {
+    const dir = mkdtempSync(join(tmpdir(), "atlas-write-"));
+    const { atlas: built } = runPipeline(dir);
+    expect(existsSync(join(dir, "atlas.json"))).toBe(true);
+    expect(criticalProblems(built, readFileSync(join(root, "data", "raw", "pqi_preventable_hospitalizations_by_county_2005-2024.csv"), "utf8"), root)).toEqual([]);
+  });
+});
+
+describe("source register validation (REV-077)", () => {
+  const check = (r: typeof register, sources = atlas.sources) => checkSourceRegister(r, sources, root);
+
+  function extraDataset(): RegisterDataset {
+    const extra = structuredClone(register.datasets[0]);
+    const source = atlas.sources.find((s) => s.path === "data/raw/dof_e2_county_population_2010-2025.csv")!;
+    extra.id = "dof-e2-county-population";
+    extra.publisher = "California Department of Finance";
+    extra.localPath = source.path;
+    extra.versions = [{ sourceVersion: source.sha256, sha256: source.sha256, rows: source.rows, status: "current" }];
+    return extra;
+  }
+
+  function discoveredDataset(id: string): RegisterDataset {
+    const extra = structuredClone(register.datasets[0]);
+    extra.id = id;
+    extra.lifecycle = "Discovered";
+    extra.localPath = "unknown";
+    extra.versions = [];
+    extra.unknown.push({ field: "localPath", lookedIn: ["docs/data-inventory.md"], note: "Not downloaded." });
+    return extra;
+  }
+
+  it("allows additional atlas sources and links them to the register", () => {
+    const expanded = structuredClone(register);
+    expanded.datasets.push(extraDataset());
+    const sources = linkRegisterIds(atlas.sources, expanded);
+    expect(sources.find((s) => s.path === "data/raw/dof_e2_county_population_2010-2025.csv")?.registerId).toBe("dof-e2-county-population");
+    expect(check(expanded, sources)).toEqual([]);
+    expect(checkQualityContract(atlas, expanded)).toEqual([]);
+  });
+
+  it("allows discovered and downloaded inventory files that are not integrated yet", () => {
+    const expanded = structuredClone(register);
+    expanded.datasets.push(discoveredDataset("future-one"), discoveredDataset("future-two"));
+    const downloaded = discoveredDataset("future-downloaded");
+    downloaded.lifecycle = "Downloaded";
+    downloaded.localPath = "data/raw-full/test-file-not-present.csv";
+    downloaded.unknown = downloaded.unknown.filter((u) => u.field !== "localPath");
+    downloaded.versions = structuredClone(register.datasets[0].versions);
+    expanded.datasets.push(downloaded);
+    expect(check(expanded)).toEqual([]);
+
+    downloaded.lifecycle = "Published";
+    expect(check(expanded).join("\n")).toContain("local path is not in atlas sources");
+  });
+
+  it.each(register.datasets.map((d) => d.id))("fails when required dataset %s is removed", (id) => {
+    const expected = ["hcai-ed-patient-county-sex", "hcai-ed-patient-county-expected-payer", "hcai-ed-patient-county-disposition"];
+    const broken = structuredClone(register);
+    broken.datasets = broken.datasets.filter((d) => d.id !== id);
+    if (expected.includes(id)) expect(check(broken).join("\n")).toContain(`source register missing ${id}`);
+  });
+
+  it("fails on duplicate ids", () => {
+    const broken = structuredClone(register);
+    const extra = extraDataset();
+    extra.id = broken.datasets[0].id;
+    broken.datasets.push(extra);
+    expect(check(broken).join("\n")).toContain("source register duplicate id");
+  });
+
+  it.each(["data/raw/ed_sex_by_county.csv", "data/raw/../raw/ed_sex_by_county.csv"])(
+    "fails on duplicate localPath %s",
+    (path) => {
+      const broken = structuredClone(register);
+      const extra = extraDataset();
+      extra.localPath = path;
+      broken.datasets.push(extra);
+      expect(check(broken).join("\n")).toContain("source register duplicate localPath");
+    },
+  );
+
+  const fields = [
+    "id", "name", "publisher", "sourceUrl", "datasetName", "datasetUrl", "sourceFileIdentifier",
+    "localPath", "accessed", "updated", "serviceYears", "geographicCoverage", "unitOfObservation", "grain",
+  ];
+
+  it.each(fields)("fails when required provenance field %s is missing or empty", (field) => {
+    for (const empty of [undefined, null, "", "   "]) {
+      const broken = structuredClone(register);
+      const dataset = broken.datasets[0] as unknown as Record<string, unknown>;
+      if (empty === undefined) delete dataset[field];
+      else dataset[field] = empty;
+      expect(check(broken).join("\n")).toContain(`required provenance field ${field} is missing`);
+    }
+  });
+
+  it.each(fields.filter((f) => f !== "id" && f !== "localPath"))(
+    "accepts %s only when it is explicitly recorded as unknown",
+    (field) => {
+      const changed = structuredClone(register);
+      const dataset = changed.datasets[0];
+      (dataset as unknown as Record<string, unknown>)[field] = "unknown";
+      expect(check(changed).join("\n")).toContain(`${field} is unknown but has no matching unknown entry`);
+      dataset.unknown.push({ field, lookedIn: ["docs/data-inventory.md"], note: "Not provided by the publisher." });
+      expect(check(changed)).toEqual([]);
+
+      delete (dataset as unknown as Record<string, unknown>)[field];
+      expect(check(changed).join("\n")).toContain(`required provenance field ${field} is missing`);
+    },
+  );
+
+  it.each([
+    ["sourceUrl", "not a url", "sourceUrl is not an http(s) URL"],
+    ["datasetUrl", "file:///tmp/data.csv", "datasetUrl is not an http(s) URL"],
+    ["accessed", "2026-02-30", "accessed is not a valid date"],
+    ["updated", "yesterday", "updated is not a valid date"],
+    ["serviceYears", { from: 2025, to: 2008 }, "required provenance field serviceYears is missing or invalid"],
+  ] as const)("fails on invalid %s value", (field, value, message) => {
+    const broken = structuredClone(register);
+    (broken.datasets[0] as unknown as Record<string, unknown>)[field] = value;
+    expect(check(broken).join("\n")).toContain(message);
+  });
+
+  it("keeps current and previous releases in one versions list", () => {
+    const changed = structuredClone(register);
+    const dataset = changed.datasets[0];
+    const hash = "1".repeat(64);
+    dataset.versions.push({ sourceVersion: hash, sha256: hash, rows: 10, status: "previous" });
+    expect(check(changed)).toEqual([]);
+
+    dataset.versions[1].sourceVersion = "invalid";
+    expect(check(changed).join("\n")).toContain("previous source version must be its sha256");
+    dataset.versions[1] = { ...dataset.versions[0], status: "current" };
+    const problems = check(changed).join("\n");
+    expect(problems).toContain("expected one current version");
+    expect(problems).toContain("duplicate version");
+  });
+
+  it("rejects the removed previousVersions field", () => {
+    const broken = structuredClone(register);
+    Object.assign(broken.datasets[0], { previousVersions: [] });
+    expect(check(broken).join("\n")).toContain("previousVersions is not used");
+  });
+});
+
+describe("quality contract validation (REV-077)", () => {
+  const cellOf = (a: Atlas) => a.values.pqi_90.alameda["2015"];
+
+  it("marks comparison and ranking eligibility undetermined on every cell", () => {
+    let count = 0;
+    for (const byArea of Object.values(atlas.values)) {
+      for (const byYear of Object.values(byArea)) {
+        for (const cell of Object.values(byYear)) {
+          count++;
+          expect(cell.comparisonEligibility).toBe("undetermined");
+          expect(cell.rankingEligibility).toBe("undetermined");
+        }
+      }
+    }
+    expect(count).toBeGreaterThan(0);
+  });
+
+  it.each(["comparisonEligibility", "rankingEligibility"] as const)(
+    "fails when cell %s is missing, null, empty, or decided",
+    (field) => {
+      const label = field === "comparisonEligibility" ? "comparison eligibility" : "ranking eligibility";
+      for (const value of [undefined, null, "", "eligible", "ineligible"]) {
+        const broken = structuredClone(atlas);
+        const cell = cellOf(broken) as unknown as Record<string, unknown>;
+        if (value === undefined) delete cell[field];
+        else cell[field] = value;
+        expect(checkQualityContract(broken, register).join("\n")).toContain(
+          `pqi_90 alameda 2015: ${label} must be undetermined`,
+        );
+      }
+    },
+  );
+
+  it.each(["complete", "partial", "unavailable"] as const)("accepts completeness status %s", (status) => {
+    const changed = structuredClone(atlas);
+    cellOf(changed).completeness = { status };
+    expect(checkQualityContract(changed, register)).toEqual([]);
+  });
+
+  it("rejects completeness status pending", () => {
+    const broken = structuredClone(atlas);
+    Object.assign(cellOf(broken), { completeness: { status: "pending" } });
+    expect(checkQualityContract(broken, register).join("\n")).toContain(
+      "completeness must be complete, partial, or unavailable",
+    );
+  });
+
+  it("allows the documented DOF and PQI sources before they are registered", () => {
+    const ids = atlas.measures.flatMap((m) => m.registry!.sourceIds);
+    expect(ids).toContain("dof-e2-county-population");
+    expect(ids).toContain("hcai-pqi-by-county");
+    expect(checkQualityContract(atlas, register)).toEqual([]);
+  });
+
+  it.each([
+    ["dof-e2-county-population", "unknown-source", "is not in the source register or the allowed unregistered sources"],
+    ["hcai-pqi-by-county", "misspelled-pqi", "is not in the source register or the allowed unregistered sources"],
+  ])("rejects an unrecognized replacement for %s", (original, replacement, message) => {
+    const broken = structuredClone(atlas);
+    const registry = broken.measures.find((m) => m.registry!.sourceIds.includes(original))!.registry!;
+    registry.sourceIds = registry.sourceIds.map((id) => (id === original ? replacement : id));
+    registry.sourceVersions = registry.sourceVersions.map((v) =>
+      v.sourceId === original ? { ...v, sourceId: replacement } : v,
+    );
+    expect(checkQualityContract(broken, register).join("\n")).toContain(message);
+  });
+
+  it.each(["dof-e2-county-population", "hcai-ed-patient-county-sex"])(
+    "fails when registry source %s points to another file",
+    (id) => {
+      const broken = structuredClone(atlas);
+      const version = broken.measures.find((m) => m.id === "ed_rate")!.registry!.sourceVersions.find((v) => v.sourceId === id)!;
+      const other = atlas.sources.find((s) => s.path === "data/raw/ed_disposition_by_county.csv")!;
+      version.path = other.path;
+      version.sha256 = other.sha256;
+      expect(checkQualityContract(broken, register).join("\n")).toContain(`registry source ${id} does not match`);
+    },
+  );
+
+  it("labels the JSON schema as partial documentation", async () => {
+    const schema = JSON.parse(readFileSync(join(root, "docs", "atlas.schema.json"), "utf8")) as {
+      title: string;
+      description: string;
+      properties: { values: unknown };
+    };
+    expect(schema.title).toContain("partial documentation");
+    expect(schema.description).toContain("not executed by pnpm data:check");
+    expect(schema.properties.values).toBeDefined();
+    expect(readFileSync(join(root, "docs", "sql-to-json.md"), "utf8")).toContain(
+      "`docs/atlas.schema.json` is partial documentation only",
+    );
+  });
+});
