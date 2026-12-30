@@ -111,7 +111,46 @@
     "Counts ER visits by where patients live. Visits that ended in an admission to the same hospital are not included.",
     "2025 HCAI data and the 2025 population estimate are preliminary."
    ],
-   "higherIs": "More ER visits per resident"
+   "higherIs": "More ER visits per resident",
+   "registry": {
+    "description": "ER treat-and-release visits per 1,000 residents, by patient county of residence.",
+    "formula": "Sum of sex-file encounters for the area and year, divided by the DOF E-2 July 1 population of the same year, times 1,000.",
+    "numerator": "ER treat-and-release encounters from the ED sex file.",
+    "denominator": "County residents, DOF E-2 July 1 estimate of the same year.",
+    "geography": "Patient county of residence, plus Bay Area and California resident aggregates.",
+    "grain": "area and service year",
+    "validYears": {
+     "from": 2010,
+     "to": 2025
+    },
+    "populationScope": "County residents. Visits that ended in an admission to the same hospital are not included.",
+    "sourceIds": [
+     "hcai-ed-patient-county-sex",
+     "dof-e2-county-population"
+    ],
+    "sourceVersions": [
+     {
+      "sourceId": "hcai-ed-patient-county-sex",
+      "path": "data/raw/ed_sex_by_county.csv",
+      "sha256": "83d4853c208b16702fff9ed3c6dae97fe5ead14544551b43501e257e9a1929de"
+     },
+     {
+      "sourceId": "dof-e2-county-population",
+      "path": "data/raw/dof_e2_county_population_2010-2025.csv",
+      "sha256": "74d906d9a2f03b5546f5a406aa79b9ab59f7b3299dec2a4b912cadee97778fd8"
+     }
+    ],
+    "suppressionBehavior": "The sex file has no suppressed cells. The pipeline stops if it ever has a suppressed or blank cell.",
+    "comparability": [
+     "Population estimates change vintage between 2019 and 2020."
+    ],
+    "qualityFlags": [
+     "preliminary-2025"
+    ],
+    "comparisonEligibility": "undetermined",
+    "rankingEligibility": "undetermined",
+    "eligibilityNote": "Comparison and ranking eligibility are undetermined until a minimum coverage threshold is decided (Q-A1, Q-A2)."
+   }
   },
   {
    "id": "ama_rate",
@@ -163,7 +202,39 @@
     "The data cannot say why people leave. There is no public wait-time data.",
     "2025 HCAI data and the 2025 population estimate are preliminary."
    ],
-   "higherIs": "More patients leaving before treatment ends"
+   "higherIs": "More patients leaving before treatment ends",
+   "registry": {
+    "description": "Left against medical advice per 1,000 ER encounters, by patient county of residence.",
+    "formula": "Left Against Medical Advice encounters, divided by encounters with a visible disposition, times 1,000.",
+    "numerator": "Encounters with disposition Left Against Medical Advice.",
+    "denominator": "ER encounters by county residents with a visible disposition (not residents).",
+    "geography": "Patient county of residence, plus Bay Area and California resident aggregates.",
+    "grain": "area and service year",
+    "validYears": {
+     "from": 2008,
+     "to": 2025
+    },
+    "populationScope": "County residents. Visits that ended in an admission to the same hospital are not included.",
+    "sourceIds": [
+     "hcai-ed-patient-county-disposition"
+    ],
+    "sourceVersions": [
+     {
+      "sourceId": "hcai-ed-patient-county-disposition",
+      "path": "data/raw/ed_disposition_by_county.csv",
+      "sha256": "a10305b15b8bda9a514026472dfe5061aa0b8b7a96485942546680253445a032"
+     }
+    ],
+    "suppressionBehavior": "Suppressed disposition cells are left out of the denominator and counted in denominatorSuppressedCells.",
+    "comparability": [],
+    "qualityFlags": [
+     "preliminary-2025",
+     "suppressed-cells-left-out-of-denominator"
+    ],
+    "comparisonEligibility": "undetermined",
+    "rankingEligibility": "undetermined",
+    "eligibilityNote": "Comparison and ranking eligibility are undetermined until a minimum coverage threshold is decided (Q-A1, Q-A2)."
+   }
   },
   {
    "id": "medi_cal_share",
@@ -215,7 +286,41 @@
     "Payer is recorded at the visit. It is not a measure of coverage or access. Medi-Cal coverage expanded in 2014.",
     "2025 HCAI data and the 2025 population estimate are preliminary."
    ],
-   "higherIs": "A larger share of visits paid by Medi-Cal"
+   "higherIs": "A larger share of visits paid by Medi-Cal",
+   "registry": {
+    "description": "Medi-Cal share of ER visits with a visible expected payer, by patient county of residence.",
+    "formula": "Medi-Cal encounters, divided by the sum of reported payer encounters, times 100.",
+    "numerator": "Encounters with expected payer Medi-Cal.",
+    "denominator": "ER visits by county residents with a visible expected payer.",
+    "geography": "Patient county of residence, plus Bay Area and California resident aggregates.",
+    "grain": "area and service year",
+    "validYears": {
+     "from": 2008,
+     "to": 2025
+    },
+    "populationScope": "County residents. Visits that ended in an admission to the same hospital are not included.",
+    "sourceIds": [
+     "hcai-ed-patient-county-expected-payer"
+    ],
+    "sourceVersions": [
+     {
+      "sourceId": "hcai-ed-patient-county-expected-payer",
+      "path": "data/raw/ed_expected_payer_by_county.csv",
+      "sha256": "ea9a8882abe8c38402eb9bba1cab7a9fdf60af9a43d93306c09ca8c69500fc50"
+     }
+    ],
+    "suppressionBehavior": "Suppressed payer cells are left out of the denominator and counted in denominatorSuppressedCells.",
+    "comparability": [
+     "Payer categories were collapsed between 2023 and 2024. The Medi-Cal label is stable across that change."
+    ],
+    "qualityFlags": [
+     "preliminary-2025",
+     "payer-total-differs-from-sex-file"
+    ],
+    "comparisonEligibility": "undetermined",
+    "rankingEligibility": "undetermined",
+    "eligibilityNote": "Comparison and ranking eligibility are undetermined until a minimum coverage threshold is decided (Q-A1, Q-A2)."
+   }
   },
   {
    "id": "pqi_90",
@@ -274,7 +379,41 @@
     "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change.",
     "No Bay Area total is published for risk-adjusted rates, so the comparison is statewide."
    ],
-   "higherIs": "More admissions that good outpatient care can often prevent"
+   "higherIs": "More admissions that good outpatient care can often prevent",
+   "registry": {
+    "description": "Preventable hospitalizations per 100,000 adults, risk-adjusted.",
+    "formula": "HCAI's published risk-adjusted rate. The atlas does not recompute it.",
+    "numerator": "Preventable hospitalization count published by HCAI, when the cell is not suppressed.",
+    "denominator": "Adults 18 and over at risk (AHRQ PQI population), not total residents.",
+    "geography": "Patient county of residence. California uses HCAI's statewide row. No Bay Area total is published.",
+    "grain": "county and year",
+    "validYears": {
+     "from": 2005,
+     "to": 2024
+    },
+    "populationScope": "Adults 18 and over at risk.",
+    "sourceIds": [
+     "hcai-pqi-by-county"
+    ],
+    "sourceVersions": [
+     {
+      "sourceId": "hcai-pqi-by-county",
+      "path": "data/raw/pqi_preventable_hospitalizations_by_county_2005-2024.csv",
+      "sha256": "edd741433c65d2d26e37c4586820ce6bd0452774c0f62af3602833d71ba83b92"
+     }
+    ],
+    "suppressionBehavior": "A suppressed PQI cell is null with its annotation code, even if a rate is printed. Never zero.",
+    "comparability": [
+     "Do not compare across the 2015 to 2016 ICD-9 to ICD-10 coding change."
+    ],
+    "qualityFlags": [
+     "partial-year-2015",
+     "icd-coding-break"
+    ],
+    "comparisonEligibility": "undetermined",
+    "rankingEligibility": "undetermined",
+    "eligibilityNote": "Comparison and ranking eligibility are undetermined until a minimum coverage threshold is decided (Q-A1, Q-A2)."
+   }
   },
   {
    "id": "pqi_15",
@@ -334,7 +473,41 @@
     "Marin and Napa have several 2005 to 2015 cells with no published count. HCAI still prints a rate for them, but the atlas hides it and shows Suppressed.",
     "These are hospital admissions, not ER visits. Do not compare across the 2015 to 2016 coding change."
    ],
-   "higherIs": "More preventable asthma admissions in young adults"
+   "higherIs": "More preventable asthma admissions in young adults",
+   "registry": {
+    "description": "Asthma admissions in adults 18 to 39 per 100,000, risk-adjusted.",
+    "formula": "HCAI's published risk-adjusted rate. The atlas does not recompute it.",
+    "numerator": "Asthma admission count published by HCAI, when the cell is not suppressed.",
+    "denominator": "Adults 18 to 39 (AHRQ PQI #15 population), not total residents.",
+    "geography": "Patient county of residence. California uses HCAI's statewide row. No Bay Area total is published.",
+    "grain": "county and year",
+    "validYears": {
+     "from": 2005,
+     "to": 2024
+    },
+    "populationScope": "Adults 18 to 39.",
+    "sourceIds": [
+     "hcai-pqi-by-county"
+    ],
+    "sourceVersions": [
+     {
+      "sourceId": "hcai-pqi-by-county",
+      "path": "data/raw/pqi_preventable_hospitalizations_by_county_2005-2024.csv",
+      "sha256": "edd741433c65d2d26e37c4586820ce6bd0452774c0f62af3602833d71ba83b92"
+     }
+    ],
+    "suppressionBehavior": "A suppressed PQI cell is null with its annotation code. A blank count with a printed rate is treated as suppressed (code 1, inferred). Never zero.",
+    "comparability": [
+     "Do not compare across the 2015 to 2016 ICD-9 to ICD-10 coding change."
+    ],
+    "qualityFlags": [
+     "partial-year-2015",
+     "icd-coding-break"
+    ],
+    "comparisonEligibility": "undetermined",
+    "rankingEligibility": "undetermined",
+    "eligibilityNote": "Comparison and ranking eligibility are undetermined until a minimum coverage threshold is decided (Q-A1, Q-A2)."
+   }
   }
  ],
  "values": {
@@ -6207,19 +6380,22 @@
    "path": "data/raw/ed_sex_by_county.csv",
    "role": "input",
    "sha256": "83d4853c208b16702fff9ed3c6dae97fe5ead14544551b43501e257e9a1929de",
-   "rows": 2855
+   "rows": 2855,
+   "registerId": "hcai-ed-patient-county-sex"
   },
   {
    "path": "data/raw/ed_expected_payer_by_county.csv",
    "role": "input",
    "sha256": "ea9a8882abe8c38402eb9bba1cab7a9fdf60af9a43d93306c09ca8c69500fc50",
-   "rows": 18424
+   "rows": 18424,
+   "registerId": "hcai-ed-patient-county-expected-payer"
   },
   {
    "path": "data/raw/ed_disposition_by_county.csv",
    "role": "input",
    "sha256": "a10305b15b8bda9a514026472dfe5061aa0b8b7a96485942546680253445a032",
-   "rows": 15870
+   "rows": 15870,
+   "registerId": "hcai-ed-patient-county-disposition"
   },
   {
    "path": "data/raw/pqi_preventable_hospitalizations_by_county_2005-2024.csv",
@@ -6268,5 +6444,6 @@
   "Risk adjustment changes at the same break. Through 2015, rates are adjusted to a 2010 reference population (age and sex). From 2016 the reference is the AHRQ State Inpatient Database for 2020, 2021 or 2022, depending on the release, adjusted for age, sex and poverty. HCAI cautions against comparing rates across software versions.",
   "PQI descriptions change wording in 2016 (for example 'Prevention Quality Overall Composite' becomes 'Overall Composite'). The pipeline matches on the PQI number, not the label.",
   "The ED sex file uses two labels for unknown sex ('Unknown/Invalid' and 'Unknown/Invalid/Blank'). Both are counted in totals."
- ]
+ ],
+ "sourceRegister": "data/source-register.json"
 }

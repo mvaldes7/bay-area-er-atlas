@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bay Area ER Atlas published JSON",
+  "description": "schemaVersion stays 1. New fields are optional additions and do not change the meaning of existing fields.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "title",
+    "counties",
+    "aggregates",
+    "measures",
+    "values",
+    "sources",
+    "dataIssues"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceRegister": {
+      "type": "string"
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "registry": {
+            "type": "object",
+            "required": [
+              "formula",
+              "numerator",
+              "denominator",
+              "geography",
+              "comparisonEligibility",
+              "rankingEligibility"
+            ],
+            "properties": {
+              "comparisonEligibility": {
+                "enum": [
+                  "undetermined",
+                  "eligible",
+                  "ineligible"
+                ]
+              },
+              "rankingEligibility": {
+                "enum": [
+                  "undetermined",
+                  "eligible",
+                  "ineligible"
+                ]
+              },
+              "qualityFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

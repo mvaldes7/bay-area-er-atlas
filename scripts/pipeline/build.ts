@@ -10,7 +10,15 @@ import { fileURLToPath } from "node:url";
 import { DERIVATION_FILES, GEO_SOURCE, RAW_FILES, REFERENCE_FILES } from "./constants";
 import { buildCounties } from "./geo";
 import { buildAtlas, type RawInputs } from "./measures";
-import type { SourceFile } from "./types";
+import { checkAtlasInvariants } from "./check";
+import {
+  attachMeasureRegistry,
+  checkQualityContract,
+  checkSourceRegister,
+  linkRegisterIds,
+  readSourceRegister,
+} from "./foundation";
+import type { Atlas, SourceFile } from "./types";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -27,6 +35,32 @@ function describe(rel: string, role: SourceFile["role"]): SourceFile {
   return { path: rel, role, sha256: createHash("sha256").update(hashInput).digest("hex"), rows };
 }
 
+/** Writes public output only when critical validation has no problems. */
+export function writePublishedOutputs(
+  outDir: string,
+  atlas: Atlas,
+  counties: unknown,
+  problems: string[],
+): void {
+  if (problems.length) {
+    throw new Error(
+      `Critical validation failed before writing public output (${problems.length}):\n- ${problems.slice(0, 30).join("\n- ")}`,
+    );
+  }
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "atlas.json"), JSON.stringify(atlas, null, 1) + "\n");
+  writeFileSync(join(outDir, "counties.geojson"), JSON.stringify(counties) + "\n");
+}
+
+/** Critical checks that must pass before atlas.json or counties.geojson is written. */
+export function criticalProblems(atlas: Atlas, pqiCsv: string, root: string): string[] {
+  return [
+    ...checkAtlasInvariants(atlas, pqiCsv),
+    ...checkQualityContract(atlas),
+    ...checkSourceRegister(readSourceRegister(root), atlas.sources, root),
+  ];
+}
+
 export function runPipeline(outDir = join(root, "public", "data")) {
   const inputs: RawInputs = {
     edSex: read(RAW_FILES.edSex),
@@ -40,12 +74,18 @@ export function runPipeline(outDir = join(root, "public", "data")) {
     ...REFERENCE_FILES.map((p) => describe(p, "reference")),
     ...DERIVATION_FILES.map((p) => describe(p, "derivation")),
   ];
-  const atlas = buildAtlas(inputs, sources);
+  const atlas = buildAtlas(inputs, linkRegisterIds(sources));
+  attachMeasureRegistry(atlas);
   const counties = buildCounties(read(GEO_SOURCE));
 
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "atlas.json"), JSON.stringify(atlas, null, 1) + "\n");
-  writeFileSync(join(outDir, "counties.geojson"), JSON.stringify(counties) + "\n");
+  const problems = criticalProblems(atlas, inputs.pqi, root);
+  if (problems.length) {
+    throw new Error(
+      `Critical validation failed before writing public output (${problems.length}):\n- ${problems.slice(0, 30).join("\n- ")}`,
+    );
+  }
+
+  writePublishedOutputs(outDir, atlas, counties, problems);
   return { atlas, counties };
 }
 

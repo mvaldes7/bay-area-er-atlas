@@ -11,6 +11,39 @@ export interface Suppression {
   inferred?: boolean;
 }
 
+
+/** Completeness of a published cell. Separate from `coverage`, which marks a partial calendar year. */
+export type CompletenessStatus = "pending" | "complete" | "partial" | "unavailable";
+
+/**
+ * Whether a value may be compared or ranked.
+ * `undetermined` means no coverage threshold has been set. Q-A1 and Q-A2 are still open.
+ */
+export type Eligibility = "undetermined" | "eligible" | "ineligible";
+
+export interface Completeness {
+  status: CompletenessStatus;
+}
+
+export interface MeasureRegistry {
+  description: string;
+  formula: string;
+  numerator: string;
+  denominator: string;
+  geography: string;
+  grain: string;
+  validYears: { from: number; to: number };
+  populationScope: string;
+  sourceIds: string[];
+  sourceVersions: { sourceId: string; path: string; sha256: string }[];
+  suppressionBehavior: string;
+  comparability: string[];
+  qualityFlags: string[];
+  comparisonEligibility: Eligibility;
+  rankingEligibility: Eligibility;
+  eligibilityNote: string;
+}
+
 export interface Cell {
   /** The measure value, rounded to 1 decimal. null when not available. */
   value: number | null;
@@ -26,6 +59,11 @@ export interface Cell {
   era?: "ICD-9" | "ICD-10";
   /** Set when the year only covers part of the calendar year (2015 PQI: "Q1-Q3"). */
   coverage?: string;
+  /** Completeness of this cell. Not the partial-year `coverage` field. Omitted until M7-4 computes coverage. */
+  completeness?: Completeness;
+  qualityFlags?: string[];
+  comparisonEligibility?: Eligibility;
+  rankingEligibility?: Eligibility;
 }
 
 export interface TrendBreak {
@@ -62,6 +100,8 @@ export interface MeasureMeta {
   sqlQuery: string;
   notes: string[];
   higherIs: string;
+  /** Measure registry entry. Existing display fields are unchanged. */
+  registry?: MeasureRegistry;
 }
 
 export interface CountyMeta {
@@ -76,10 +116,14 @@ export interface SourceFile {
   role: "input" | "reference" | "derivation";
   sha256: string;
   rows: number;
+  /** Source register id, when this file is in data/source-register.json. */
+  registerId?: string;
 }
 
 export interface Atlas {
   schemaVersion: 1;
+  /** Path of the committed source register, linked to `sources`. */
+  sourceRegister?: string;
   title: string;
   counties: CountyMeta[];
   aggregates: { slug: string; name: string }[];

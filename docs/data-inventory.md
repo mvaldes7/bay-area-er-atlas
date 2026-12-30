@@ -1,6 +1,6 @@
 # HCAI Bay Area ER project — data inventory
 
-Downloaded and inspected on 2026-11-27 (America/Los_Angeles). Row counts below are data rows (excluding the header). Official portals: [data.chhs.ca.gov](https://data.chhs.ca.gov) and [publish.data.ca.gov](https://publish.data.ca.gov).
+Downloaded and inspected on 2026-11-27 (America/Los_Angeles). The ED sex, expected payer, and disposition files are also recorded in `data/source-register.json` (M7-1). Row counts below are data rows (excluding the header). Official portals: [data.chhs.ca.gov](https://data.chhs.ca.gov) and [publish.data.ca.gov](https://publish.data.ca.gov).
 
 ## Core: ED characteristics by patient county of residence
 

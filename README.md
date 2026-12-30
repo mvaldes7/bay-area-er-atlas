@@ -8,7 +8,7 @@ In 2025, Solano residents made 424.6 ER treat-and-release visits per 1,000 peopl
 
 ## What is here
 
-- `data/raw/`: the public CSVs the pipeline reads. `data/geo/`: simplified Census county boundaries (public domain).
+- `data/raw/`: the public CSVs the pipeline reads. `data/geo/`: simplified Census county boundaries (public domain). `data/source-register.json`: source register for the ED sex, payer, and disposition files.
 - `scripts/pipeline/`: TypeScript pipeline that turns the CSVs into `public/data/atlas.json` and `public/data/counties.geojson`.
 - `src/`: Next.js app (static export) with the county map, filters, county detail view and data table.
 - `sql/`: SQL Server scripts to run the same analysis in SSMS. See `docs/sql-to-json.md`.

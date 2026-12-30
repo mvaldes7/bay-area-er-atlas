@@ -39,3 +39,16 @@ The site never talks to a database. SQL Server is the analysis layer on Mike's m
 - `03` Q3 groups payers with `fn_payer_group`; the atlas uses only the stable `Medi-Cal` label, like Q4.
 - SQL `decimal(10,1)` and the pipeline's `Math.round(x * 10) / 10` both round halves up for positive numbers.
 - `03` Q8 does not null out suppressed PQI rows that still print a rate; `04` A4 and the pipeline do.
+
+## Quality contract (M7-2)
+
+`schemaVersion` stays `1`. The new fields are optional additions, and no existing field changes meaning.
+
+- `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). Completeness is not filled in until coverage is computed in M7-4.
+- `qualityFlags`, `comparisonEligibility`, and `rankingEligibility` may be stored on a cell later. They are not set on published cells yet.
+- Each measure has a `registry` object with formula, numerator, denominator, geography, grain, valid years, population scope, source ids, source versions (SHA-256), suppression behavior, comparability, and quality flags.
+- `comparisonEligibility` and `rankingEligibility` are `undetermined`. No numeric coverage threshold is set, because Q-A1 and Q-A2 are still open.
+- `sourceRegister` points to `data/source-register.json`.
+- The pipeline runs the existing data invariants, the quality-contract checks, and the source-register checks before it writes `atlas.json` or `counties.geojson`. A failed check leaves the previous files unchanged.
+
+See `docs/atlas.schema.json` for the published contract.

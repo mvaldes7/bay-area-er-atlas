@@ -107,3 +107,13 @@ U.S. Census Bureau, public domain (see below).
 - `docs/data-inventory.md`: every downloaded file, its columns and row counts (Researcher's inventory).
 - `docs/research-brief.md`: Researcher's brief with the headline figures the tests check.
 - `docs/sql-to-json.md`: how the SQL Server queries map to the JSON.
+
+## Source register (M7-1)
+
+`data/source-register.json` is the machine-readable register for the ED sex, expected payer, and disposition files. It records publisher, original URLs, access and update dates, grain, definitions, category changes, suppression rules, revision status, lifecycle state, and checksums. The source version is the same SHA-256 recorded in `atlas.json` under `sources`. Each of those three `sources` entries links to the register with `registerId`, and `atlas.json` names the register in `sourceRegister`.
+
+Lifecycle states follow the expansion plan: Discovered, Downloaded, Profiled, Validated, Normalized, Integrated, Published, and Deprecated / superseded. These three files are Published because their pipeline output is available on the site.
+
+`previousVersions` is empty. If a revised release replaces a file, keep the previous checksum there.
+
+Fields that could not be sourced are listed under `unknown`, with the files that were checked. The register currently covers only these three files. Whether it should cover the rest of the inventory is still open (Q-S2).
