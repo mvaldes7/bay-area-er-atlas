@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   COVERAGE_POLICY,
+  decideAbsentCells,
+  usableCountyYearTotal,
   coverageTier,
   informationalTierCounts,
   buildCoverageReport,
@@ -246,12 +248,134 @@ describe("coverage tiers (M7-3)", () => {
 
   it("counts informational tiers for the published ED measures", () => {
     expect(informationalTierCounts(root)).toEqual([
-      { measure: "ama_rate", group: "county", cells: 162, complete: 69, incompleteComparable: 0, reportedCountsOnly: 93 },
-      { measure: "ama_rate", group: "regional", cells: 36, complete: 3, incompleteComparable: 6, reportedCountsOnly: 27 },
-      { measure: "medi_cal_share", group: "county", cells: 162, complete: 58, incompleteComparable: 80, reportedCountsOnly: 24 },
-      { measure: "medi_cal_share", group: "regional", cells: 36, complete: 2, incompleteComparable: 12, reportedCountsOnly: 22 },
-      { measure: "ed_rate", group: "county", cells: 144, complete: 138, incompleteComparable: 0, reportedCountsOnly: 6 },
-      { measure: "ed_rate", group: "regional", cells: 32, complete: 10, incompleteComparable: 6, reportedCountsOnly: 16 },
+      { measure: "ama_rate", group: "county", cells: 162, complete: 156, incompleteComparable: 0, reportedCountsOnly: 6 },
+      { measure: "ama_rate", group: "regional", cells: 36, complete: 33, incompleteComparable: 0, reportedCountsOnly: 3 },
+      { measure: "medi_cal_share", group: "county", cells: 162, complete: 162, incompleteComparable: 0, reportedCountsOnly: 0 },
+      { measure: "medi_cal_share", group: "regional", cells: 36, complete: 33, incompleteComparable: 3, reportedCountsOnly: 0 },
+      { measure: "ed_rate", group: "county", cells: 144, complete: 144, incompleteComparable: 0, reportedCountsOnly: 0 },
+      { measure: "ed_rate", group: "regional", cells: 32, complete: 30, incompleteComparable: 0, reportedCountsOnly: 2 },
     ]);
+  });
+});
+
+describe("coverage input validation (M7-3)", () => {
+  it.each([
+    ["negative numerator count", [-1, 10, 10, 10]],
+    ["negative denominator count", [10, 10, -1, 10]],
+    ["negative numerator expected", [0, -1, 10, 10]],
+    ["negative denominator expected", [10, 10, 0, -1]],
+    ["NaN numerator count", [NaN, 10, 10, 10]],
+    ["NaN denominator count", [10, 10, NaN, 10]],
+    ["NaN expected count", [0, NaN, 10, 10]],
+    ["infinite count", [Infinity, 10, 10, 10]],
+    ["fractional count", [9.5, 10, 10, 10]],
+    ["numerator count greater than expected", [11, 10, 10, 10]],
+    ["denominator count greater than expected", [10, 10, 11, 10]],
+  ] as const)("rejects %s", (_name, values) => {
+    expect(() => coverageTier(values[0], values[1], values[2], values[3])).toThrow();
+  });
+
+  it("accepts zero covered cells", () => {
+    expect(coverageTier(0, 10, 0, 10)).toBe("reported-counts-only");
+  });
+});
+
+describe("absent rows confirmed as zero (M7-3)", () => {
+  const present = [
+    row({ category: "Medi-Cal", encounters: "7" }),
+    row({ category: "Medicare", encounters: "3" }),
+  ];
+
+  it("confirms an exact match", () => {
+    expect(decideAbsentCells(present, 10)).toBe("confirmed-zero");
+    expect(usableCountyYearTotal(present)).toBe(10);
+  });
+
+  it.each([9, 11])("does not confirm a mismatch with total %s", (total) => {
+    expect(decideAbsentCells(present, total)).toBe("sum-mismatch");
+  });
+
+  it.each(["1", "2"])("does not confirm when suppression code %s is present", (code) => {
+    const rows = [...present, row({ category: "Other", encounters: "", annotationCode: code })];
+    expect(decideAbsentCells(rows, 10)).toBe("suppressed-or-blank");
+    expect(usableCountyYearTotal(rows)).toBeNull();
+  });
+
+  it("does not confirm when an unannotated blank is present", () => {
+    const rows = [...present, row({ category: "Other", encounters: "" })];
+    expect(decideAbsentCells(rows, 10)).toBe("suppressed-or-blank");
+    expect(usableCountyYearTotal(rows)).toBeNull();
+  });
+
+  it.each([null, NaN, -1])("does not confirm without a usable total (%s)", (total) => {
+    expect(decideAbsentCells(present, total)).toBe("no-usable-total");
+    expect(usableCountyYearTotal(undefined)).toBeNull();
+    expect(usableCountyYearTotal([])).toBeNull();
+  });
+
+  function copyData(): string {
+    const dir = mkdtempSync(join(tmpdir(), "coverage-zero-"));
+    mkdirSync(join(dir, "data", "raw"), { recursive: true });
+    mkdirSync(join(dir, "docs"));
+    for (const file of [
+      "data/source-register.json",
+      "data/raw/ed_sex_by_county.csv",
+      "data/raw/ed_expected_payer_by_county.csv",
+      "data/raw/ed_disposition_by_county.csv",
+      "docs/data-sources.md",
+    ]) {
+      cpSync(join(root, file), join(dir, file));
+    }
+    return dir;
+  }
+
+  function edit(dir: string, file: string, change: (lines: string[]) => string[]): void {
+    const path = join(dir, file);
+    const lines = readFileSync(path, "utf8").trimEnd().split(/\r?\n/);
+    writeFileSync(path, change(lines).join("\n") + "\n");
+  }
+
+  const complete = (dir: string, measure: string) =>
+    informationalTierCounts(dir).find((c) => c.measure === measure && c.group === "county")!.complete;
+
+  // Napa has an absent unknown-sex category in 2018. Its sex total is compared with disposition.
+  it("applies the sex total from disposition to the informational tiers", () => {
+    expect(complete(root, "ed_rate")).toBe(144);
+    const missing = copyData();
+    edit(missing, "data/raw/ed_disposition_by_county.csv", (lines) => lines.filter((l) => !l.startsWith("Napa,2018,")));
+    expect(complete(missing, "ed_rate")).toBe(143);
+
+    const mismatch = copyData();
+    edit(mismatch, "data/raw/ed_disposition_by_county.csv", (lines) => {
+      const i = lines.findIndex((l) => l.startsWith("Napa,2018,"));
+      const cells = lines[i].split(",");
+      cells[3] = String(Number(cells[3]) + 1);
+      lines[i] = cells.join(",");
+      return lines;
+    });
+    expect(complete(mismatch, "ed_rate")).toBe(143);
+  });
+
+  it("does not use a suppressed sex-file total for payer or disposition", () => {
+    const dir = copyData();
+    expect(complete(dir, "ama_rate")).toBe(156);
+    // Alameda 2013 has an absent disposition category.
+    edit(dir, "data/raw/ed_sex_by_county.csv", (lines) =>
+      lines.map((l) => (l.startsWith("Alameda,2013,Female,") ? "Alameda,2013,Female,,1,Cell suppressed for small numbers" : l)),
+    );
+    expect(complete(dir, "ama_rate")).toBe(155);
+  });
+
+  it.each([
+    ["sum evidence", "| Disposition vs sex, 2008–2025 | 58 California counties | 733/733 |", "| Disposition vs sex, 2008–2025 | 58 California counties | 732/733 |"],
+    ["payer near misses", "| Merced | 2009 |", "| Merced | 2010 |"],
+    ["informational tier counts", "| ama_rate | Bay Area counties | 162 | 156 |", "| ama_rate | Bay Area counties | 162 | 155 |"],
+  ])("fails the data check when the documented %s changes", (_name, from, to) => {
+    const dir = copyData();
+    const path = join(dir, "docs", "data-sources.md");
+    const doc = readFileSync(path, "utf8");
+    expect(doc).toContain(from);
+    writeFileSync(path, doc.replace(from, to));
+    expect(checkCoveragePolicy(dir).length).toBeGreaterThan(0);
   });
 });

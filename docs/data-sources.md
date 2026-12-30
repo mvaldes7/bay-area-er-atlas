@@ -164,33 +164,89 @@ Each expected cell is in exactly one class.
 
 The check stops if a row has an annotation code other than 1 or 2, an annotation code with a non-blank `Encounters` value, a non-integer `Encounters` value, a duplicate county-year-category row, or a blank county or category. None of those occur in the committed files.
 
-An absent cell is not a suppressed cell. Suppressed cells are present as rows. An absent cell is also not treated as zero.
+An absent cell is not a suppressed cell. Suppressed cells are present as rows. An absent cell is classified separately and counts as covered only under the rule below.
 
 ### Absent cells
 
-Nothing in the committed files, `docs/data-inventory.md`, `docs/data-sources.md`, or the source register says whether an absent row means zero encounters, a category that does not apply, or a row that was left out. **The meaning of an absent cell is unknown.**
+Mike's decision on absent rows, relayed by Product Lead on Dec 30, 2026:
 
-Conservative rule: an absent cell is not counted as reported, and it is not filled in as zero. For coverage, an absent cell stays in the expected count and is not counted as covered.
+> Count an absent category row as a covered zero only when that county-year's reported categories sum exactly to its total; otherwise count it as not covered, and document the evidence
+
+HCAI has not confirmed what missing rows mean. It could be zero encounters, a category that does not apply, or a row that was left out. The rule below is a coverage convention for this atlas, based on the sum evidence. It does not change any published encounter count.
+
+The rule is applied separately to each dataset and each county-year:
+
+1. If the dataset has any suppressed or unannotated blank cell for that county-year, none of its absent cells for that county-year can be confirmed as zero. They are not covered. Those suppressed and blank cells are themselves not covered.
+2. If the reference total below is unavailable, the absent cells are not covered. A reference total is unavailable when the reference file has no rows for that county-year, or when any of its rows for that county-year are suppressed or blank. There is no fallback to another file.
+3. Otherwise, add the dataset's reported `Encounters` for that county-year. If the sum equals the reference total exactly, every absent cell for that county-year counts as a covered zero for coverage purposes only. If the sums differ by any amount, those absent cells are not covered.
+
+None of the three files has an explicit total row. All three are annual HCAI files for the same patient counties and service years.
+
+| Dataset | Reference total | Why |
+|---|---|---|
+| Expected payer | The sex-file total for the same county and year: the sum of all sex-file `Encounters` | The pipeline already uses the sex file as the total encounter count, and that file has no suppressed cells. This only tests for an exact match. Payer totals are not changed to equal the sex-file total. |
+| Disposition | The sex-file total for the same county and year | Same reason. |
+| Sex | The disposition-file total for the same county and year: the sum of all disposition-file `Encounters` | Comparing the sex file with itself would always match. The disposition file is an independent breakdown and agreed with the sex file in every disposition county-year in the evidence below. The payer file has more differences from the sex file. |
+
+A match means the categories that are present already add up to the reference total. Because encounter counts are not negative, any absent category would then have to contain zero encounters for both totals to agree, if both files count the same encounters.
 
 In the Bay Area, the absent sex cells are the unknown-sex category: Napa in 2008, 2013, 2015, 2017, and 2018, and Marin in 2011 and 2012. The absent Bay Area payer cells are mostly `Disability`, `Title V`, and `Medicare Part A`. The absent Bay Area disposition cells are mostly `Disaster_Care_Site`.
+
+#### Sum evidence
+
+Each county-year in the ratio is one where that dataset has at least one absent category and has no suppressed or blank cells. The numerator is how many of those county-years have a reported sum exactly equal to the reference total. The denominator is all of those county-years, including any without a usable reference total. County-years with no absent category are not included. The last two columns count individual absent cells, including absent cells in county-years with suppressed or blank cells.
+
+The 9 Bay Area counties are part of the 58 California counties. The rows labeled "58 counties plus non-resident areas" also include `Invalid/Blank` and `Out of State/Homeless` in years when that area appears in the dataset. Those two areas are not part of the published aggregates.
+
+| Dataset and reference total | Area | County-years with exact match | Sum mismatch | No usable total | County-years with suppressed or blank cells | Absent cells counted as covered zero | Absent cells not covered |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Sex vs disposition, 2008–2025 | 58 California counties | 332/352 | 0 | 20 | 0 | 332 | 20 |
+| Sex vs disposition, 2008–2025 | 9 Bay Area counties | 7/7 | 0 | 0 | 0 | 7 | 0 |
+| Sex vs disposition, 2008–2025 | 58 counties plus non-resident areas | 332/352 | 0 | 20 | 0 | 332 | 20 |
+| Expected payer vs sex, 2008–2023 | 58 California counties | 796/799 | 3 | 0 | 0 | 2026 | 4 |
+| Expected payer vs sex, 2008–2023 | 9 Bay Area counties | 104/104 | 0 | 0 | 0 | 134 | 0 |
+| Expected payer vs sex, 2008–2023 | 58 counties plus non-resident areas | 808/812 | 4 | 0 | 0 | 2040 | 5 |
+| Expected payer vs sex, 2024–2025 | 58 California counties | 0/0 | 0 | 0 | 1 | 0 | 1 |
+| Expected payer vs sex, 2024–2025 | 9 Bay Area counties | 0/0 | 0 | 0 | 0 | 0 | 0 |
+| Expected payer vs sex, 2024–2025 | 58 counties plus non-resident areas | 0/0 | 0 | 0 | 1 | 0 | 1 |
+| Disposition vs sex, 2008–2025 | 58 California counties | 733/733 | 0 | 0 | 53 | 1784 | 153 |
+| Disposition vs sex, 2008–2025 | 9 Bay Area counties | 87/87 | 0 | 0 | 2 | 94 | 3 |
+| Disposition vs sex, 2008–2025 | 58 counties plus non-resident areas | 740/740 | 0 | 0 | 54 | 1795 | 154 |
+
+The race group file is not committed. It was checked as supporting evidence only, using the same year-specific category rule. Among county-years with an absent race category and no suppressed or blank cells, the race-group sum matched the sex-file total in 200/200 for the 58 California counties and 22/22 for the Bay Area. Another 52 California county-years had an absent race category and a suppressed cell. Those race counts are recorded here; `pnpm data:coverage --race /path/to/ed_racegroup_by_county.csv` recomputes them. `pnpm data:check` verifies the table above for the three committed files.
+
+Architect REV-079 reported disposition 740/740 and payer 808/812 statewide. Those figures include the non-resident areas. For the 58 California counties only, the counts are disposition 733/733 and payer 796/799.
+
+#### Payer near misses
+
+These are the payer county-years with absent categories whose reported sum did not match. Difference is the sex-file total minus the payer sum. The absent payer cells in these county-years are not covered.
+
+| Patient county | Year | Payer sum | Sex-file total | Difference |
+|---|---:|---:|---:|---:|
+| Merced | 2009 | 86,662 | 86,663 | 1 |
+| Out of State/Homeless | 2009 | 229,344 | 229,346 | 2 |
+| San Diego | 2009 | 643,089 | 643,091 | 2 |
+| San Joaquin | 2009 | 202,983 | 202,985 | 2 |
+
+HCAI has not confirmed what missing rows mean. The matching sums are consistent with absent rows being zero, but they are not a statement from HCAI.
 
 ### Pre-2024 payer categories
 
 From 2008 through 2023 the payer file uses detailed labels. In 2024 and 2025 it uses six labels: Medi-Cal, Medicare, Private Health Insurance, Self-Pay or Uninsured, Other Government, and All Other Payers. Only `Medi-Cal` appears in both periods.
 
-An absent payer category in 2008–2023 is an absent cell under the definition above. Its meaning is **unknown**. It is not interpreted as zero, as not applicable, or as suppressed.
+An absent payer category in 2008–2023 is an absent cell under the definition above. HCAI has not confirmed what it means. It is not mapped to another category and is not classified as suppressed. For coverage, it follows the same sum rule as any other absent cell.
 
 No official HCAI mapping from the pre-2024 labels to the 2024–2025 categories is in the repo (source register field `officialPayerCrosswalk`). This policy does not map an absent pre-2024 label onto a 2024 category, and it does not treat the six later categories as the expected set for earlier years. Each year uses the labels that appear in that year.
 
-The same unknown interpretation applies to the one absent payer cell in 2024: Alpine County, `Other Government`. That cell is outside the Bay Area.
+The one absent payer cell in 2024 is Alpine County, `Other Government`, outside the Bay Area. That county-year has suppressed payer cells, so this absent cell is not covered.
 
 How pre-2024 `Invalid/Blank` payers should be represented is part of Q-C2, which is not decided here.
 
 ### Counts
 
-Reproduce these tables with `pnpm data:coverage`. Add `--json` for machine-readable output. `pnpm data:check` runs the same count and fails if the tables below do not match the committed files.
+Reproduce these tables with `pnpm data:coverage`. Add `--json` for machine-readable output. `pnpm data:check` runs the same count and fails if the tables below, the sum evidence, the payer near misses, or the informational tier counts do not match the committed files.
 
-Expected = reported + suppressed + unannotated blank + absent. There are no unannotated blank cells in the committed files.
+Expected = reported + suppressed + unannotated blank + absent. The absent column counts every absent row, including those that count as covered zeros under the coverage rule. There are no unannotated blank cells in the committed files.
 
 #### Bay Area counties
 
@@ -330,16 +386,15 @@ Expected = reported + suppressed + unannotated blank + absent. There are no unan
 
 ### Unknown
 
-- Why a category row is absent for a county.
 - The numeric ED suppression threshold. The register lists `suppressionThreshold` as unknown.
 - The official mapping from pre-2024 payer labels to the 2024–2025 categories.
-- Whether an absent row means zero encounters, a category that does not apply, or a row that was left out. Until that is known, absent cells count as not covered.
+- HCAI has not confirmed what missing rows mean: zero encounters, a category that does not apply, or a row that was left out.
 
 ### Coverage and tiers
 
-Coverage is measured by cells, not by encounters. The encounter count inside a suppressed cell is unknown, and the encounter count behind an absent row is unknown, so an encounter-based coverage ratio cannot be computed from the public files. A cell-based ratio can.
+Coverage is measured by cells, not by encounters. The encounter count inside a suppressed cell is unknown, and so is the encounter count behind an absent row that has not been confirmed as zero, so an encounter-based coverage ratio cannot be computed from the public files. A cell-based ratio can.
 
-A covered cell is a **reported** cell. Suppressed cells, unannotated blank cells, and absent cells are expected but not covered.
+A covered cell is a **reported** cell or an absent cell confirmed as zero by the sum rule above. All other cells are expected but not covered.
 
 **Numerator and denominator**
 
@@ -350,12 +405,12 @@ A covered cell is a **reported** cell. Suppressed cells, unannotated blank cells
 
 For a county, the area is that county. For the Bay Area, the area is the 9 Bay Area counties. For California, the area is the 58 California counties.
 
-Numerator coverage = reported numerator cells / expected numerator cells.
-Denominator coverage = reported denominator cells / expected denominator cells.
+Numerator coverage = covered numerator cells / expected numerator cells.
+Denominator coverage = covered denominator cells / expected denominator cells.
 
 Coverage is computed separately for the numerator and the denominator. The lower of the two decides the tier.
 
-The comparison uses the unrounded ratio. 95.0% or higher qualifies, including exactly 95%. The check is `reported * 100 >= expected * 95`, so no rounded percentage is compared.
+The comparison uses the unrounded ratio. 95.0% or higher qualifies, including exactly 95%. The check is `covered * 100 >= expected * 95`, so no rounded percentage is compared. Counts must be non-negative integers, and covered cells cannot exceed expected cells.
 
 | Tier | Rule | Comparison and ranking | Display |
 |---|---|---|---|
@@ -368,8 +423,8 @@ The comparison uses the unrounded ratio. 95.0% or higher qualifies, including ex
 - Reported: covered.
 - Suppressed: expected, not covered.
 - Unannotated blank: expected, not covered. The committed files have none.
-- Absent: expected, not covered. The meaning of an absent row is unknown, so this is the conservative choice.
-- Absent pre-2024 payer categories: the same as any other absent cell. They stay in the expected denominator and are not counted as covered. They are not mapped to a 2024 category.
+- Absent: covered as zero only when the county-year's reported sum equals its reference total exactly and the county-year has no suppressed or blank cells. Otherwise expected and not covered.
+- Absent pre-2024 payer categories: the same sum rule against the sex-file total. They are not mapped to a 2024 category.
 
 ### Informational tier counts
 
@@ -377,14 +432,11 @@ These counts apply the tiers above to the current published values. They are inf
 
 | Measure | Group | Cells | Complete | Incomplete, comparable | Reported counts only |
 |---|---|---:|---:|---:|---:|
-| ama_rate | Bay Area counties | 162 | 69 | 0 | 93 |
-| ama_rate | Bay Area and California | 36 | 3 | 6 | 27 |
-| medi_cal_share | Bay Area counties | 162 | 58 | 80 | 24 |
-| medi_cal_share | Bay Area and California | 36 | 2 | 12 | 22 |
-| ed_rate | Bay Area counties | 144 | 138 | 0 | 6 |
-| ed_rate | Bay Area and California | 32 | 10 | 6 | 16 |
+| ama_rate | Bay Area counties | 162 | 156 | 0 | 6 |
+| ama_rate | Bay Area and California | 36 | 33 | 0 | 3 |
+| medi_cal_share | Bay Area counties | 162 | 162 | 0 | 0 |
+| medi_cal_share | Bay Area and California | 36 | 33 | 3 | 0 |
+| ed_rate | Bay Area counties | 144 | 144 | 0 | 0 |
+| ed_rate | Bay Area and California | 32 | 30 | 0 | 2 |
 
 "Bay Area and California" means the two published regional aggregates. County rows are the 9 Bay Area counties. `ed_rate` starts in 2010.
-
-Many AMA county values fall in "reported counts only" because one absent disposition category out of 17 is 16/17, about 94.1%, which is below 95%. That follows from counting absent cells as not covered.
-

@@ -2,7 +2,7 @@
  * M7-3 coverage policy support: classify ED source cells and count expected cells.
  *
  * This module only reads the three ED county files. It does not change published
- * atlas.json. The coverage threshold is not set here; see COVERAGE_POLICY.
+ * atlas.json. Mike's recorded decisions are in COVERAGE_POLICY.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -61,8 +61,18 @@ export function coverageTier(
   denominatorReported: number,
   denominatorExpected: number,
 ): CoverageTier {
-  if (numeratorExpected <= 0 || denominatorExpected <= 0) {
-    throw new Error("coverage needs at least one expected cell in the numerator and the denominator");
+  for (const [name, covered, expected] of [
+    ["numerator", numeratorReported, numeratorExpected],
+    ["denominator", denominatorReported, denominatorExpected],
+  ] as const) {
+    if (!Number.isSafeInteger(covered) || !Number.isSafeInteger(expected)) {
+      throw new Error(`${name} coverage counts must be finite non-negative integers`);
+    }
+    if (covered < 0 || expected < 0) throw new Error(`${name} coverage counts cannot be negative`);
+    if (expected === 0) {
+      throw new Error("coverage needs at least one expected cell in the numerator and the denominator");
+    }
+    if (covered > expected) throw new Error(`${name} covered cells cannot be greater than expected cells`);
   }
   if (numeratorReported === numeratorExpected && denominatorReported === denominatorExpected) return "complete";
   const meets = (reported: number, expected: number) => reported * 100 >= expected * 95;
@@ -393,6 +403,40 @@ export function checkCoveragePolicy(root: string): string[] {
   };
   compare("Bay Area", tableRows(bay), expectedBay);
   compare("California", tableRows(ca), expectedCa);
+  const extra: [string, string, () => string[], string][] = [
+    ["sum evidence", "#### Sum evidence", () => absentEvidenceRows(root), "#### Payer near misses"],
+    ["payer near misses", "#### Payer near misses", () => payerMismatchRows(root), "### Pre-2024 payer categories"],
+    ["informational tiers", "### Informational tier counts", () => tierTableRows(informationalTierCounts(root)), ""] ,
+  ];
+  for (const [label, start, compute, end] of extra) {
+    const a = doc.indexOf(start + "\n");
+    if (a < 0) {
+      problems.push(`${COVERAGE_DOC_PATH}: ${label} section is missing`);
+      continue;
+    }
+    const b = end ? doc.indexOf(end + "\n", a + start.length) : doc.length;
+    if (b < 0) {
+      problems.push(`${COVERAGE_DOC_PATH}: ${label} section has no end`);
+      continue;
+    }
+    const documented = doc
+      .slice(a + start.length, b)
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.startsWith("|") && !/^\|[-:| ]+\|$/.test(line))
+      .slice(1);
+    let computed: string[];
+    try {
+      computed = compute();
+    } catch (error) {
+      problems.push(`${label} count failed: ${(error as Error).message}`);
+      continue;
+    }
+    compare(label, documented, computed);
+  }
+  if (!doc.includes("Count an absent category row as a covered zero only when that county-year's reported categories sum exactly to its total; otherwise count it as not covered, and document the evidence")) {
+    problems.push(`${COVERAGE_DOC_PATH}: Mike's absent-row decision is not recorded verbatim`);
+  }
   if (!doc.includes("Q-A1: allow comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label")) {
     problems.push(`${COVERAGE_DOC_PATH}: Mike's Q-A1 decision is not recorded verbatim`);
   }
@@ -413,6 +457,7 @@ export interface TierCount {
 
 interface LoadedDataset {
   status: Map<string, Exclude<CellClass, "absent">>;
+  byCountyYear: Map<string, EdSourceRow[]>;
   categories: Map<number, string[]>;
   areas: string[];
 }
@@ -427,18 +472,27 @@ function loadDataset(root: string, path: string, categoryColumn: string): Loaded
   }
   return {
     status,
+    byCountyYear: groupCountyYears(rows),
     categories: new Map(expectedCategoriesByYear(rows).map((e) => [e.year, e.categories])),
     areas: [...new Set(rows.map((r) => r.area))],
   };
 }
 
-function reportedCount(ds: LoadedDataset, areas: string[], year: number, categories: string[]): { reported: number; expected: number } {
+function reportedCount(
+  ds: LoadedDataset,
+  areas: string[],
+  year: number,
+  categories: string[],
+  confirmed?: Map<string, boolean>,
+): { reported: number; expected: number } {
   let reported = 0;
   let expected = 0;
   for (const area of areas) {
     for (const category of categories) {
       expected++;
-      if (ds.status.get(`${area}|\u0000${year}|\u0000${category}`) === "reported") reported++;
+      const status = ds.status.get(`${area}|\u0000${year}|\u0000${category}`);
+      if (status === "reported") reported++;
+      else if (status === undefined && confirmed?.get(countyYearKey(area, year))) reported++;
     }
   }
   return { reported, expected };
@@ -453,6 +507,9 @@ export function informationalTierCounts(root: string): TierCount[] {
   const sex = loadDataset(root, RAW_FILES.edSex, "Gender");
   const payer = loadDataset(root, RAW_FILES.edPayer, "Expected Payer");
   const disposition = loadDataset(root, RAW_FILES.edDisposition, "Disposition");
+  const confirmedSex = confirmedCountyYears(sex, disposition);
+  const confirmedPayer = confirmedCountyYears(payer, sex);
+  const confirmedDisposition = confirmedCountyYears(disposition, sex);
   const bay = BAY_AREA_COUNTIES.map((c) => c.name);
   const california = disposition.areas.filter((a) => !NON_RESIDENT_ED_COUNTIES.has(a)).sort();
 
@@ -469,6 +526,7 @@ export function informationalTierCounts(root: string): TierCount[] {
     denominator: (year: number) => string[];
     years: number[];
     populationDenominator: boolean;
+    confirmed: Map<string, boolean>;
   }[] = [
     {
       measure: "ama_rate",
@@ -477,6 +535,7 @@ export function informationalTierCounts(root: string): TierCount[] {
       denominator: (year) => disposition.categories.get(year) ?? [],
       years: [...disposition.categories.keys()].sort((a, b) => a - b),
       populationDenominator: false,
+      confirmed: confirmedDisposition,
     },
     {
       measure: "medi_cal_share",
@@ -485,6 +544,7 @@ export function informationalTierCounts(root: string): TierCount[] {
       denominator: (year) => payer.categories.get(year) ?? [],
       years: [...payer.categories.keys()].sort((a, b) => a - b),
       populationDenominator: false,
+      confirmed: confirmedPayer,
     },
     {
       measure: "ed_rate",
@@ -493,6 +553,7 @@ export function informationalTierCounts(root: string): TierCount[] {
       denominator: (year) => sex.categories.get(year) ?? [],
       years: [...sex.categories.keys()].filter((y) => y >= 2010).sort((a, b) => a - b),
       populationDenominator: true,
+      confirmed: confirmedSex,
     },
   ];
 
@@ -509,10 +570,10 @@ export function informationalTierCounts(root: string): TierCount[] {
       };
       for (const target of targets.filter((t) => t.group === group)) {
         for (const year of spec.years) {
-          const num = reportedCount(spec.ds, target.areas, year, spec.numerator(year));
+          const num = reportedCount(spec.ds, target.areas, year, spec.numerator(year), spec.confirmed);
           const den = spec.populationDenominator
             ? { reported: target.areas.length, expected: target.areas.length }
-            : reportedCount(spec.ds, target.areas, year, spec.denominator(year));
+            : reportedCount(spec.ds, target.areas, year, spec.denominator(year), spec.confirmed);
           const tier = coverageTier(num.reported, num.expected, den.reported, den.expected);
           counts.cells++;
           if (tier === "complete") counts.complete++;
@@ -524,4 +585,209 @@ export function informationalTierCounts(root: string): TierCount[] {
     }
   }
   return out;
+}
+
+function countyYearKey(area: string, year: number): string {
+  return `${area}|\u0000${year}`;
+}
+
+function groupCountyYears(rows: EdSourceRow[]): Map<string, EdSourceRow[]> {
+  const map = new Map<string, EdSourceRow[]>();
+  for (const row of rows) {
+    const key = countyYearKey(row.area, row.year);
+    const list = map.get(key);
+    if (list) list.push(row);
+    else map.set(key, [row]);
+  }
+  return map;
+}
+
+/** Sum of reported Encounters, or null if there are no rows or any row is suppressed or blank. */
+export function usableCountyYearTotal(rows: EdSourceRow[] | undefined): number | null {
+  if (!rows || rows.length === 0) return null;
+  let sum = 0;
+  for (const row of rows) {
+    if (classifyPresentRow(row).status !== "reported") return null;
+    sum += Number(row.encounters.trim());
+  }
+  return Number.isSafeInteger(sum) && sum >= 0 ? sum : null;
+}
+
+export type AbsentDecision =
+  | "confirmed-zero"
+  | "suppressed-or-blank"
+  | "no-usable-total"
+  | "sum-mismatch";
+
+/** Mike's rule for absent category rows in one county-year. */
+export function decideAbsentCells(rows: EdSourceRow[] | undefined, total: number | null): AbsentDecision {
+  const present = rows ?? [];
+  let sum = 0;
+  for (const row of present) {
+    if (classifyPresentRow(row).status !== "reported") return "suppressed-or-blank";
+    sum += Number(row.encounters.trim());
+  }
+  if (total === null || !Number.isSafeInteger(total) || total < 0) return "no-usable-total";
+  return sum === total ? "confirmed-zero" : "sum-mismatch";
+}
+
+function confirmedCountyYears(ds: LoadedDataset, reference: LoadedDataset): Map<string, boolean> {
+  const out = new Map<string, boolean>();
+  for (const [key, rows] of ds.byCountyYear) {
+    const total = usableCountyYearTotal(reference.byCountyYear.get(key));
+    out.set(key, decideAbsentCells(rows, total) === "confirmed-zero");
+  }
+  return out;
+}
+
+interface SumEvidence {
+  label: string;
+  scope: string;
+  countyYears: number;
+  matched: number;
+  mismatched: number;
+  noTotal: number;
+  suppressedOrBlank: number;
+  absentMatched: number;
+  absentNotCovered: number;
+}
+
+function loadAll(root: string) {
+  return {
+    sex: loadDataset(root, RAW_FILES.edSex, "Gender"),
+    payer: loadDataset(root, RAW_FILES.edPayer, "Expected Payer"),
+    disposition: loadDataset(root, RAW_FILES.edDisposition, "Disposition"),
+  };
+}
+
+function evidenceFor(
+  label: string,
+  scope: string,
+  ds: LoadedDataset,
+  reference: LoadedDataset,
+  areas: string[],
+  from: number,
+  to: number,
+  skipEmptyNonResident = false,
+): SumEvidence {
+  const e: SumEvidence = {
+    label, scope, countyYears: 0, matched: 0, mismatched: 0, noTotal: 0, suppressedOrBlank: 0,
+    absentMatched: 0, absentNotCovered: 0,
+  };
+  for (const [year, categories] of ds.categories) {
+    if (year < from || year > to) continue;
+    for (const area of areas) {
+      const key = countyYearKey(area, year);
+      const rows = ds.byCountyYear.get(key) ?? [];
+      const have = new Set(rows.map((r) => r.category));
+      const absent = categories.filter((c) => !have.has(c)).length;
+      if (absent === 0) continue;
+      // The comparison scope adds only non-resident areas that appear in that year.
+      if (skipEmptyNonResident && rows.length === 0 && NON_RESIDENT_ED_COUNTIES.has(area)) continue;
+      const decision = decideAbsentCells(rows, usableCountyYearTotal(reference.byCountyYear.get(key)));
+      if (decision === "suppressed-or-blank") {
+        e.suppressedOrBlank++;
+        e.absentNotCovered += absent;
+        continue;
+      }
+      e.countyYears++;
+      if (decision === "confirmed-zero") {
+        e.matched++;
+        e.absentMatched += absent;
+      } else {
+        if (decision === "sum-mismatch") e.mismatched++;
+        else e.noTotal++;
+        e.absentNotCovered += absent;
+      }
+    }
+  }
+  return e;
+}
+
+function evidenceScopes(sex: LoadedDataset, includeNonResident = false): { name: string; areas: string[]; extra?: boolean }[] {
+  const california = sex.areas.filter((a) => !NON_RESIDENT_ED_COUNTIES.has(a)).sort();
+  const scopes = [
+    { name: "58 California counties", areas: california },
+    { name: "9 Bay Area counties", areas: BAY_AREA_COUNTIES.map((c) => c.name) },
+  ];
+  if (includeNonResident) {
+    scopes.push({ name: "58 counties plus non-resident areas", areas: [...sex.areas].sort(), extra: true });
+  }
+  return scopes;
+}
+
+function evidenceTable(rows: SumEvidence[]): string[] {
+  return rows.map(
+    (e) =>
+      `| ${e.label} | ${e.scope} | ${e.matched}/${e.countyYears} | ${e.mismatched} | ${e.noTotal} | ${e.suppressedOrBlank} | ${e.absentMatched} | ${e.absentNotCovered} |`,
+  );
+}
+
+export const EVIDENCE_HEADER =
+  "| Dataset and reference total | Area | County-years with exact match | Sum mismatch | No usable total | County-years with suppressed or blank cells | Absent cells counted as covered zero | Absent cells not covered |";
+
+export function absentEvidenceRows(root: string): string[] {
+  const { sex, payer, disposition } = loadAll(root);
+  const rows: SumEvidence[] = [];
+  const specs: [string, LoadedDataset, LoadedDataset, number, number][] = [
+    ["Sex vs disposition, 2008–2025", sex, disposition, 2008, 2025],
+    ["Expected payer vs sex, 2008–2023", payer, sex, 2008, 2023],
+    ["Expected payer vs sex, 2024–2025", payer, sex, 2024, 2025],
+    ["Disposition vs sex, 2008–2025", disposition, sex, 2008, 2025],
+  ];
+  for (const [label, ds, ref, from, to] of specs) {
+    for (const scope of evidenceScopes(sex, true)) {
+      rows.push(evidenceFor(label, scope.name, ds, ref, scope.areas, from, to, scope.extra));
+    }
+  }
+  return evidenceTable(rows);
+}
+
+/** Supporting evidence from the race group file, which is not committed. */
+export function raceEvidenceRows(root: string, path: string): string[] {
+  const { sex } = loadAll(root);
+  const rows = readEdSourceRows(readFileSync(path, "utf8"), "Race Group");
+  classifyAll(rows);
+  const status = new Map<string, Exclude<CellClass, "absent">>();
+  for (const row of rows) {
+    status.set(`${row.area}|\u0000${row.year}|\u0000${row.category}`, classifyPresentRow(row).status);
+  }
+  const race: LoadedDataset = {
+    status,
+    byCountyYear: groupCountyYears(rows),
+    categories: new Map(expectedCategoriesByYear(rows).map((e) => [e.year, e.categories])),
+    areas: [...new Set(rows.map((r) => r.area))],
+  };
+  return evidenceTable(
+    evidenceScopes(sex, true).map((scope) =>
+      evidenceFor("Race group vs sex, 2008–2025", scope.name, race, sex, scope.areas, 2008, 2025, scope.extra),
+    ),
+  );
+}
+
+/** Payer county-years with absent cells whose reported sum differs from the sex-file total. */
+export function payerMismatchRows(root: string): string[] {
+  const { sex, payer } = loadAll(root);
+  const out: string[] = [];
+  for (const year of [...payer.categories.keys()].sort((a, b) => a - b)) {
+    for (const area of [...sex.areas].sort()) {
+      const key = countyYearKey(area, year);
+      const rows = payer.byCountyYear.get(key) ?? [];
+      const have = new Set(rows.map((r) => r.category));
+      if ((payer.categories.get(year) ?? []).every((c) => have.has(c))) continue;
+      const total = usableCountyYearTotal(sex.byCountyYear.get(key));
+      if (decideAbsentCells(rows, total) !== "sum-mismatch" || total === null) continue;
+      const sum = usableCountyYearTotal(rows) ?? 0;
+      const fmt = (n: number) => n.toLocaleString("en-US");
+      out.push(`| ${area} | ${year} | ${fmt(sum)} | ${fmt(total)} | ${fmt(total - sum)} |`);
+    }
+  }
+  return out;
+}
+
+export function tierTableRows(counts: TierCount[]): string[] {
+  return counts.map(
+    (c) =>
+      `| ${c.measure} | ${c.group === "county" ? "Bay Area counties" : "Bay Area and California"} | ${c.cells} | ${c.complete} | ${c.incompleteComparable} | ${c.reportedCountsOnly} |`,
+  );
 }
