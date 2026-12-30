@@ -35,7 +35,7 @@ async function renderIntro(missing: Array<"solano" | "san-francisco"> = []) {
 }
 
 const rest =
-  " These counts only include visits where the patient went home without being admitted. This atlas shows how ER use differs across Bay Area counties. Public data can show the gaps, but it can't explain them by itself.";
+  " These counts leave out visits where the patient was admitted to that same hospital. This atlas shows how ER use differs across Bay Area counties. Public data can show the gaps, but it can't explain them by itself.";
 
 describe("homepage intro", () => {
   it("compares Solano and San Francisco using atlas data", async () => {

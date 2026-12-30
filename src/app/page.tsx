@@ -42,7 +42,7 @@ export default function Home() {
           ) : (
             <>. A ratio comparing the two is not available. </>
           )}
-          These counts only include visits where the patient went home without being admitted. This atlas shows how
+          These counts leave out visits where the patient was admitted to that same hospital. This atlas shows how
           ER use differs across Bay Area counties. Public data can show the gaps, but it can&apos;t explain them by
           itself.
         </p>
