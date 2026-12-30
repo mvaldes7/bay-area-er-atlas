@@ -36,14 +36,41 @@ export const COVERAGE_DATASETS: CoverageDataset[] = [
 ];
 
 /**
- * Q-A1 and Q-A2 are Mike's decisions and are still open.
- * Do not put a number in minimumCoverage or choose a display behavior here.
+ * Mike's decisions on Q-A1 and Q-A2, relayed by Product Lead on Dec 30, 2026:
+ * "Q-A1: allow comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label"
+ * "Q-A2: show the reported counts with a clear incomplete label; no estimates"
+ *
+ * Recording the decision does not change published output. Applying it is M7-4 and M7-6.
  */
 export const COVERAGE_POLICY = {
-  minimumCoverage: null,
-  inadequateCoverageDisplay: null,
-  status: "pending Mike's decision Q-A1/Q-A2",
+  minimumCoverage: 0.95,
+  inadequateCoverageDisplay: "reported counts with a clear incomplete label; no estimates",
+  status: "decided by Mike, relayed by Product Lead on Dec 30, 2026",
 } as const;
+
+export type CoverageTier = "complete" | "incomplete-comparable" | "reported-counts-only";
+
+/**
+ * Classify one published value from unrounded cell counts.
+ * The lower of numerator coverage and denominator coverage decides the tier.
+ * 95% exactly qualifies: reported * 100 >= expected * 95, with no rounding.
+ */
+export function coverageTier(
+  numeratorReported: number,
+  numeratorExpected: number,
+  denominatorReported: number,
+  denominatorExpected: number,
+): CoverageTier {
+  if (numeratorExpected <= 0 || denominatorExpected <= 0) {
+    throw new Error("coverage needs at least one expected cell in the numerator and the denominator");
+  }
+  if (numeratorReported === numeratorExpected && denominatorReported === denominatorExpected) return "complete";
+  const meets = (reported: number, expected: number) => reported * 100 >= expected * 95;
+  if (meets(numeratorReported, numeratorExpected) && meets(denominatorReported, denominatorExpected)) {
+    return "incomplete-comparable";
+  }
+  return "reported-counts-only";
+}
 
 export interface EdSourceRow {
   area: string;
@@ -325,14 +352,14 @@ function tableRows(section: string): string[] {
     .filter((line) => line.startsWith("|") && !line.startsWith("| Dataset") && !/^\|[-:| ]+\|$/.test(line));
 }
 
-/** Check the coverage policy placeholder and the documented count tables. */
+/** Check the recorded coverage decision and the documented count tables. */
 export function checkCoveragePolicy(root: string): string[] {
   const problems: string[] = [];
-  if (COVERAGE_POLICY.minimumCoverage !== null || COVERAGE_POLICY.inadequateCoverageDisplay !== null) {
-    problems.push("coverage threshold or display behavior is set before Mike's decision on Q-A1 and Q-A2");
+  if (COVERAGE_POLICY.minimumCoverage !== 0.95) {
+    problems.push("coverage threshold must be 0.95, Mike's decision on Q-A1");
   }
-  if (COVERAGE_POLICY.status !== "pending Mike's decision Q-A1/Q-A2") {
-    problems.push("coverage policy status must stay pending Mike's decision Q-A1/Q-A2 until that decision is recorded");
+  if (COVERAGE_POLICY.status !== "decided by Mike, relayed by Product Lead on Dec 30, 2026") {
+    problems.push("coverage policy status must record Mike's decision on Q-A1 and Q-A2");
   }
 
   let report: CoverageReport;
@@ -366,8 +393,135 @@ export function checkCoveragePolicy(root: string): string[] {
   };
   compare("Bay Area", tableRows(bay), expectedBay);
   compare("California", tableRows(ca), expectedCa);
-  if (!doc.includes("pending Mike's decision Q-A1/Q-A2")) {
-    problems.push(`${COVERAGE_DOC_PATH}: coverage policy does not say the threshold is pending Mike's decision Q-A1/Q-A2`);
+  if (!doc.includes("Q-A1: allow comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label")) {
+    problems.push(`${COVERAGE_DOC_PATH}: Mike's Q-A1 decision is not recorded verbatim`);
+  }
+  if (!doc.includes("Q-A2: show the reported counts with a clear incomplete label; no estimates")) {
+    problems.push(`${COVERAGE_DOC_PATH}: Mike's Q-A2 decision is not recorded verbatim`);
   }
   return problems;
+}
+
+export interface TierCount {
+  measure: string;
+  group: "county" | "regional";
+  cells: number;
+  complete: number;
+  incompleteComparable: number;
+  reportedCountsOnly: number;
+}
+
+interface LoadedDataset {
+  status: Map<string, Exclude<CellClass, "absent">>;
+  categories: Map<number, string[]>;
+  areas: string[];
+}
+
+function loadDataset(root: string, path: string, categoryColumn: string): LoadedDataset {
+  const rows = readEdSourceRows(readFileSync(join(root, path), "utf8"), categoryColumn);
+  const status = new Map<string, Exclude<CellClass, "absent">>();
+  for (const row of rows) {
+    const key = `${row.area}|\u0000${row.year}|\u0000${row.category}`;
+    if (status.has(key)) throw new Error(`duplicate row for ${row.area} ${row.year} ${row.category}`);
+    status.set(key, classifyPresentRow(row).status);
+  }
+  return {
+    status,
+    categories: new Map(expectedCategoriesByYear(rows).map((e) => [e.year, e.categories])),
+    areas: [...new Set(rows.map((r) => r.area))],
+  };
+}
+
+function reportedCount(ds: LoadedDataset, areas: string[], year: number, categories: string[]): { reported: number; expected: number } {
+  let reported = 0;
+  let expected = 0;
+  for (const area of areas) {
+    for (const category of categories) {
+      expected++;
+      if (ds.status.get(`${area}|\u0000${year}|\u0000${category}`) === "reported") reported++;
+    }
+  }
+  return { reported, expected };
+}
+
+/**
+ * Informational tier counts for published ED values. Does not write atlas.json.
+ * ed_rate uses sex-file cells for the numerator. Its denominator is population;
+ * every published ed_rate cell has a population, so denominator coverage is treated as 100%.
+ */
+export function informationalTierCounts(root: string): TierCount[] {
+  const sex = loadDataset(root, RAW_FILES.edSex, "Gender");
+  const payer = loadDataset(root, RAW_FILES.edPayer, "Expected Payer");
+  const disposition = loadDataset(root, RAW_FILES.edDisposition, "Disposition");
+  const bay = BAY_AREA_COUNTIES.map((c) => c.name);
+  const california = disposition.areas.filter((a) => !NON_RESIDENT_ED_COUNTIES.has(a)).sort();
+
+  const targets: { slug: string; areas: string[]; group: "county" | "regional" }[] = [
+    ...BAY_AREA_COUNTIES.map((c) => ({ slug: c.slug, areas: [c.name], group: "county" as const })),
+    { slug: "bay-area", areas: bay, group: "regional" },
+    { slug: "california", areas: california, group: "regional" },
+  ];
+
+  const specs: {
+    measure: string;
+    ds: LoadedDataset;
+    numerator: (year: number) => string[];
+    denominator: (year: number) => string[];
+    years: number[];
+    populationDenominator: boolean;
+  }[] = [
+    {
+      measure: "ama_rate",
+      ds: disposition,
+      numerator: () => ["Left Against Medical Advice"],
+      denominator: (year) => disposition.categories.get(year) ?? [],
+      years: [...disposition.categories.keys()].sort((a, b) => a - b),
+      populationDenominator: false,
+    },
+    {
+      measure: "medi_cal_share",
+      ds: payer,
+      numerator: () => ["Medi-Cal"],
+      denominator: (year) => payer.categories.get(year) ?? [],
+      years: [...payer.categories.keys()].sort((a, b) => a - b),
+      populationDenominator: false,
+    },
+    {
+      measure: "ed_rate",
+      ds: sex,
+      numerator: (year) => sex.categories.get(year) ?? [],
+      denominator: (year) => sex.categories.get(year) ?? [],
+      years: [...sex.categories.keys()].filter((y) => y >= 2010).sort((a, b) => a - b),
+      populationDenominator: true,
+    },
+  ];
+
+  const out: TierCount[] = [];
+  for (const spec of specs) {
+    for (const group of ["county", "regional"] as const) {
+      const counts: TierCount = {
+        measure: spec.measure,
+        group,
+        cells: 0,
+        complete: 0,
+        incompleteComparable: 0,
+        reportedCountsOnly: 0,
+      };
+      for (const target of targets.filter((t) => t.group === group)) {
+        for (const year of spec.years) {
+          const num = reportedCount(spec.ds, target.areas, year, spec.numerator(year));
+          const den = spec.populationDenominator
+            ? { reported: target.areas.length, expected: target.areas.length }
+            : reportedCount(spec.ds, target.areas, year, spec.denominator(year));
+          const tier = coverageTier(num.reported, num.expected, den.reported, den.expected);
+          counts.cells++;
+          if (tier === "complete") counts.complete++;
+          else if (tier === "incomplete-comparable") counts.incompleteComparable++;
+          else counts.reportedCountsOnly++;
+        }
+      }
+      out.push(counts);
+    }
+  }
+  return out;
 }

@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   COVERAGE_POLICY,
+  coverageTier,
+  informationalTierCounts,
   buildCoverageReport,
   checkCoveragePolicy,
   classifyPresentRow,
@@ -100,13 +102,13 @@ describe("expected categories and source rows (M7-3)", () => {
 describe("coverage counts on the committed files (M7-3)", () => {
   const report = buildCoverageReport(root);
 
-  it("keeps the threshold pending Mike's decision", () => {
+  it("records Mike's 95% decision without changing published eligibility", () => {
     expect(COVERAGE_POLICY).toEqual({
-      minimumCoverage: null,
-      inadequateCoverageDisplay: null,
-      status: "pending Mike's decision Q-A1/Q-A2",
+      minimumCoverage: 0.95,
+      inadequateCoverageDisplay: "reported counts with a clear incomplete label; no estimates",
+      status: "decided by Mike, relayed by Product Lead on Dec 30, 2026",
     });
-    expect(report.policy.minimumCoverage).toBeNull();
+    expect(report.policy.minimumCoverage).toBe(0.95);
   });
 
   it("counts every expected cell exactly once", () => {
@@ -213,5 +215,43 @@ describe("coverage report edge cases (M7-3)", () => {
     expect(after.unannotatedBlank).toBe(before.unannotatedBlank + 1);
     expect(after.reported).toBe(before.reported - 1);
     expect(after.absent).toBe(before.absent);
+  });
+});
+
+describe("coverage tiers (M7-3)", () => {
+  it("treats 100% of both numerator and denominator as complete", () => {
+    expect(coverageTier(9, 9, 153, 153)).toBe("complete");
+  });
+
+  it("treats exactly 95% as comparable with an incomplete label", () => {
+    expect(coverageTier(19, 20, 20, 20)).toBe("incomplete-comparable");
+    expect(coverageTier(20, 20, 19, 20)).toBe("incomplete-comparable");
+  });
+
+  it("does not round a ratio just below 95% up to the threshold", () => {
+    // 18/19 = 94.736...%, which rounds to 94.7%, and 949/1000 = 94.9%, which rounds to 95%.
+    expect(coverageTier(18, 19, 19, 19)).toBe("reported-counts-only");
+    expect(coverageTier(949, 1000, 1000, 1000)).toBe("reported-counts-only");
+  });
+
+  it("uses the lower of numerator and denominator coverage", () => {
+    expect(coverageTier(1, 1, 16, 17)).toBe("reported-counts-only");
+    expect(coverageTier(16, 17, 1, 1)).toBe("reported-counts-only");
+    expect(coverageTier(9, 9, 149, 153)).toBe("incomplete-comparable");
+  });
+
+  it("rejects an empty expected set", () => {
+    expect(() => coverageTier(0, 0, 1, 1)).toThrow(/at least one expected cell/);
+  });
+
+  it("counts informational tiers for the published ED measures", () => {
+    expect(informationalTierCounts(root)).toEqual([
+      { measure: "ama_rate", group: "county", cells: 162, complete: 69, incompleteComparable: 0, reportedCountsOnly: 93 },
+      { measure: "ama_rate", group: "regional", cells: 36, complete: 3, incompleteComparable: 6, reportedCountsOnly: 27 },
+      { measure: "medi_cal_share", group: "county", cells: 162, complete: 58, incompleteComparable: 80, reportedCountsOnly: 24 },
+      { measure: "medi_cal_share", group: "regional", cells: 36, complete: 2, incompleteComparable: 12, reportedCountsOnly: 22 },
+      { measure: "ed_rate", group: "county", cells: 144, complete: 138, incompleteComparable: 0, reportedCountsOnly: 6 },
+      { measure: "ed_rate", group: "regional", cells: 32, complete: 10, incompleteComparable: 6, reportedCountsOnly: 16 },
+    ]);
   });
 });

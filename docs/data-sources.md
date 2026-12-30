@@ -124,9 +124,15 @@ Fields that could not be sourced are listed under `unknown`, with the files that
 
 ## Coverage policy (M7-3)
 
-This section defines expected cells for the ED sex, expected payer, and disposition files, and counts how those cells appear in the committed files. It does not change published values. M7-3 stays in progress until Mike records decisions on Q-A1 and Q-A2.
+This section defines expected cells for the ED sex, expected payer, and disposition files, counts how those cells appear in the committed files, and records Mike's decisions on Q-A1 and Q-A2. It does not change published values. Applying the decisions is M7-4 and M7-6.
 
-The minimum coverage threshold is **not set**. In `scripts/pipeline/coverage.ts`, `COVERAGE_POLICY.minimumCoverage` is `null`, `inadequateCoverageDisplay` is `null`, and the status is `pending Mike's decision Q-A1/Q-A2`. No number and no display behavior are chosen here.
+Mike's decisions, relayed by Product Lead on Dec 30, 2026:
+
+> Q-A1: allow comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label
+
+> Q-A2: show the reported counts with a clear incomplete label; no estimates
+
+In `scripts/pipeline/coverage.ts`, `COVERAGE_POLICY.minimumCoverage` is `0.95`. `inadequateCoverageDisplay` records "reported counts with a clear incomplete label; no estimates". The status is `decided by Mike, relayed by Product Lead on Dec 30, 2026`. Published `comparisonEligibility` and `rankingEligibility` stay `undetermined` until M7-4 applies this policy.
 
 ### What a cell is
 
@@ -164,7 +170,7 @@ An absent cell is not a suppressed cell. Suppressed cells are present as rows. A
 
 Nothing in the committed files, `docs/data-inventory.md`, `docs/data-sources.md`, or the source register says whether an absent row means zero encounters, a category that does not apply, or a row that was left out. **The meaning of an absent cell is unknown.**
 
-Conservative rule, used until that is confirmed: an absent cell is not counted as reported, and it is not filled in as zero. This policy does not decide whether an absent cell reduces coverage. That depends on Q-A1 and Q-A2.
+Conservative rule: an absent cell is not counted as reported, and it is not filled in as zero. For coverage, an absent cell stays in the expected count and is not counted as covered.
 
 In the Bay Area, the absent sex cells are the unknown-sex category: Napa in 2008, 2013, 2015, 2017, and 2018, and Marin in 2011 and 2012. The absent Bay Area payer cells are mostly `Disability`, `Title V`, and `Medicare Part A`. The absent Bay Area disposition cells are mostly `Disaster_Care_Site`.
 
@@ -327,4 +333,58 @@ Expected = reported + suppressed + unannotated blank + absent. There are no unan
 - Why a category row is absent for a county.
 - The numeric ED suppression threshold. The register lists `suppressionThreshold` as unknown.
 - The official mapping from pre-2024 payer labels to the 2024–2025 categories.
-- The minimum coverage threshold and the display when coverage is inadequate (Q-A1, Q-A2).
+- Whether an absent row means zero encounters, a category that does not apply, or a row that was left out. Until that is known, absent cells count as not covered.
+
+### Coverage and tiers
+
+Coverage is measured by cells, not by encounters. The encounter count inside a suppressed cell is unknown, and the encounter count behind an absent row is unknown, so an encounter-based coverage ratio cannot be computed from the public files. A cell-based ratio can.
+
+A covered cell is a **reported** cell. Suppressed cells, unannotated blank cells, and absent cells are expected but not covered.
+
+**Numerator and denominator**
+
+- `ama_rate`: the numerator cells are the `Left Against Medical Advice` disposition cells, one per county in the area. The denominator cells are every expected disposition category for those counties.
+- `medi_cal_share`: the numerator cells are the `Medi-Cal` payer cells, one per county in the area. The denominator cells are every expected payer category for those counties.
+- `ed_rate`: the numerator cells are every expected sex category for the counties in the area. The denominator is the DOF population, not an ED category cell. When the population is present, denominator coverage is 100%. No published `ed_rate` cell is missing its population.
+- PQI rates are HCAI's published rates, not sums of ED category cells. This cell coverage is not applied to PQI here.
+
+For a county, the area is that county. For the Bay Area, the area is the 9 Bay Area counties. For California, the area is the 58 California counties.
+
+Numerator coverage = reported numerator cells / expected numerator cells.
+Denominator coverage = reported denominator cells / expected denominator cells.
+
+Coverage is computed separately for the numerator and the denominator. The lower of the two decides the tier.
+
+The comparison uses the unrounded ratio. 95.0% or higher qualifies, including exactly 95%. The check is `reported * 100 >= expected * 95`, so no rounded percentage is compared.
+
+| Tier | Rule | Comparison and ranking | Display |
+|---|---|---|---|
+| Complete | Numerator coverage and denominator coverage are both 100%. | Can be compared and ranked, with no label. | The published value. |
+| Incomplete, comparable | Both coverages are at least 95%, and at least one is below 100%. | Can be compared and ranked, with the incomplete label. | The published value, with the incomplete label. |
+| Reported counts only | Either coverage is below 95%. | Not compared and not ranked. | Only the reported counts, with the incomplete label. No estimates. |
+
+**How each class counts**
+
+- Reported: covered.
+- Suppressed: expected, not covered.
+- Unannotated blank: expected, not covered. The committed files have none.
+- Absent: expected, not covered. The meaning of an absent row is unknown, so this is the conservative choice.
+- Absent pre-2024 payer categories: the same as any other absent cell. They stay in the expected denominator and are not counted as covered. They are not mapped to a 2024 category.
+
+### Informational tier counts
+
+These counts apply the tiers above to the current published values. They are informational only. Published values, labels, and eligibility are unchanged. `pnpm data:coverage` prints this table.
+
+| Measure | Group | Cells | Complete | Incomplete, comparable | Reported counts only |
+|---|---|---:|---:|---:|---:|
+| ama_rate | Bay Area counties | 162 | 69 | 0 | 93 |
+| ama_rate | Bay Area and California | 36 | 3 | 6 | 27 |
+| medi_cal_share | Bay Area counties | 162 | 58 | 80 | 24 |
+| medi_cal_share | Bay Area and California | 36 | 2 | 12 | 22 |
+| ed_rate | Bay Area counties | 144 | 138 | 0 | 6 |
+| ed_rate | Bay Area and California | 32 | 10 | 6 | 16 |
+
+"Bay Area and California" means the two published regional aggregates. County rows are the 9 Bay Area counties. `ed_rate` starts in 2010.
+
+Many AMA county values fall in "reported counts only" because one absent disposition category out of 17 is 16/17, about 94.1%, which is below 95%. That follows from counting absent cells as not covered.
+
