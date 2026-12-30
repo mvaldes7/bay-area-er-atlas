@@ -79,10 +79,11 @@ export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const atlas = JSON.parse(readFileSync(join(root, "public", "data", "atlas.json"), "utf8")) as Atlas;
+  const register = readSourceRegister(root);
   const problems = [
     ...checkAtlasInvariants(atlas, readFileSync(join(root, RAW_FILES.pqi), "utf8")),
-    ...checkQualityContract(atlas),
-    ...checkSourceRegister(readSourceRegister(root), atlas.sources, root),
+    ...checkSourceRegister(register, atlas.sources, root),
+    ...checkQualityContract(atlas, register),
   ];
   if (problems.length) {
     console.error(`Data invariants failed (${problems.length}):\n- ${problems.slice(0, 30).join("\n- ")}`);

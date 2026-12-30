@@ -54,10 +54,11 @@ export function writePublishedOutputs(
 
 /** Critical checks that must pass before atlas.json or counties.geojson is written. */
 export function criticalProblems(atlas: Atlas, pqiCsv: string, root: string): string[] {
+  const register = readSourceRegister(root);
   return [
     ...checkAtlasInvariants(atlas, pqiCsv),
-    ...checkQualityContract(atlas),
-    ...checkSourceRegister(readSourceRegister(root), atlas.sources, root),
+    ...checkSourceRegister(register, atlas.sources, root),
+    ...checkQualityContract(atlas, register),
   ];
 }
 
@@ -74,7 +75,7 @@ export function runPipeline(outDir = join(root, "public", "data")) {
     ...REFERENCE_FILES.map((p) => describe(p, "reference")),
     ...DERIVATION_FILES.map((p) => describe(p, "derivation")),
   ];
-  const atlas = buildAtlas(inputs, linkRegisterIds(sources));
+  const atlas = buildAtlas(inputs, linkRegisterIds(sources, readSourceRegister(root)));
   attachMeasureRegistry(atlas);
   const counties = buildCounties(read(GEO_SOURCE));
 

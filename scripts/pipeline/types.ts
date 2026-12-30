@@ -13,7 +13,7 @@ export interface Suppression {
 
 
 /** Completeness of a published cell. Separate from `coverage`, which marks a partial calendar year. */
-export type CompletenessStatus = "pending" | "complete" | "partial" | "unavailable";
+export type CompletenessStatus = "complete" | "partial" | "unavailable";
 
 /**
  * Whether a value may be compared or ranked.
@@ -62,6 +62,7 @@ export interface Cell {
   /** Completeness of this cell. Not the partial-year `coverage` field. Omitted until M7-4 computes coverage. */
   completeness?: Completeness;
   qualityFlags?: string[];
+  /** Every published cell sets both eligibility fields. Currently "undetermined" until Q-A1 and Q-A2 are decided. */
   comparisonEligibility?: Eligibility;
   rankingEligibility?: Eligibility;
 }

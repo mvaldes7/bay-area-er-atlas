@@ -82,7 +82,6 @@
           "status": "current"
         }
       ],
-      "previousVersions": [],
       "limitations": [
         "County ER counts leave out visits that ended in an admission to the same hospital.",
         "Published ER rates start in 2010 because no DOF E-2 population file for 2008 and 2009 is in the repo."
@@ -153,7 +152,6 @@
           "status": "current"
         }
       ],
-      "previousVersions": [],
       "limitations": [
         "County ER counts leave out visits that ended in an admission to the same hospital.",
         "Payer is recorded at the visit. It is not a measure of coverage or access.",
@@ -233,7 +231,6 @@
           "status": "current"
         }
       ],
-      "previousVersions": [],
       "limitations": [
         "County ER counts leave out visits that ended in an admission to the same hospital.",
         "The data cannot say why people leave. There is no public wait-time data."

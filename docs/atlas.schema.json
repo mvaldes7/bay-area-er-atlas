@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Bay Area ER Atlas published JSON",
-  "description": "schemaVersion stays 1. New fields are optional additions and do not change the meaning of existing fields.",
+  "title": "Bay Area ER Atlas published JSON (partial documentation)",
+  "description": "Partial documentation only. This file is not executed by pnpm data:check. Enforced validation is in scripts/pipeline/check.ts and scripts/pipeline/foundation.ts. schemaVersion stays 1. New fields are optional additions and do not change the meaning of existing fields.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -55,6 +55,53 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "values": {
+      "type": "object",
+      "description": "values[measure][area][year]",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "value",
+              "numerator",
+              "denominator",
+              "comparisonEligibility",
+              "rankingEligibility"
+            ],
+            "properties": {
+              "completeness": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "complete",
+                      "partial",
+                      "unavailable"
+                    ]
+                  }
+                }
+              },
+              "comparisonEligibility": {
+                "enum": [
+                  "undetermined"
+                ]
+              },
+              "rankingEligibility": {
+                "enum": [
+                  "undetermined"
+                ]
               }
             }
           }

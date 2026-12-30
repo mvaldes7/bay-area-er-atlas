@@ -45,10 +45,13 @@ The site never talks to a database. SQL Server is the analysis layer on Mike's m
 `schemaVersion` stays `1`. The new fields are optional additions, and no existing field changes meaning.
 
 - `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). Completeness is not filled in until coverage is computed in M7-4.
-- `qualityFlags`, `comparisonEligibility`, and `rankingEligibility` may be stored on a cell later. They are not set on published cells yet.
+- `qualityFlags` may be stored on a cell later. `completeness.status` is `complete`, `partial`, or `unavailable`.
+- Every published cell explicitly sets `comparisonEligibility` and `rankingEligibility` to `undetermined`. Validation fails if either field is missing or has another value. These fields do not affect the current UI.
 - Each measure has a `registry` object with formula, numerator, denominator, geography, grain, valid years, population scope, source ids, source versions (SHA-256), suppression behavior, comparability, and quality flags.
 - `comparisonEligibility` and `rankingEligibility` are `undetermined`. No numeric coverage threshold is set, because Q-A1 and Q-A2 are still open.
 - `sourceRegister` points to `data/source-register.json`.
 - The pipeline runs the existing data invariants, the quality-contract checks, and the source-register checks before it writes `atlas.json` or `counties.geojson`. A failed check leaves the previous files unchanged.
 
-See `docs/atlas.schema.json` for the published contract.
+Registry source ids must match an entry in `data/source-register.json`, including its file path. Until those files are added to the register, two ids are explicitly allowed as unregistered sources in `UNREGISTERED_REGISTRY_SOURCES` (`scripts/pipeline/foundation.ts`): `dof-e2-county-population` for `data/raw/dof_e2_county_population_2010-2025.csv`, and `hcai-pqi-by-county` for `data/raw/pqi_preventable_hospitalizations_by_county_2005-2024.csv`. Their checksums are still checked against `atlas.json` `sources`. Any other unregistered id fails validation.
+
+`docs/atlas.schema.json` is partial documentation only. It describes some of the published fields and is not executed by `pnpm data:check`. The enforced checks are in `scripts/pipeline/check.ts` and `scripts/pipeline/foundation.ts`.
