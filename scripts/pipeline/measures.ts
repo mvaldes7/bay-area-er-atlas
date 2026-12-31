@@ -11,6 +11,7 @@ import {
   RISK_ADJUSTMENT_BREAK_DETAIL,
 } from "./constants";
 import type { Atlas, Cell, MeasureMeta, SourceFile, Suppression } from "./types";
+import { coverageTier } from "./coverage";
 
 export interface RawInputs {
   edSex: string;
@@ -87,25 +88,88 @@ function categoryShare(
   cells: SourceCell[],
   isNumerator: (category: string) => boolean,
   multiplier: number,
+  expectedCategories: string[] = [],
 ): Cell {
+  const categories = expectedCategories.length > 0
+    ? expectedCategories
+    : [...new Set(cells.map((c) => c.category))];
+  const denominatorCoverage = {
+    reported: categories.filter((category) =>
+      cells.some((c) => c.category === category && c.count !== null),
+    ).length,
+    expected: categories.length,
+  };
+  const numCells = cells.filter((c) => isNumerator(c.category));
+  const numeratorCoverage = {
+    reported: numCells.filter((c) => c.count !== null).length,
+    expected: 1,
+  };
+  const suppressedNum = numCells.find((c) => c.suppressed);
   const visible = cells.filter((c) => c.count !== null);
   const denominator = visible.reduce((s, c) => s + (c.count as number), 0);
   const suppressedCount = cells.filter((c) => c.suppressed).length;
-  const numCells = cells.filter((c) => isNumerator(c.category));
   const extra = suppressedCount > 0 ? { denominatorSuppressedCells: suppressedCount } : {};
-  if (cells.length === 0) return { value: null, numerator: null, denominator: null, missing: "no_data" };
-  if (numCells.length === 0) {
-    return { value: null, numerator: null, denominator, missing: "no_data", ...extra };
+  const metadata = {
+    numeratorCoverage,
+    denominatorCoverage,
+  };
+  if (cells.length === 0) {
+    return {
+      value: null,
+      numerator: null,
+      denominator: null,
+      missing: "no_data",
+      completeness: { status: "unavailable" },
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    };
   }
-  const suppressedNum = numCells.find((c) => c.suppressed);
-  if (suppressedNum) {
-    return { value: null, numerator: null, denominator, suppressed: suppressedNum.suppressed, ...extra };
+  if (numCells.length === 0 || numeratorCoverage.reported === 0) {
+    const result: Cell = {
+      value: null,
+      numerator: null,
+      denominator,
+      missing: "no_data",
+      completeness: { status: "unavailable" },
+      ...extra,
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    };
+    if (suppressedNum) result.suppressed = suppressedNum.suppressed;
+    return result;
   }
   const numerator = numCells.reduce((s, c) => s + (c.count as number), 0);
+  if (denominator === 0) {
+    return {
+      value: null,
+      numerator: null,
+      denominator: 0,
+      missing: "no_data",
+      completeness: { status: "unavailable" },
+      ...extra,
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    };
+  }
+  const tier = coverageTier(
+    numeratorCoverage.reported,
+    numeratorCoverage.expected,
+    denominatorCoverage.reported,
+    denominatorCoverage.expected,
+  );
+  const eligibility = tier === "reported-counts-only" ? "ineligible" : "eligible";
+  const completeness = tier === "complete" ? "complete" : "partial";
   return {
-    value: denominator > 0 ? round1((numerator * multiplier) / denominator) : null,
+    value: round1((numerator * multiplier) / denominator),
     numerator,
     denominator,
+    completeness: { status: completeness },
+    ...metadata,
+    comparisonEligibility: eligibility,
+    rankingEligibility: eligibility,
     ...extra,
   };
 }
@@ -117,20 +181,88 @@ function aggregateShare(
   year: number,
   isNumerator: (category: string) => boolean,
   multiplier: number,
+  expectedCategories: string[] = [],
 ): Cell {
   const cells = areas.flatMap((a) => (byArea.get(`${a}|${year}`) ?? []));
-  // For aggregates, a suppressed numerator cell in one county is skipped (it
-  // is small by definition) and reported, rather than nulling the whole region.
   const visibleNum = cells.filter((c) => isNumerator(c.category) && c.count !== null);
   const visible = cells.filter((c) => c.count !== null);
   const suppressedCount = cells.filter((c) => c.suppressed).length;
-  if (visible.length === 0) return { value: null, numerator: null, denominator: null, missing: "no_data" };
+  const categories = expectedCategories.length > 0
+    ? expectedCategories
+    : [...new Set(cells.map((c) => c.category))];
+  const numeratorCoverage = {
+    reported: visibleNum.length,
+    expected: areas.length,
+  };
+  const denominatorCoverage = {
+    reported: categories.length === 0
+      ? visible.length
+      : areas.reduce((sum, area) => {
+          const areaCells = byArea.get(`${area}|${year}`) ?? [];
+          return sum + categories.filter((category) =>
+            areaCells.some((c) => c.category === category && c.count !== null),
+          ).length;
+        }, 0),
+    expected: categories.length === 0 ? areas.length : areas.length * categories.length,
+  };
+  const metadata = { numeratorCoverage, denominatorCoverage };
+  if (visible.length === 0) {
+    const suppressed = cells.find((c) => isNumerator(c.category) && c.suppressed)?.suppressed;
+    return {
+      value: null,
+      numerator: null,
+      denominator: null,
+      ...(suppressed ? { suppressed } : { missing: "no_data" }),
+      completeness: { status: "unavailable" },
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    };
+  }
   const numerator = visibleNum.reduce((s, c) => s + (c.count as number), 0);
   const denominator = visible.reduce((s, c) => s + (c.count as number), 0);
+  if (visibleNum.length === 0) {
+    const suppressed = cells.find((c) => isNumerator(c.category) && c.suppressed)?.suppressed;
+    return {
+      value: null,
+      numerator: null,
+      denominator,
+      ...(suppressed ? { suppressed } : { missing: "no_data" }),
+      completeness: { status: "unavailable" },
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+      ...(suppressedCount > 0 ? { denominatorSuppressedCells: suppressedCount } : {}),
+    };
+  }
+  if (denominator === 0) {
+    return {
+      value: null,
+      numerator: null,
+      denominator: 0,
+      missing: "no_data",
+      completeness: { status: "unavailable" },
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    };
+  }
+  const tier = coverageTier(
+    numeratorCoverage.reported,
+    numeratorCoverage.expected,
+    denominatorCoverage.reported,
+    denominatorCoverage.expected,
+  );
+  const eligibility = tier === "reported-counts-only" ? "ineligible" : "eligible";
+  const completeness = tier === "complete" ? "complete" : "partial";
   return {
     value: round1((numerator * multiplier) / denominator),
     numerator,
     denominator,
+    completeness: { status: completeness },
+    ...metadata,
+    comparisonEligibility: eligibility,
+    rankingEligibility: eligibility,
     ...(suppressedCount > 0 ? { denominatorSuppressedCells: suppressedCount } : {}),
   };
 }
@@ -226,15 +358,17 @@ function buildCategoryMeasure(
   const caAreas = californiaResidentAreas(cells);
   const values = emptyValues();
   for (const year of years) {
+    const expectedCategories = [...new Set(cells.filter((c) => c.year === year).map((c) => c.category))].sort();
     for (const county of BAY_AREA_COUNTIES) {
       values[county.slug][String(year)] = categoryShare(
         byArea.get(`${county.name}|${year}`) ?? [],
         isNumerator,
         multiplier,
+        expectedCategories,
       );
     }
-    values[BAY_AREA.slug][String(year)] = aggregateShare(byArea, BAY_NAMES, year, isNumerator, multiplier);
-    values[CALIFORNIA.slug][String(year)] = aggregateShare(byArea, caAreas, year, isNumerator, multiplier);
+    values[BAY_AREA.slug][String(year)] = aggregateShare(byArea, BAY_NAMES, year, isNumerator, multiplier, expectedCategories);
+    values[CALIFORNIA.slug][String(year)] = aggregateShare(byArea, caAreas, year, isNumerator, multiplier, expectedCategories);
   }
   const suppressedBay = cells.filter((c) => c.suppressed && BAY_NAMES.includes(c.area)).length;
   return { values, years, suppressedBay };

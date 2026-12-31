@@ -257,31 +257,41 @@ describe("source register validation (REV-077)", () => {
 describe("quality contract validation (REV-077)", () => {
   const cellOf = (a: Atlas) => a.values.pqi_90.alameda["2015"];
 
-  it("marks comparison and ranking eligibility undetermined on every cell", () => {
-    let count = 0;
-    for (const byArea of Object.values(atlas.values)) {
-      for (const byYear of Object.values(byArea)) {
-        for (const cell of Object.values(byYear)) {
-          count++;
+  it("marks non-category and category cell eligibility by the M7-4 contract", () => {
+    for (const measure of ["ed_rate", "pqi_15", "pqi_90"]) {
+      for (const byArea of Object.values(atlas.values[measure])) {
+        for (const cell of Object.values(byArea)) {
           expect(cell.comparisonEligibility).toBe("undetermined");
           expect(cell.rankingEligibility).toBe("undetermined");
         }
       }
     }
-    expect(count).toBeGreaterThan(0);
+    for (const measure of ["ama_rate", "medi_cal_share"]) {
+      let count = 0;
+      for (const byArea of Object.values(atlas.values[measure])) {
+        for (const cell of Object.values(byArea)) {
+          count++;
+          expect(["eligible", "ineligible"]).toContain(cell.comparisonEligibility);
+          expect(["eligible", "ineligible"]).toContain(cell.rankingEligibility);
+          expect(cell.numeratorCoverage).toBeDefined();
+          expect(cell.denominatorCoverage).toBeDefined();
+          expect(cell.completeness).toBeDefined();
+        }
+      }
+      expect(count).toBeGreaterThan(0);
+    }
   });
 
   it.each(["comparisonEligibility", "rankingEligibility"] as const)(
     "fails when cell %s is missing, null, empty, or decided",
     (field) => {
-      const label = field === "comparisonEligibility" ? "comparison eligibility" : "ranking eligibility";
       for (const value of [undefined, null, "", "eligible", "ineligible"]) {
         const broken = structuredClone(atlas);
         const cell = cellOf(broken) as unknown as Record<string, unknown>;
         if (value === undefined) delete cell[field];
         else cell[field] = value;
         expect(checkQualityContract(broken, register).join("\n")).toContain(
-          `pqi_90 alameda 2015: ${label} must be undetermined`,
+          `pqi_90 alameda 2015: invalid ${field === "comparisonEligibility" ? "comparison eligibility" : "ranking eligibility"}`,
         );
       }
     },

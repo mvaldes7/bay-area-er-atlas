@@ -93,6 +93,22 @@
                   }
                 }
               },
+              "numeratorCoverage": {
+                "type": "object",
+                "required": ["reported", "expected"],
+                "properties": {
+                  "reported": {"type": "integer", "minimum": 0},
+                  "expected": {"type": "integer", "minimum": 1}
+                }
+              },
+              "denominatorCoverage": {
+                "type": "object",
+                "required": ["reported", "expected"],
+                "properties": {
+                  "reported": {"type": "integer", "minimum": 0},
+                  "expected": {"type": "integer", "minimum": 1}
+                }
+              },
               "comparisonEligibility": {
                 "enum": [
                   "undetermined"

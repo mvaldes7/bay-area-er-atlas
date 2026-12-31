@@ -213,13 +213,13 @@ export function attachMeasureRegistry(atlas: Atlas): void {
     if (!entry) throw new Error(`No measure registry entry for ${measure.id}`);
     measure.registry = entry;
   }
-  // Explicit on every cell so an absent field cannot be read as a decision.
-  // Coverage itself is computed later (M7-4 and M7-5).
+  // Explicit on every cell. M7-4 sets per-cell eligibility from coverage;
+  // missing coverage metadata means the shared quality contract will fail.
   for (const byArea of Object.values(atlas.values)) {
     for (const byYear of Object.values(byArea)) {
       for (const cell of Object.values(byYear)) {
-        cell.comparisonEligibility = "undetermined";
-        cell.rankingEligibility = "undetermined";
+        cell.comparisonEligibility ??= "undetermined";
+        cell.rankingEligibility ??= "undetermined";
       }
     }
   }
@@ -516,17 +516,45 @@ export function checkQualityContract(atlas: Atlas, register: SourceRegister): st
     for (const [area, byYear] of Object.entries(byArea)) {
       for (const [year, cell] of Object.entries(byYear)) {
         const where = `${measure} ${area} ${year}`;
-        if (cell.comparisonEligibility !== "undetermined") {
-          problems.push(`${where}: comparison eligibility must be undetermined until a threshold is decided`);
+        const allowsCoverageEligibility = measure === "ama_rate" || measure === "medi_cal_share";
+        if (
+          allowsCoverageEligibility
+            ? !["eligible", "ineligible"].includes(cell.comparisonEligibility ?? "")
+            : cell.comparisonEligibility !== "undetermined"
+        ) {
+          problems.push(`${where}: invalid comparison eligibility`);
         }
-        if (cell.rankingEligibility !== "undetermined") {
-          problems.push(`${where}: ranking eligibility must be undetermined until a threshold is decided`);
+        if (
+          allowsCoverageEligibility
+            ? !["eligible", "ineligible"].includes(cell.rankingEligibility ?? "")
+            : cell.rankingEligibility !== "undetermined"
+        ) {
+          problems.push(`${where}: invalid ranking eligibility`);
         }
         if (
           cell.completeness !== undefined &&
           (!cell.completeness || !["complete", "partial", "unavailable"].includes(cell.completeness.status))
         ) {
           problems.push(`${where}: completeness must be complete, partial, or unavailable`);
+        }
+        if (allowsCoverageEligibility) {
+          for (const field of ["numeratorCoverage", "denominatorCoverage"] as const) {
+            const coverage = cell[field];
+            if (!coverage) {
+              problems.push(`${where}: ${field} missing`);
+            } else {
+              if (!Number.isSafeInteger(coverage.reported) || coverage.reported < 0) {
+                problems.push(`${where}: ${field}.reported must be a non-negative integer`);
+              }
+              if (!Number.isSafeInteger(coverage.expected) || coverage.expected <= 0) {
+                problems.push(`${where}: ${field}.expected must be a positive integer`);
+              }
+              if (coverage.reported > coverage.expected) {
+                problems.push(`${where}: ${field}.reported cannot exceed expected`);
+              }
+            }
+          }
+          if (!cell.completeness) problems.push(`${where}: completeness missing`);
         }
       }
     }

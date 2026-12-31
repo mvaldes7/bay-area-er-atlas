@@ -379,7 +379,7 @@ export function checkCoveragePolicy(root: string): string[] {
     return [...problems, `coverage count failed: ${(error as Error).message}`];
   }
 
-  const doc = readFileSync(join(root, COVERAGE_DOC_PATH), "utf8");
+  const doc = readFileSync(join(root, COVERAGE_DOC_PATH), "utf8").replace(/\r\n?/g, "\n");
   const bay = sectionBetween(doc, "#### Bay Area counties", "#### California counties");
   const ca = sectionBetween(doc, "#### California counties", "#### Expected categories by year");
   if (bay === null || ca === null) {

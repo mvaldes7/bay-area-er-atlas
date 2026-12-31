@@ -1773,128 +1773,326 @@
      "value": 13,
      "numerator": 5109,
      "denominator": 393162,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 12.6,
      "numerator": 5440,
      "denominator": 433367,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 11.7,
      "numerator": 5046,
      "denominator": 430887,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 12.4,
      "numerator": 5465,
      "denominator": 439736,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 12.1,
      "numerator": 5436,
      "denominator": 448518,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 10.3,
      "numerator": 4687,
      "denominator": 455296,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 9.6,
      "numerator": 4477,
      "denominator": 467554,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 10.7,
      "numerator": 5270,
      "denominator": 491222,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 12.7,
      "numerator": 6290,
      "denominator": 494494,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 14.2,
      "numerator": 6913,
      "denominator": 488051,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 17.9,
      "numerator": 8596,
      "denominator": 479207,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 20.1,
      "numerator": 9473,
      "denominator": 471514,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 15.2,
      "numerator": 5514,
      "denominator": 362474,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 14.9,
      "numerator": 5763,
      "denominator": 387744,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 19,
      "numerator": 8394,
      "denominator": 442488,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 16.8,
      "numerator": 8001,
      "denominator": 477420,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 14.2,
      "numerator": 7014,
      "denominator": 494523,
-     "denominatorSuppressedCells": 2,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 2
     },
     "2025": {
      "value": 14,
      "numerator": 7044,
      "denominator": 503008,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     }
    },
    "contra-costa": {
@@ -1902,127 +2100,325 @@
      "value": 12,
      "numerator": 3428,
      "denominator": 286205,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 12.3,
      "numerator": 3909,
      "denominator": 316964,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 12.4,
      "numerator": 4033,
      "denominator": 324362,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 13.2,
      "numerator": 4377,
      "denominator": 332452,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 13.3,
      "numerator": 4818,
      "denominator": 361247,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 12.2,
      "numerator": 4295,
      "denominator": 351142,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 10.6,
      "numerator": 3861,
      "denominator": 364875,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 11.4,
      "numerator": 4379,
      "denominator": 384662,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 14.5,
      "numerator": 5628,
      "denominator": 387009,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 14.7,
      "numerator": 5678,
      "denominator": 385226,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 14.5,
      "numerator": 5492,
      "denominator": 378374,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 16.1,
      "numerator": 6172,
      "denominator": 384488,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 14.9,
      "numerator": 4369,
      "denominator": 292371,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 18.7,
      "numerator": 6311,
      "denominator": 337061,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 22.4,
      "numerator": 8792,
      "denominator": 391871,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 21.5,
      "numerator": 8917,
      "denominator": 413823,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 18.4,
      "numerator": 7945,
      "denominator": 432262,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2025": {
      "value": 16.7,
      "numerator": 7200,
      "denominator": 430449,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "marin": {
@@ -2030,128 +2426,326 @@
      "value": 8.8,
      "numerator": 518,
      "denominator": 59055,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 9.2,
      "numerator": 569,
      "denominator": 61572,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 6.6,
      "numerator": 393,
      "denominator": 59758,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 7,
      "numerator": 420,
      "denominator": 59938,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 6.5,
      "numerator": 396,
      "denominator": 60527,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 6.9,
      "numerator": 439,
      "denominator": 63460,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 7,
      "numerator": 441,
      "denominator": 63091,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 6.5,
      "numerator": 427,
      "denominator": 65959,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 7.2,
      "numerator": 472,
      "denominator": 65622,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 7.7,
      "numerator": 503,
      "denominator": 65229,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 7.5,
      "numerator": 484,
      "denominator": 64432,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 7.7,
      "numerator": 517,
      "denominator": 67034,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 8.4,
      "numerator": 433,
      "denominator": 51683,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 11.1,
      "numerator": 671,
      "denominator": 60267,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 15,
      "numerator": 1014,
      "denominator": 67382,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 12.6,
      "numerator": 919,
      "denominator": 72823,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 11.3,
      "numerator": 853,
      "denominator": 75419,
-     "denominatorSuppressedCells": 3,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 14,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 3
     },
     "2025": {
      "value": 12.3,
      "numerator": 947,
      "denominator": 76944,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     }
    },
    "napa": {
@@ -2159,127 +2753,325 @@
      "value": 8.4,
      "numerator": 273,
      "denominator": 32482,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 15.3,
      "numerator": 544,
      "denominator": 35621,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 16
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2010": {
      "value": 11.9,
      "numerator": 433,
      "denominator": 36309,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 6.2,
      "numerator": 228,
      "denominator": 37066,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 8.8,
      "numerator": 332,
      "denominator": 37907,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 16
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2013": {
      "value": 8.6,
      "numerator": 334,
      "denominator": 39047,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 12.1,
      "numerator": 490,
      "denominator": 40500,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 10,
      "numerator": 442,
      "denominator": 44041,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 10.9,
      "numerator": 466,
      "denominator": 42809,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 14.8,
      "numerator": 637,
      "denominator": 42900,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 13.1,
      "numerator": 556,
      "denominator": 42572,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 11.5,
      "numerator": 493,
      "denominator": 42726,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 14.2,
      "numerator": 482,
      "denominator": 33861,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 14,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 19.4,
      "numerator": 719,
      "denominator": 37157,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 27.2,
      "numerator": 1151,
      "denominator": 42278,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 23.6,
      "numerator": 1065,
      "denominator": 45088,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 9.5,
      "numerator": 440,
      "denominator": 46347,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2025": {
      "value": 9.9,
      "numerator": 462,
      "denominator": 46627,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "san-francisco": {
@@ -2287,128 +3079,326 @@
      "value": 16.2,
      "numerator": 2832,
      "denominator": 175107,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 14.8,
      "numerator": 2682,
      "denominator": 181434,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 15,
      "numerator": 2734,
      "denominator": 181683,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 16.7,
      "numerator": 3194,
      "denominator": 191579,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 13.8,
      "numerator": 2726,
      "denominator": 197612,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 13.1,
      "numerator": 2586,
      "denominator": 196752,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 11.6,
      "numerator": 2341,
      "denominator": 201981,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 8.3,
      "numerator": 1852,
      "denominator": 222078,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 11.4,
      "numerator": 2544,
      "denominator": 224118,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 11.8,
      "numerator": 2624,
      "denominator": 222289,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 9.9,
      "numerator": 2107,
      "denominator": 212660,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 13.7,
      "numerator": 2795,
      "denominator": 204372,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 20.5,
      "numerator": 3039,
      "denominator": 148173,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 21.8,
      "numerator": 3461,
      "denominator": 158815,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 29.7,
      "numerator": 5321,
      "denominator": 179427,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 31.3,
      "numerator": 6284,
      "denominator": 200535,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 32.5,
      "numerator": 6786,
      "denominator": 208638,
-     "denominatorSuppressedCells": 1,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 1
     },
     "2025": {
      "value": 31,
      "numerator": 6679,
      "denominator": 215646,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     }
    },
    "san-mateo": {
@@ -2416,127 +3406,325 @@
      "value": 13.4,
      "numerator": 2022,
      "denominator": 150814,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 9.6,
      "numerator": 1537,
      "denominator": 159632,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 9.9,
      "numerator": 1573,
      "denominator": 158751,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 9.1,
      "numerator": 1502,
      "denominator": 164737,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 8,
      "numerator": 1367,
      "denominator": 169938,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 8.1,
      "numerator": 1389,
      "denominator": 171581,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 8.1,
      "numerator": 1453,
      "denominator": 179608,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 8.7,
      "numerator": 1635,
      "denominator": 188061,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 8.7,
      "numerator": 1637,
      "denominator": 188303,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 8.2,
      "numerator": 1540,
      "denominator": 188322,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 8.1,
      "numerator": 1492,
      "denominator": 184051,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 7,
      "numerator": 1307,
      "denominator": 185417,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 7.6,
      "numerator": 1097,
      "denominator": 143740,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 9.8,
      "numerator": 1505,
      "denominator": 153474,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 14.1,
      "numerator": 2553,
      "denominator": 181126,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 16.3,
      "numerator": 3202,
      "denominator": 195955,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 14,
      "numerator": 2844,
      "denominator": 203008,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2025": {
      "value": 9.8,
      "numerator": 1951,
      "denominator": 199801,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "santa-clara": {
@@ -2544,128 +3732,326 @@
      "value": 14.9,
      "numerator": 4912,
      "denominator": 330512,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 15.2,
      "numerator": 5521,
      "denominator": 362317,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 14.7,
      "numerator": 5420,
      "denominator": 368303,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 17,
      "numerator": 6451,
      "denominator": 378988,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 16.8,
      "numerator": 6555,
      "denominator": 390459,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 13.5,
      "numerator": 5665,
      "denominator": 419244,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 18.4,
      "numerator": 8205,
      "denominator": 445009,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 26.6,
      "numerator": 12465,
      "denominator": 469354,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 25.8,
      "numerator": 12092,
      "denominator": 468627,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 27.5,
      "numerator": 12836,
      "denominator": 467582,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 24.7,
      "numerator": 11291,
      "denominator": 456990,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 24.4,
      "numerator": 11105,
      "denominator": 455447,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 23.5,
      "numerator": 8392,
      "denominator": 356863,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 27.4,
      "numerator": 11048,
      "denominator": 403362,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 33.4,
      "numerator": 16341,
      "denominator": 488624,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 29.5,
      "numerator": 15361,
      "denominator": 520300,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 21.7,
      "numerator": 11583,
      "denominator": 534513,
-     "denominatorSuppressedCells": 2,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 2
     },
     "2025": {
      "value": 14.5,
      "numerator": 7785,
      "denominator": 535430,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "solano": {
@@ -2673,128 +4059,326 @@
      "value": 13.5,
      "numerator": 1435,
      "denominator": 106048,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 11.3,
      "numerator": 1450,
      "denominator": 127901,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 10.4,
      "numerator": 1474,
      "denominator": 141673,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 11.2,
      "numerator": 1623,
      "denominator": 145111,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 11.8,
      "numerator": 1795,
      "denominator": 151709,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 13.2,
      "numerator": 2075,
      "denominator": 157080,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 13.4,
      "numerator": 2246,
      "denominator": 168003,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 15.4,
      "numerator": 2781,
      "denominator": 180410,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 19.4,
      "numerator": 3548,
      "denominator": 182547,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 24.2,
      "numerator": 4470,
      "denominator": 184359,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 24,
      "numerator": 4360,
      "denominator": 181813,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 27.8,
      "numerator": 5056,
      "denominator": 181860,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 30.9,
      "numerator": 4391,
      "denominator": 142312,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 46.9,
      "numerator": 7445,
      "denominator": 158813,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 51.9,
      "numerator": 9479,
      "denominator": 182719,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 43.3,
      "numerator": 8085,
      "denominator": 186810,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 22.5,
      "numerator": 4314,
      "denominator": 191876,
-     "denominatorSuppressedCells": 3,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 14,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 3
     },
     "2025": {
      "value": 20.3,
      "numerator": 3889,
      "denominator": 191824,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     }
    },
    "sonoma": {
@@ -2802,128 +4386,326 @@
      "value": 6.8,
      "numerator": 758,
      "denominator": 110943,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 15,
+      "expected": 15
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 6.7,
      "numerator": 809,
      "denominator": 120030,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 7.6,
      "numerator": 941,
      "denominator": 124275,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 7,
      "numerator": 866,
      "denominator": 124491,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 7.6,
      "numerator": 957,
      "denominator": 126636,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 16
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 7.4,
      "numerator": 961,
      "denominator": 129766,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 12.8,
      "numerator": 1760,
      "denominator": 137400,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 8,
      "numerator": 1187,
      "denominator": 148234,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 9.2,
      "numerator": 1433,
      "denominator": 156346,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 10.1,
      "numerator": 1565,
      "denominator": 155368,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 10.5,
      "numerator": 1614,
      "denominator": 153466,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 10,
      "numerator": 1503,
      "denominator": 150963,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 11.7,
      "numerator": 1401,
      "denominator": 119692,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 15.3,
      "numerator": 2021,
      "denominator": 132418,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 18.8,
      "numerator": 2864,
      "denominator": 152235,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 15.4,
      "numerator": 2533,
      "denominator": 164761,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 16,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 12.7,
      "numerator": 2192,
      "denominator": 172741,
-     "denominatorSuppressedCells": 1,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 14,
+      "expected": 17
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 1
     },
     "2025": {
      "value": 14.5,
      "numerator": 2573,
      "denominator": 177205,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 17,
+      "expected": 17
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "bay-area": {
@@ -2931,128 +4713,326 @@
      "value": 12.9,
      "numerator": 21287,
      "denominator": 1644328,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 135,
+      "expected": 135
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 12.5,
      "numerator": 22461,
      "denominator": 1798838,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 143,
+      "expected": 144
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 12.1,
      "numerator": 22047,
      "denominator": 1826001,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 144,
+      "expected": 144
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 12.9,
      "numerator": 24126,
      "denominator": 1874098,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 144,
+      "expected": 144
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 12.5,
      "numerator": 24382,
      "denominator": 1944553,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 143,
+      "expected": 144
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 11.3,
      "numerator": 22431,
      "denominator": 1983368,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 143,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 12.2,
      "numerator": 25274,
      "denominator": 2068021,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 145,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 13.9,
      "numerator": 30438,
      "denominator": 2194021,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 145,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 15.4,
      "numerator": 34110,
      "denominator": 2209875,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 145,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 16.7,
      "numerator": 36766,
      "denominator": 2199326,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 144,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 16.7,
      "numerator": 35992,
      "denominator": 2153565,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 144,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 17.9,
      "numerator": 38421,
      "denominator": 2143821,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 145,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 17.6,
      "numerator": 29118,
      "denominator": 1651169,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 144,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 21.3,
      "numerator": 38944,
      "denominator": 1829111,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 147,
+      "expected": 153
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 26.3,
      "numerator": 55909,
      "denominator": 2128150,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 149,
+      "expected": 153
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 23.9,
      "numerator": 54367,
      "denominator": 2277515,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 148,
+      "expected": 153
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 18.6,
      "numerator": 43971,
      "denominator": 2359327,
-     "denominatorSuppressedCells": 12,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 134,
+      "expected": 153
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 12
     },
     "2025": {
      "value": 16.2,
      "numerator": 38530,
      "denominator": 2376934,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 149,
+      "expected": 153
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "california": {
@@ -3060,129 +5040,327 @@
      "value": 20.9,
      "numerator": 184158,
      "denominator": 8812523,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 769,
+      "expected": 870
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2009": {
      "value": 20.6,
      "numerator": 198900,
      "denominator": 9639567,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 819,
+      "expected": 928
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2010": {
      "value": 19.4,
      "numerator": 184813,
      "denominator": 9504649,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 832,
+      "expected": 928
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2011": {
      "value": 20.6,
      "numerator": 203133,
      "denominator": 9884730,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 841,
+      "expected": 928
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2012": {
      "value": 20.8,
      "numerator": 215120,
      "denominator": 10329321,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 842,
+      "expected": 928
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2013": {
      "value": 22.2,
      "numerator": 236769,
      "denominator": 10650563,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 854,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 24.1,
      "numerator": 272618,
      "denominator": 11299620,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 871,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 24.9,
      "numerator": 300398,
      "denominator": 12072901,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 885,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 26,
      "numerator": 320635,
      "denominator": 12343153,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 881,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 26.5,
      "numerator": 331647,
      "denominator": 12507005,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 861,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 24.8,
      "numerator": 303643,
      "denominator": 12220982,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 863,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 23.5,
      "numerator": 289562,
      "denominator": 12312596,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 871,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 24.4,
      "numerator": 233149,
      "denominator": 9559371,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 863,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 28.7,
      "numerator": 298965,
      "denominator": 10423932,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 873,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 30.7,
      "numerator": 361118,
      "denominator": 11776260,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 880,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 29.8,
      "numerator": 367708,
      "denominator": 12347029,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 887,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 27.4,
      "numerator": 355879,
      "denominator": 12966681,
-     "denominatorSuppressedCells": 183,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 708,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 183
     },
     "2025": {
      "value": 25.8,
      "numerator": 332758,
      "denominator": 12912853,
-     "denominatorSuppressedCells": 87,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 57,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 793,
+      "expected": 986
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible",
+     "denominatorSuppressedCells": 87
     }
    }
   },
@@ -3192,127 +5370,325 @@
      "value": 25.5,
      "numerator": 100070,
      "denominator": 393162,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 26.3,
      "numerator": 113824,
      "denominator": 433367,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 26.6,
      "numerator": 114616,
      "denominator": 430887,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 26.5,
      "numerator": 116345,
      "denominator": 439736,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 25.7,
      "numerator": 115210,
      "denominator": 448518,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 26.2,
      "numerator": 119251,
      "denominator": 455296,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 34.3,
      "numerator": 160150,
      "denominator": 467554,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 36.1,
      "numerator": 177442,
      "denominator": 491222,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 36,
      "numerator": 178045,
      "denominator": 494494,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 35.2,
      "numerator": 171688,
      "denominator": 488051,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 34.8,
      "numerator": 166989,
      "denominator": 479207,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 34.6,
      "numerator": 163022,
      "denominator": 471514,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 32.8,
      "numerator": 118744,
      "denominator": 362474,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 34.1,
      "numerator": 132308,
      "denominator": 387744,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 35.1,
      "numerator": 155458,
      "denominator": 442488,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 35.9,
      "numerator": 171162,
      "denominator": 477420,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 37.2,
      "numerator": 183829,
      "denominator": 494348,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 38.3,
      "numerator": 192533,
      "denominator": 502974,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "contra-costa": {
@@ -3320,127 +5696,325 @@
      "value": 23,
      "numerator": 65956,
      "denominator": 286205,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 24.1,
      "numerator": 76407,
      "denominator": 316964,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 24.2,
      "numerator": 78603,
      "denominator": 324362,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 23.6,
      "numerator": 78298,
      "denominator": 332452,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 23.9,
      "numerator": 86385,
      "denominator": 361247,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 24.5,
      "numerator": 85979,
      "denominator": 351142,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 27.1,
      "numerator": 98957,
      "denominator": 364875,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 30.6,
      "numerator": 117768,
      "denominator": 384662,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 31.3,
      "numerator": 120952,
      "denominator": 387009,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 29.6,
      "numerator": 114096,
      "denominator": 385226,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 27.8,
      "numerator": 105177,
      "denominator": 378374,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 25.6,
      "numerator": 98300,
      "denominator": 384488,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 22.5,
      "numerator": 65744,
      "denominator": 292371,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 25.9,
      "numerator": 87444,
      "denominator": 337061,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 23.1,
      "numerator": 90378,
      "denominator": 391871,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 27,
      "numerator": 111882,
      "denominator": 413823,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 26.9,
      "numerator": 116176,
      "denominator": 432233,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 27.1,
      "numerator": 116537,
      "denominator": 430421,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "marin": {
@@ -3448,127 +6022,325 @@
      "value": 18.1,
      "numerator": 10684,
      "denominator": 59055,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 20,
      "numerator": 12289,
      "denominator": 61572,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 18.6,
      "numerator": 11142,
      "denominator": 59758,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 17.8,
      "numerator": 10684,
      "denominator": 59938,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 17.7,
      "numerator": 10702,
      "denominator": 60527,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 16.5,
      "numerator": 10484,
      "denominator": 63460,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 24.3,
      "numerator": 15321,
      "denominator": 63091,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 27,
      "numerator": 17813,
      "denominator": 65959,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 27.7,
      "numerator": 18162,
      "denominator": 65622,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 27.9,
      "numerator": 18189,
      "denominator": 65229,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 27.4,
      "numerator": 17633,
      "denominator": 64432,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 26.4,
      "numerator": 17711,
      "denominator": 67034,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 20
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 27.2,
      "numerator": 14056,
      "denominator": 51683,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 28.6,
      "numerator": 17209,
      "denominator": 60267,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 29.6,
      "numerator": 19954,
      "denominator": 67382,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 31.3,
      "numerator": 22792,
      "denominator": 72823,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 31.8,
      "numerator": 23997,
      "denominator": 75423,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 32.2,
      "numerator": 24812,
      "denominator": 76942,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "napa": {
@@ -3576,127 +6348,325 @@
      "value": 18.3,
      "numerator": 5957,
      "denominator": 32482,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 19.8,
      "numerator": 7039,
      "denominator": 35621,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 20.2,
      "numerator": 7317,
      "denominator": 36309,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 20.4,
      "numerator": 7578,
      "denominator": 37066,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2012": {
      "value": 19.4,
      "numerator": 7359,
      "denominator": 37907,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2013": {
      "value": 19.4,
      "numerator": 7592,
      "denominator": 39047,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 25.3,
      "numerator": 10246,
      "denominator": 40500,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 31.6,
      "numerator": 13907,
      "denominator": 44041,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 31.3,
      "numerator": 13413,
      "denominator": 42809,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 20
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 30.5,
      "numerator": 13081,
      "denominator": 42900,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 29.7,
      "numerator": 12630,
      "denominator": 42572,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 29.4,
      "numerator": 12559,
      "denominator": 42726,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 28.9,
      "numerator": 9796,
      "denominator": 33861,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 20
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 31.2,
      "numerator": 11610,
      "denominator": 37157,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 33.6,
      "numerator": 14189,
      "denominator": 42278,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 34.6,
      "numerator": 15585,
      "denominator": 45088,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 34.3,
      "numerator": 15916,
      "denominator": 46347,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 34.6,
      "numerator": 16111,
      "denominator": 46625,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "san-francisco": {
@@ -3704,127 +6674,325 @@
      "value": 20,
      "numerator": 35063,
      "denominator": 175107,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 21.1,
      "numerator": 38220,
      "denominator": 181434,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 21.2,
      "numerator": 38560,
      "denominator": 181683,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 20.9,
      "numerator": 39996,
      "denominator": 191579,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 24.4,
      "numerator": 48175,
      "denominator": 197612,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 27.5,
      "numerator": 54066,
      "denominator": 196752,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 33.1,
      "numerator": 66846,
      "denominator": 201981,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 37.8,
      "numerator": 83954,
      "denominator": 222078,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 41.6,
      "numerator": 93151,
      "denominator": 224118,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 40,
      "numerator": 88982,
      "denominator": 222289,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 37.8,
      "numerator": 80334,
      "denominator": 212660,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 33.9,
      "numerator": 69189,
      "denominator": 204372,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 34,
      "numerator": 50420,
      "denominator": 148173,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 34.7,
      "numerator": 55065,
      "denominator": 158815,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 34.7,
      "numerator": 62332,
      "denominator": 179427,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 37,
      "numerator": 74222,
      "denominator": 200535,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 37.4,
      "numerator": 78083,
      "denominator": 208547,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 38.8,
      "numerator": 83614,
      "denominator": 215581,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "san-mateo": {
@@ -3832,127 +7000,325 @@
      "value": 12.8,
      "numerator": 19372,
      "denominator": 150814,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 16.9,
      "numerator": 26995,
      "denominator": 159632,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 18,
      "numerator": 28616,
      "denominator": 158751,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 18.1,
      "numerator": 29890,
      "denominator": 164737,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 18.7,
      "numerator": 31810,
      "denominator": 169938,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 18.3,
      "numerator": 31461,
      "denominator": 171581,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 28.8,
      "numerator": 51675,
      "denominator": 179608,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 32.3,
      "numerator": 60690,
      "denominator": 188061,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 32,
      "numerator": 60207,
      "denominator": 188303,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 31.6,
      "numerator": 59518,
      "denominator": 188322,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 30.2,
      "numerator": 55557,
      "denominator": 184051,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 28.8,
      "numerator": 53405,
      "denominator": 185417,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 30.8,
      "numerator": 44317,
      "denominator": 143740,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 31.6,
      "numerator": 48442,
      "denominator": 153474,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 32.1,
      "numerator": 58143,
      "denominator": 181126,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 32.4,
      "numerator": 63465,
      "denominator": 195955,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 33.3,
      "numerator": 67682,
      "denominator": 202972,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 32.3,
      "numerator": 64497,
      "denominator": 199759,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "santa-clara": {
@@ -3960,127 +7326,325 @@
      "value": 20,
      "numerator": 66247,
      "denominator": 330512,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 21.1,
      "numerator": 76341,
      "denominator": 362317,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 22.1,
      "numerator": 81398,
      "denominator": 368303,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 22.2,
      "numerator": 84078,
      "denominator": 378988,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 21.8,
      "numerator": 85200,
      "denominator": 390459,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 20.8,
      "numerator": 87368,
      "denominator": 419244,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 26.8,
      "numerator": 119449,
      "denominator": 445009,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 31.6,
      "numerator": 148492,
      "denominator": 469354,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 38,
      "numerator": 178167,
      "denominator": 468627,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 36.3,
      "numerator": 169898,
      "denominator": 467582,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 35,
      "numerator": 159916,
      "denominator": 456990,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 32,
      "numerator": 145836,
      "denominator": 455447,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 31.6,
      "numerator": 112880,
      "denominator": 356863,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 33,
      "numerator": 132954,
      "denominator": 403362,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 34.5,
      "numerator": 168742,
      "denominator": 488624,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 34.8,
      "numerator": 181324,
      "denominator": 520300,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 36.7,
      "numerator": 196226,
      "denominator": 534528,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 34.8,
      "numerator": 186344,
      "denominator": 535416,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "solano": {
@@ -4088,127 +7652,325 @@
      "value": 34.3,
      "numerator": 36357,
      "denominator": 106048,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 34,
      "numerator": 43531,
      "denominator": 127901,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 32.9,
      "numerator": 46551,
      "denominator": 141673,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 33.3,
      "numerator": 48384,
      "denominator": 145111,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 33,
      "numerator": 50055,
      "denominator": 151709,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 34.4,
      "numerator": 54015,
      "denominator": 157080,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 38.9,
      "numerator": 65284,
      "denominator": 168003,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 42.1,
      "numerator": 75865,
      "denominator": 180410,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 42.5,
      "numerator": 77527,
      "denominator": 182547,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 40.9,
      "numerator": 75403,
      "denominator": 184359,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 38.7,
      "numerator": 70446,
      "denominator": 181813,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2019": {
      "value": 37.2,
      "numerator": 67656,
      "denominator": 181860,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 35.1,
      "numerator": 49977,
      "denominator": 142312,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 35.9,
      "numerator": 57075,
      "denominator": 158813,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 37,
      "numerator": 67654,
      "denominator": 182719,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2023": {
      "value": 36.8,
      "numerator": 68787,
      "denominator": 186810,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2024": {
      "value": 36.8,
      "numerator": 70542,
      "denominator": 191800,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 37.3,
      "numerator": 71527,
      "denominator": 191769,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "sonoma": {
@@ -4216,127 +7978,325 @@
      "value": 22.3,
      "numerator": 24781,
      "denominator": 110943,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 24.4,
      "numerator": 29295,
      "denominator": 120030,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 25,
      "numerator": 31041,
      "denominator": 124275,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 24.1,
      "numerator": 30004,
      "denominator": 124491,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 24.1,
      "numerator": 30486,
      "denominator": 126636,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 24.8,
      "numerator": 32213,
      "denominator": 129766,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 30.2,
      "numerator": 41480,
      "denominator": 137400,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 21,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 33.4,
      "numerator": 49455,
      "denominator": 148234,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2016": {
      "value": 33.5,
      "numerator": 52341,
      "denominator": 156346,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 31.8,
      "numerator": 49347,
      "denominator": 155368,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2018": {
      "value": 30.5,
      "numerator": 46751,
      "denominator": 153466,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 30.4,
      "numerator": 45847,
      "denominator": 150963,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 18,
+      "expected": 20
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 28.8,
      "numerator": 34430,
      "denominator": 119692,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 20
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 29.8,
      "numerator": 39416,
      "denominator": 132418,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 20,
+      "expected": 21
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2022": {
      "value": 32.5,
      "numerator": 49548,
      "denominator": 152235,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 33.4,
      "numerator": 54957,
      "denominator": 164761,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 19,
+      "expected": 21
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 33.4,
      "numerator": 57724,
      "denominator": 172741,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 34.9,
      "numerator": 61804,
      "denominator": 177203,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 1,
+      "expected": 1
+     },
+     "denominatorCoverage": {
+      "reported": 6,
+      "expected": 6
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "bay-area": {
@@ -4344,127 +8304,325 @@
      "value": 22.2,
      "numerator": 364487,
      "denominator": 1644328,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 183,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2009": {
      "value": 23.6,
      "numerator": 423941,
      "denominator": 1798838,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 183,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2010": {
      "value": 24,
      "numerator": 437844,
      "denominator": 1826001,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 182,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2011": {
      "value": 23.8,
      "numerator": 445257,
      "denominator": 1874098,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 184,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2012": {
      "value": 23.9,
      "numerator": 465382,
      "denominator": 1944553,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 183,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2013": {
      "value": 24.3,
      "numerator": 482429,
      "denominator": 1983368,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 185,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2014": {
      "value": 30.4,
      "numerator": 629408,
      "denominator": 2068021,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 180,
+      "expected": 189
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2015": {
      "value": 34,
      "numerator": 745386,
      "denominator": 2194021,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 178,
+      "expected": 189
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 35.8,
      "numerator": 791965,
      "denominator": 2209875,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 176,
+      "expected": 180
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2017": {
      "value": 34.6,
      "numerator": 760202,
      "denominator": 2199326,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 176,
+      "expected": 189
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 33.2,
      "numerator": 715433,
      "denominator": 2153565,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 178,
+      "expected": 189
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 31.4,
      "numerator": 673525,
      "denominator": 2143821,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 172,
+      "expected": 180
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2020": {
      "value": 30.3,
      "numerator": 500364,
      "denominator": 1651169,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 176,
+      "expected": 180
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2021": {
      "value": 31.8,
      "numerator": 581523,
      "denominator": 1829111,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 175,
+      "expected": 189
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 32.3,
      "numerator": 686398,
      "denominator": 2128150,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 176,
+      "expected": 189
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 33.6,
      "numerator": 764176,
      "denominator": 2277515,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 176,
+      "expected": 189
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 34.3,
      "numerator": 810175,
      "denominator": 2358939,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 54,
+      "expected": 54
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     },
     "2025": {
      "value": 34.4,
      "numerator": 817779,
      "denominator": 2376690,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "complete"
+     },
+     "numeratorCoverage": {
+      "reported": 9,
+      "expected": 9
+     },
+     "denominatorCoverage": {
+      "reported": 54,
+      "expected": 54
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible"
     }
    },
    "california": {
@@ -4472,129 +8630,327 @@
      "value": 26.1,
      "numerator": 2299043,
      "denominator": 8812523,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1106,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2009": {
      "value": 28.4,
      "numerator": 2737203,
      "denominator": 9639562,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1089,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2010": {
      "value": 28.7,
      "numerator": 2724596,
      "denominator": 9504649,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1097,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2011": {
      "value": 28.7,
      "numerator": 2834117,
      "denominator": 9884730,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1097,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2012": {
      "value": 28.7,
      "numerator": 2967090,
      "denominator": 10329321,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1101,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2013": {
      "value": 30.3,
      "numerator": 3229596,
      "denominator": 10650563,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1113,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2014": {
      "value": 38,
      "numerator": 4290192,
      "denominator": 11299620,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1075,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2015": {
      "value": 43.4,
      "numerator": 5234522,
      "denominator": 12072901,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1067,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2016": {
      "value": 45.6,
      "numerator": 5625152,
      "denominator": 12343153,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1065,
+      "expected": 1160
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2017": {
      "value": 44.8,
      "numerator": 5603946,
      "denominator": 12507005,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1069,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2018": {
      "value": 43.9,
      "numerator": 5364016,
      "denominator": 12220982,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1066,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2019": {
      "value": 43.4,
      "numerator": 5348788,
      "denominator": 12312596,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1064,
+      "expected": 1160
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2020": {
      "value": 41.4,
      "numerator": 3958534,
      "denominator": 9559371,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1064,
+      "expected": 1160
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2021": {
      "value": 42.6,
      "numerator": 4441270,
      "denominator": 10423932,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1069,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2022": {
      "value": 43.9,
      "numerator": 5174427,
      "denominator": 11776260,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1068,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2023": {
      "value": 44.5,
      "numerator": 5493283,
      "denominator": 12347029,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 1074,
+      "expected": 1218
+     },
+     "comparisonEligibility": "ineligible",
+     "rankingEligibility": "ineligible"
     },
     "2024": {
      "value": 44.2,
      "numerator": 5735063,
      "denominator": 12963659,
-     "denominatorSuppressedCells": 2,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 345,
+      "expected": 348
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible",
+     "denominatorSuppressedCells": 2
     },
     "2025": {
      "value": 43.1,
      "numerator": 5565236,
      "denominator": 12908940,
-     "denominatorSuppressedCells": 2,
-     "comparisonEligibility": "undetermined",
-     "rankingEligibility": "undetermined"
+     "completeness": {
+      "status": "partial"
+     },
+     "numeratorCoverage": {
+      "reported": 58,
+      "expected": 58
+     },
+     "denominatorCoverage": {
+      "reported": 346,
+      "expected": 348
+     },
+     "comparisonEligibility": "eligible",
+     "rankingEligibility": "eligible",
+     "denominatorSuppressedCells": 2
     }
    }
   },

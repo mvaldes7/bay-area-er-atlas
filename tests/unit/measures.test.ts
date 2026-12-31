@@ -52,6 +52,48 @@ Napa,2024,Other,,1,Cell suppressed for small numbers
     expect(values.napa["2024"]).toMatchObject({ value: 20, numerator: 20, denominator: 1000, denominatorSuppressedCells: 1 });
   });
 
+  it("publishes coverage and applies eligibility for a partially suppressed county", () => {
+    const { values } = buildAmaRate(disp);
+    expect(values.marin["2024"]).toMatchObject({
+      numeratorCoverage: { reported: 0, expected: 1 },
+      denominatorCoverage: { reported: 1, expected: 3 },
+      completeness: { status: "unavailable" },
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    });
+  });
+
+  it("does not turn an unannotated blank numerator into zero", () => {
+    const text = `Patient County,Service year,Disposition,Encounters,AnnotationCode,AnnotationDesc
+Marin,2024,Routine (Home),900,,
+Marin,2024,Left Against Medical Advice,,,
+Marin,2024,Other,100,,
+`;
+    const cell = buildAmaRate(text).values.marin["2024"];
+    expect(cell).toMatchObject({
+      value: null,
+      numerator: null,
+      denominator: 1000,
+      missing: "no_data",
+      numeratorCoverage: { reported: 0, expected: 1 },
+      completeness: { status: "unavailable" },
+    });
+  });
+
+  it("returns null for a zero denominator", () => {
+    const text = `Patient County,Service year,Disposition,Encounters,AnnotationCode,AnnotationDesc
+Marin,2024,Left Against Medical Advice,0,,
+`;
+    const cell = buildAmaRate(text).values.marin["2024"];
+    expect(cell).toMatchObject({
+      value: null,
+      numerator: null,
+      denominator: 0,
+      missing: "no_data",
+      completeness: { status: "unavailable" },
+    });
+  });
+
   it("treats a PQI row marked suppressed as suppressed even if a rate is printed", () => {
     const pqi = `Year,County,PQI,PQIDescription,Count_ICD9,Population_ICD9,ObsRate_ICD9,RiskAdjRate_ICD9,Count_ICD10,Population_ICD10,ObsRate_ICD10,RiskAdjRate_ICD10,AnnotationCode,AnnotationDesc
 2016,Marin,15,Asthma,,,,,,,11.1,22.1,1,Cell suppressed for small numbers

@@ -25,6 +25,11 @@ export interface Completeness {
   status: CompletenessStatus;
 }
 
+export interface CoverageCount {
+  reported: number;
+  expected: number;
+}
+
 export interface MeasureRegistry {
   description: string;
   formula: string;
@@ -61,6 +66,10 @@ export interface Cell {
   coverage?: string;
   /** Completeness of this cell. Not the partial-year `coverage` field. Omitted until M7-4 computes coverage. */
   completeness?: Completeness;
+  /** Reported source cells for the numerator, as a count out of all expected cells. */
+  numeratorCoverage?: CoverageCount;
+  /** Reported source cells for the denominator, as a count out of all expected cells. */
+  denominatorCoverage?: CoverageCount;
   qualityFlags?: string[];
   /** Every published cell sets both eligibility fields. Currently "undetermined" until Q-A1 and Q-A2 are decided. */
   comparisonEligibility?: Eligibility;
