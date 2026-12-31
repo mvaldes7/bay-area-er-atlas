@@ -21,9 +21,7 @@ These rules apply to everyone who works in this repo: Builder, Architect, Produc
 
 ## UI
 
-- **Every UI PR applies the web-interface-guidelines and make-interfaces-feel-better skills** and says so in the PR body.
-- House rules win over the skills: 44px mobile hit areas, inputs 16px or larger, sentence case, no emojis, no paid fonts, no motion libraries (use CSS).
-- The map must stay keyboard accessible, with a list or table alternative.
+Design rules and the current visual system are in [DESIGN.md](DESIGN.md). Before any UI work, read DESIGN.md and apply the web-interface-guidelines and make-interfaces-feel-better skills; note both in the PR body.
 
 ## Data rules (from Architect)
 
