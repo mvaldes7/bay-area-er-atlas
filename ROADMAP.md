@@ -263,3 +263,10 @@ Mike: "go ahead and implement both" (MIT license) and "in that same PR ... clean
 - A-25 marked done (shipped in PR 6).
 - M2-19 marked drafted (`docs/clinical-evidence.md` from PR 8); waiting on citation verification and clinician review.
 - PR #3's REV-066 notes logged as A-29 to A-31.
+
+## Design fixes from DESIGN.md (Dec 30, 2026)
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| A-39 | **Define consistent type, spacing and radius scales.** `src/app/globals.css` has no type or spacing tokens; font sizes, margins, padding and gaps are written per selector. Radius tokens `--radius-lg`, `--radius-md` and `--radius-sm` exist, but badges use 999px, legend swatches 3px and the preliminary-point key 50%. Define type and spacing scales and bring the remaining radii into the existing radius scale, keeping circular shapes where intended. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead). | UI | Planned |
+| A-40 | **Replace hard-coded colors with color tokens.** Move literal colors in `src/app/globals.css` to tokens: the select hover border `#aaa28e`, button hover background `#f2f6f5`, badge colors (`#cda86a`, `#fff4d6`, `#6f4e10`), trend-break badge colors (`#c79a4b`, `#fff8e7`, `#805a16`), map background `#edf1ed`, selected table row `#f4eadf` and chart gridlines `#ded9cc`. The select arrow uses `#46555c`, slightly different from `--ink-soft` (`#46545c`); reconcile the two. Also cover the suppressed-county hatch in `src/components/CountyMap.tsx` and the matching legend swatch. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead). | UI | Planned |
