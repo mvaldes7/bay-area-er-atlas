@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "data:build": "tsx scripts/pipeline/build.ts",
+    "data:coverage": "tsx scripts/coverage-report.ts",
     "data:check": "tsx scripts/pipeline/build.ts && tsx scripts/pipeline/check.ts && git diff --exit-code -- public/data",
     "geo:build": "bash scripts/geo/build-counties.sh",
     "test": "vitest run",

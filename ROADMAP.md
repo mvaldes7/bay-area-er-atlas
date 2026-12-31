@@ -91,7 +91,7 @@ Suggested order: M7-1 → M7-2; then A (M7-3 to M7-7). The source investigations
 
 | ID | Size | Task | Output | Depends on | Status |
 |---|---|---|---|---|---|
-| M7-3 | S | Define expected cells for each dataset, year, and county, distinguishing reported, suppressed, unannotated blank, and absent rows. Define how absent pre-2024 payer categories are interpreted. Record Mike's decision on minimum coverage for partial and withheld values (Q-A1, Q-A2). No numeric threshold is set yet. | Coverage policy in `docs/data-sources.md` | M7-1 | Planned |
+| M7-3 | S | Define expected cells for each dataset, year, and county, distinguishing reported, suppressed, unannotated blank, and absent rows. Define how absent pre-2024 payer categories are interpreted. Record Mike's decision on minimum coverage for partial and withheld values (Q-A1, Q-A2). | Coverage policy in `docs/data-sources.md` | M7-1 | Done (not deployed): expected cells, cell classes, and absent-cell counts are documented in `docs/data-sources.md` and checked by `pnpm data:check` (and printed by `pnpm data:coverage`). Mike decided Q-A1 and Q-A2 (relayed by Product Lead, Dec 30, 2026): comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label; below that, show the reported counts with a clear incomplete label and no estimates. The threshold is `0.95`. Applying it is M7-4 and M7-6. Mike's decision on absent rows, relayed by Product Lead on Dec 30, 2026: "Count an absent category row as a covered zero only when that county-year's reported categories sum exactly to its total; otherwise count it as not covered, and document the evidence" |
 | M7-4 | L | Update `categoryShare()` and `aggregateShare()` to publish separate numerator and denominator coverage, completeness status, and eligibility. Keep all-suppressed results marked as suppressed; return null when no numerator cell is reported or the denominator is zero; never treat a blank numerator as zero. Exclude suppressed cells as today, without imputation. | `scripts/pipeline/measures.ts`, `public/data/atlas.json` | M7-2, M7-3 | Planned |
 | M7-5 | M | Audit all existing regional totals and shares, including visit totals and PQI. Add coverage metadata to `buildEdRate()`, including missing county populations, and keep Bay Area PQI unpublished. Add regional comparison queries to the SQL checks. Report every published value or label that changes. | Audit notes, `sql/04_atlas_measures.sql` | M7-4 | Planned |
 | M7-6 | M | Show visible completeness labels on the map, county table, county detail, regional comparisons, and trend charts. Hide precise values, ranks, and differences from the Bay Area when coverage is inadequate. Replace the note that an incomplete figure "may be slightly off". Include desktop and mobile accessibility tests. | `src/components/`, e2e tests | M7-4 | Planned |
@@ -130,17 +130,17 @@ Avoid drawing continuous trends across the 2023–2024 change without a reviewed
 
 ### Decisions needed from Mike
 
-| ID | Question | Blocks |
-|---|---|---|
-| Q-A1 | What minimum coverage makes a rate or share eligible for comparison or ranking? Should numerator and denominator have separate thresholds, and should any partial value be allowed with a label? (From expansion plan section 15.) | M7-3, M7-4, M7-6 |
-| Q-A2 | When coverage is inadequate, should the site show only "Not enough data", or also show the reported counts with a clear label? Should bounded estimates be ruled out entirely? | M7-3, M7-6 |
-| Q-B1 | What is the authoritative explanation for the 244-encounter 2025 difference? (From expansion plan section 15.) If HCAI documentation does not explain it, can the site continue publishing with an explicit unresolved status? | M7-8, M7-17 |
-| Q-B2 | Does Mike want to contact HCAI about the differences and the payer crosswalk? | M7-8, M7-12 |
-| Q-B3 | Keep the current payer denominator (sum of reported payer encounters), or also publish a separately labeled share using the sex-file total? | M7-10 |
-| Q-C1 | Should the Medi-Cal trend stay continuous across 2023–2024 with a methodology note, or break there until HCAI confirms the definition is unchanged? | M7-14 |
-| Q-C2 | Should the canonical payer groups be HCAI's six 2024–2025 categories or the five groups in the existing SQL function, and how should pre-2024 "Invalid/Blank" payers be represented? | M7-13, M7-15 |
-| Q-S1 | What level of human review is required before publishing crosswalks and public-facing explanations? (From expansion plan section 15.) | M7-13, M7-17 |
-| Q-S2 | Should the first source register and Data Inspector cover only the ED measures in A–C, or all published measures, as planned in M7-16? | M7-1, M7-16 |
+| ID | Question | Blocks | Decision |
+|---|---|---|---|
+| Q-A1 | What minimum coverage makes a rate or share eligible for comparison or ranking? Should numerator and denominator have separate thresholds, and should any partial value be allowed with a label? (From expansion plan section 15.) | M7-3, M7-4, M7-6 | Answered (Mike, relayed by Product Lead, Dec 30, 2026): "Q-A1: allow comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label" |
+| Q-A2 | When coverage is inadequate, should the site show only "Not enough data", or also show the reported counts with a clear label? Should bounded estimates be ruled out entirely? | M7-3, M7-6 | Answered (Mike, relayed by Product Lead, Dec 30, 2026): "Q-A2: show the reported counts with a clear incomplete label; no estimates" |
+| Q-B1 | What is the authoritative explanation for the 244-encounter 2025 difference? (From expansion plan section 15.) If HCAI documentation does not explain it, can the site continue publishing with an explicit unresolved status? | M7-8, M7-17 | Open |
+| Q-B2 | Does Mike want to contact HCAI about the differences and the payer crosswalk? | M7-8, M7-12 | Open |
+| Q-B3 | Keep the current payer denominator (sum of reported payer encounters), or also publish a separately labeled share using the sex-file total? | M7-10 | Open |
+| Q-C1 | Should the Medi-Cal trend stay continuous across 2023–2024 with a methodology note, or break there until HCAI confirms the definition is unchanged? | M7-14 | Open |
+| Q-C2 | Should the canonical payer groups be HCAI's six 2024–2025 categories or the five groups in the existing SQL function, and how should pre-2024 "Invalid/Blank" payers be represented? | M7-13, M7-15 | Open |
+| Q-S1 | What level of human review is required before publishing crosswalks and public-facing explanations? (From expansion plan section 15.) | M7-13, M7-17 | Open |
+| Q-S2 | Should the first source register and Data Inspector cover only the ED measures in A–C, or all published measures, as planned in M7-16? | M7-1, M7-16 | Open |
 
 ## Mission and narrative review
 

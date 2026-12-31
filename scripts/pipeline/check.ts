@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvRecords, parseNumber } from "./csv";
 import { BAY_AREA_COUNTIES, ICD_BREAK, PQI_PARTIAL_YEAR, RAW_FILES } from "./constants";
+import { checkCoveragePolicy } from "./coverage";
 import { checkQualityContract, checkSourceRegister, readSourceRegister } from "./foundation";
 import type { Atlas } from "./types";
 
@@ -84,6 +85,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     ...checkAtlasInvariants(atlas, readFileSync(join(root, RAW_FILES.pqi), "utf8")),
     ...checkSourceRegister(register, atlas.sources, root),
     ...checkQualityContract(atlas, register),
+    ...checkCoveragePolicy(root),
   ];
   if (problems.length) {
     console.error(`Data invariants failed (${problems.length}):\n- ${problems.slice(0, 30).join("\n- ")}`);
