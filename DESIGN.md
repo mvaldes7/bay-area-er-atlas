@@ -181,12 +181,8 @@ These are recorded as they exist; this document does not change them.
 ## Reference
 
 - [Refero Styles](https://styles.refero.design/) is the place to pick a visual reference.
-- Chosen reference: Not chosen yet (Mike's decision)
-- Existing internal references: the [design audit](docs/design-audit.md) from Nov 29, 2026 and the accessibility requirements in [docs/project-plan.md](docs/project-plan.md). The repo does not link to an external visual reference or mockup.
+- Chosen reference: [Steep](https://styles.refero.design/style/75fdb89f-ca64-41b3-af36-7a78bd09448e)
 
-## External references
-
-Refero Styles suggestions from Researcher, relayed by Product Lead, Dec 30, 2026. These are candidates waiting for Mike's pick. Use them only as visual references; don't copy tokens, values or other details from them.
-
-- Function: https://styles.refero.design/style/21b71be3-78a0-4681-a5b9-64cc4b40eb67 (strong fit)
-- Steep: https://styles.refero.design/style/75fdb89f-ca64-41b3-af36-7a78bd09448e (runner-up)
+  - Mike: "Steep for er atals." (Dec 30, 2026, relayed by Product Lead).
+  - Use this reference only as a visual guide. Keep the existing tokens and don't copy values from Refero.
+- Existing internal references: the [design audit](docs/design-audit.md) from Nov 29, 2026 and the accessibility requirements in [docs/project-plan.md](docs/project-plan.md).

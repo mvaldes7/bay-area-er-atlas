@@ -14,7 +14,7 @@ Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **
 | M0-4 | Copy `sql/` and DATA_INVENTORY into repo; data-sources doc (sources, DOF derivation, licenses, date accessed) | `sql/`, `docs/` | Done (PR 1, merged 62ed57b) |
 | M0-5 | AGENTS.md team working rules, plus CLAUDE.md and `.cursor/rules` pointers | AGENTS.md | Done (PR 1, merged 62ed57b) |
 | M0-6 | Add the "After a work item ships: roadmap and deploy log" checklist to `AGENTS.md` and a pointer in `CLAUDE.md`, so agents keep statuses here current and log each production deploy in `docs/deploy.md` and the M3-2 deploy log. Mike: "yes" (to adding the same rules to the other app repos; relayed by Product Lead). | `AGENTS.md`, `CLAUDE.md` | Done (PR 12, merged 58750d5) |
-| M0-7 | Add `DESIGN.md` documenting the current visual system and move the design rules there from `AGENTS.md` | `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` | Done (this PR; documentation only, no code or style changes) |
+| M0-7 | Add `DESIGN.md` documenting the current visual system and move the design rules there from `AGENTS.md` | `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` | Done (this PR; documentation only, no code or style changes); visual reference recorded: Steep (Dec 30, 2026) |
 
 ## M1 Data
 
