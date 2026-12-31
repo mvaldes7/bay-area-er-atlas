@@ -44,8 +44,9 @@ The site never talks to a database. SQL Server is the analysis layer on Mike's m
 
 `schemaVersion` stays `1`. The pipeline now requires cell `comparisonEligibility` and `rankingEligibility` on every cell, with the value `"undetermined"`. Readers can treat both fields as additive, because existing fields keep their meaning. Cell `completeness` and `qualityFlags` are still optional.
 
-- `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). Completeness is not filled in until coverage is computed in M7-4.
+- `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). M7-4 fills completeness for `ama_rate` and `medi_cal_share`.
 - `qualityFlags` may be stored on a cell later. `completeness.status` is `complete`, `partial`, or `unavailable`.
+- M7-4 category aggregates publish `numeratorCoverage` and `denominatorCoverage` with reported and expected source-cell counts. `comparisonEligibility` and `rankingEligibility` are `eligible` or `ineligible` under the 95% policy; suppressed or missing values remain unavailable.
 - Every published cell explicitly sets `comparisonEligibility` and `rankingEligibility` to `undetermined`. Validation fails if either field is missing or has another value. These fields do not affect the current UI.
 - Each measure has a `registry` object with formula, numerator, denominator, geography, grain, valid years, population scope, source ids, source versions (SHA-256), suppression behavior, comparability, and quality flags.
 - `comparisonEligibility` and `rankingEligibility` are `undetermined`. No numeric coverage threshold is set, because Q-A1 and Q-A2 are still open.
