@@ -1,5 +1,5 @@
 /**
- * M7-3 coverage policy support: classify ED source cells and count expected cells.
+ * Coverage policy support: classify ED source cells and count expected cells.
  *
  * This module only reads the three ED county files. It does not change published
  * atlas.json. Mike's recorded decisions are in COVERAGE_POLICY.
@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BAY_AREA_COUNTIES, NON_RESIDENT_ED_COUNTIES, RAW_FILES } from "./constants";
-import { parseCsv } from "./csv";
+import { parseCsv, parseCsvRecords, parseNumber } from "./csv";
 import { readSourceRegister } from "./foundation";
 
 export type CellClass = "reported" | "suppressed" | "unannotatedBlank" | "absent";
@@ -500,8 +500,8 @@ function reportedCount(
 
 /**
  * Informational tier counts for published ED values. Does not write atlas.json.
- * ed_rate uses sex-file cells for the numerator. Its denominator is population;
- * every published ed_rate cell has a population, so denominator coverage is treated as 100%.
+ * ED-rate population coverage uses county population rows for county and Bay Area
+ * values, and the statewide row for California.
  */
 export function informationalTierCounts(root: string): TierCount[] {
   const sex = loadDataset(root, RAW_FILES.edSex, "Gender");
@@ -510,8 +510,24 @@ export function informationalTierCounts(root: string): TierCount[] {
   const confirmedSex = confirmedCountyYears(sex, disposition);
   const confirmedPayer = confirmedCountyYears(payer, sex);
   const confirmedDisposition = confirmedCountyYears(disposition, sex);
+  const population = new Set(
+    parseCsvRecords(readFileSync(join(root, RAW_FILES.population), "utf8"))
+      .filter((row) => {
+        const value = parseNumber(row["population"]);
+        return value !== null && value > 0;
+      })
+      .map((row) => `${row["county"]}|${row["year"]}`),
+  );
   const bay = BAY_AREA_COUNTIES.map((c) => c.name);
-  const california = disposition.areas.filter((a) => !NON_RESIDENT_ED_COUNTIES.has(a)).sort();
+  const california = [
+    ...new Set([
+      ...sex.areas,
+      ...disposition.areas,
+      ...[...population].map((key) => key.split("|")[0]),
+    ]),
+  ]
+    .filter((area) => !NON_RESIDENT_ED_COUNTIES.has(area) && area !== "California")
+    .sort();
 
   const targets: { slug: string; areas: string[]; group: "county" | "regional" }[] = [
     ...BAY_AREA_COUNTIES.map((c) => ({ slug: c.slug, areas: [c.name], group: "county" as const })),
@@ -551,7 +567,9 @@ export function informationalTierCounts(root: string): TierCount[] {
       ds: sex,
       numerator: (year) => sex.categories.get(year) ?? [],
       denominator: (year) => sex.categories.get(year) ?? [],
-      years: [...sex.categories.keys()].filter((y) => y >= 2010).sort((a, b) => a - b),
+      years: [...sex.categories.keys()]
+        .filter((y) => y >= 2010 && population.has(`California|${y}`))
+        .sort((a, b) => a - b),
       populationDenominator: true,
       confirmed: confirmedSex,
     },
@@ -572,7 +590,12 @@ export function informationalTierCounts(root: string): TierCount[] {
         for (const year of spec.years) {
           const num = reportedCount(spec.ds, target.areas, year, spec.numerator(year), spec.confirmed);
           const den = spec.populationDenominator
-            ? { reported: target.areas.length, expected: target.areas.length }
+            ? target.slug === "california"
+              ? { reported: population.has(`California|${year}`) ? 1 : 0, expected: 1 }
+              : {
+                  reported: target.areas.filter((area) => population.has(`${area}|${year}`)).length,
+                  expected: target.areas.length,
+                }
             : reportedCount(spec.ds, target.areas, year, spec.denominator(year), spec.confirmed);
           const tier = coverageTier(num.reported, num.expected, den.reported, den.expected);
           counts.cells++;

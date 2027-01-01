@@ -88,10 +88,10 @@ describe("quality contract and measure registry (M7-2)", () => {
     expect(cell.completeness).toBeUndefined();
   });
 
-  it("rejects an eligibility decision while the threshold is undecided", () => {
+  it("keeps registry-level eligibility undetermined", () => {
     const broken = structuredClone(atlas);
     broken.measures[0].registry!.comparisonEligibility = "eligible";
-    expect(checkQualityContract(broken, register).join("\n")).toContain("eligibility must stay undetermined");
+    expect(checkQualityContract(broken, register).join("\n")).toContain("registry-level eligibility must stay undetermined");
   });
 });
 
@@ -258,7 +258,7 @@ describe("quality contract validation (REV-077)", () => {
   const cellOf = (a: Atlas) => a.values.pqi_90.alameda["2015"];
 
   it("marks non-category and category cell eligibility by the M7-4 contract", () => {
-    for (const measure of ["ed_rate", "pqi_15", "pqi_90"]) {
+    for (const measure of ["pqi_15", "pqi_90"]) {
       for (const byArea of Object.values(atlas.values[measure])) {
         for (const cell of Object.values(byArea)) {
           expect(cell.comparisonEligibility).toBe("undetermined");
@@ -266,7 +266,7 @@ describe("quality contract validation (REV-077)", () => {
         }
       }
     }
-    for (const measure of ["ama_rate", "medi_cal_share"]) {
+    for (const measure of ["ed_rate", "ama_rate", "medi_cal_share"]) {
       let count = 0;
       for (const byArea of Object.values(atlas.values[measure])) {
         for (const cell of Object.values(byArea)) {
@@ -310,6 +310,23 @@ describe("quality contract validation (REV-077)", () => {
       "completeness must be complete, partial, or unavailable",
     );
   });
+
+  it.each(["numeratorCoverage", "denominatorCoverage"] as const)(
+    "requires valid %s for ED rate cells",
+    (field) => {
+      const broken = structuredClone(atlas);
+      const cell = broken.values.ed_rate.alameda["2025"];
+      delete cell[field];
+      expect(checkQualityContract(broken, register).join("\n")).toContain(
+        `ed_rate alameda 2025: ${field} missing`,
+      );
+      const invalid = structuredClone(atlas);
+      invalid.values.ed_rate.alameda["2025"][field] = { reported: 2, expected: 1 };
+      expect(checkQualityContract(invalid, register).join("\n")).toContain(
+        `ed_rate alameda 2025: ${field}.reported cannot exceed expected`,
+      );
+    },
+  );
 
   it("allows the documented DOF and PQI sources before they are registered", () => {
     const ids = atlas.measures.flatMap((m) => m.registry!.sourceIds);

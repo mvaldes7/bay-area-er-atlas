@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Bay Area ER Atlas published JSON (partial documentation)",
-  "description": "Partial documentation only. This file is not executed by pnpm data:check. Enforced validation is in scripts/pipeline/check.ts and scripts/pipeline/foundation.ts. schemaVersion stays 1. The pipeline now requires cell comparisonEligibility and rankingEligibility on every cell, with the value \"undetermined\". Readers can treat both fields as additive, because existing fields keep their meaning.",
+  "description": "Partial documentation only. This file is not executed by pnpm data:check. Enforced validation is in scripts/pipeline/check.ts and scripts/pipeline/foundation.ts. schemaVersion stays 1. Coverage-based ED cells use eligible or ineligible comparison and ranking eligibility; other measures remain undetermined. These fields are additive.",
   "type": "object",
   "required": [
     "schemaVersion",

@@ -94,7 +94,7 @@ export function linkRegisterIds(sources: SourceFile[], register?: SourceRegister
 }
 
 const ELIGIBILITY_NOTE =
-  "Comparison and ranking eligibility are undetermined until a minimum coverage threshold is decided (Q-A1, Q-A2).";
+  "Measure-level comparison and ranking eligibility remain undetermined. Cell eligibility is computed from coverage under the 95% policy for applicable ED measures.";
 
 function versionOf(atlas: Atlas, path: string): { path: string; sha256: string } {
   const found = atlas.sources.find((s) => s.path === path);
@@ -213,7 +213,7 @@ export function attachMeasureRegistry(atlas: Atlas): void {
     if (!entry) throw new Error(`No measure registry entry for ${measure.id}`);
     measure.registry = entry;
   }
-  // Explicit on every cell. M7-4 sets per-cell eligibility from coverage;
+  // Explicit on every cell. M7-4 and M7-5 set per-cell eligibility from coverage;
   // missing coverage metadata means the shared quality contract will fail.
   for (const byArea of Object.values(atlas.values)) {
     for (const byYear of Object.values(byArea)) {
@@ -503,7 +503,7 @@ export function checkQualityContract(atlas: Atlas, register: SourceRegister): st
       if (!r[key]) problems.push(`${measure.id}: registry ${key} missing`);
     }
     if (r.comparisonEligibility !== "undetermined" || r.rankingEligibility !== "undetermined") {
-      problems.push(`${measure.id}: eligibility must stay undetermined until Q-A1 and Q-A2 are decided`);
+      problems.push(`${measure.id}: registry-level eligibility must stay undetermined`);
     }
     problems.push(...checkRegistrySources(measure.id, r, register));
     for (const v of Array.isArray(r.sourceVersions) ? r.sourceVersions : []) {
@@ -516,7 +516,8 @@ export function checkQualityContract(atlas: Atlas, register: SourceRegister): st
     for (const [area, byYear] of Object.entries(byArea)) {
       for (const [year, cell] of Object.entries(byYear)) {
         const where = `${measure} ${area} ${year}`;
-        const allowsCoverageEligibility = measure === "ama_rate" || measure === "medi_cal_share";
+        const allowsCoverageEligibility =
+          measure === "ed_rate" || measure === "ama_rate" || measure === "medi_cal_share";
         if (
           allowsCoverageEligibility
             ? !["eligible", "ineligible"].includes(cell.comparisonEligibility ?? "")

@@ -41,6 +41,17 @@ describe("pipeline output on the real HCAI files", () => {
     expect(v("pqi_90", "california", 2024).value).toBe(964.4);
   });
 
+  it("keeps Bay Area PQI unpublished and uses the statewide PQI source row", () => {
+    for (const id of ["pqi_90", "pqi_15"]) {
+      for (const year of atlas.measures.find((m) => m.id === id)!.years) {
+        expect(v(id, "bay-area", year)).toMatchObject({
+          value: null,
+          missing: "not_published",
+        });
+      }
+    }
+  });
+
   it("never stores a suppressed cell as a number", () => {
     let suppressed = 0;
     for (const byArea of Object.values(atlas.values)) {

@@ -132,7 +132,7 @@ Mike's decisions, relayed by Product Lead on Dec 30, 2026:
 
 > Q-A2: show the reported counts with a clear incomplete label; no estimates
 
-In `scripts/pipeline/coverage.ts`, `COVERAGE_POLICY.minimumCoverage` is `0.95`. `inadequateCoverageDisplay` records "reported counts with a clear incomplete label; no estimates". The status is `decided by Mike, relayed by Product Lead on Dec 30, 2026`. Published `comparisonEligibility` and `rankingEligibility` stay `undetermined` until M7-4 applies this policy.
+In `scripts/pipeline/coverage.ts`, `COVERAGE_POLICY.minimumCoverage` is `0.95`. `inadequateCoverageDisplay` records "reported counts with a clear incomplete label; no estimates". The status is `decided by Mike, relayed by Product Lead on Dec 30, 2026`. M7-4 and M7-5 apply this policy to AMA, Medi-Cal share, and ED visit rates; other measures remain `undetermined` until separately assessed.
 
 ### What a cell is
 
@@ -400,7 +400,7 @@ A covered cell is a **reported** cell or an absent cell confirmed as zero by the
 
 - `ama_rate`: the numerator cells are the `Left Against Medical Advice` disposition cells, one per county in the area. The denominator cells are every expected disposition category for those counties.
 - `medi_cal_share`: the numerator cells are the `Medi-Cal` payer cells, one per county in the area. The denominator cells are every expected payer category for those counties.
-- `ed_rate`: the numerator cells are every expected sex category for the counties in the area. The denominator is the DOF population, not an ED category cell. When the population is present, denominator coverage is 100%. No published `ed_rate` cell is missing its population.
+- `ed_rate`: the numerator cells are every expected sex category for the counties in the area. An absent category counts as covered zero only when its county-year's reported sex total matches the complete disposition total. The denominator is the DOF population, not an ED category cell: Bay Area coverage counts available county populations out of nine, county coverage is one population out of one, and California uses its statewide population row. Missing populations are not added as zero.
 - PQI rates are HCAI's published rates, not sums of ED category cells. This cell coverage is not applied to PQI here.
 
 For a county, the area is that county. For the Bay Area, the area is the 9 Bay Area counties. For California, the area is the 58 California counties.
