@@ -117,6 +117,99 @@ export function checkCoverageInvariants(atlas: Atlas): string[] {
   return problems;
 }
 
+export const DOCUMENTED_PAYER_DIFFERENCES: Record<string, number> = {
+  "california|2009": 5,
+  "alameda|2024": 188,
+  "contra-costa|2024": 29,
+  "marin|2024": 5,
+  "san-francisco|2024": 100,
+  "san-mateo|2024": 36,
+  "santa-clara|2024": 13,
+  "solano|2024": 85,
+  "sonoma|2024": 1,
+  "bay-area|2024": 457,
+  "california|2024": 3923,
+  "alameda|2025": 34,
+  "contra-costa|2025": 28,
+  "marin|2025": 2,
+  "napa|2025": 2,
+  "san-francisco|2025": 65,
+  "san-mateo|2025": 42,
+  "santa-clara|2025": 14,
+  "solano|2025": 55,
+  "sonoma|2025": 2,
+  "bay-area|2025": 244,
+  "california|2025": 4206,
+};
+
+/**
+ * M7-11 invariants:
+ * - Structured payer reconciliation must cover every year and area of medi_cal_share.
+ * - Any new or changed difference that is not documented fails CI.
+ * - Documented unresolved differences may publish only with a warning.
+ */
+export function checkPayerReconciliation(atlas: Atlas): string[] {
+  const problems: string[] = [];
+  const entries = atlas.payerReconciliation;
+  if (!Array.isArray(entries) || entries.length === 0) {
+    return ["payerReconciliation: structured reconciliation missing"];
+  }
+
+  const payerMeasure = atlas.measures.find((m) => m.id === "medi_cal_share");
+  const expectedAreas = [...BAY_AREA_COUNTIES.map((c) => c.slug), BAY_AREA.slug, CALIFORNIA.slug];
+  const byKey = new Map<string, (typeof entries)[number]>();
+
+  for (const entry of entries) {
+    const key = `${entry.area}|${entry.year}`;
+    if (byKey.has(key)) {
+      problems.push(`payerReconciliation ${key}: duplicate reconciliation entry`);
+      continue;
+    }
+    byKey.set(key, entry);
+
+    if (entry.sexTotal - entry.payerTotal !== entry.difference) {
+      problems.push(`payerReconciliation ${key}: signed difference (${entry.difference}) does not equal sexTotal - payerTotal`);
+    }
+    if (!entry.sexSourceVersion || !entry.payerSourceVersion || !entry.explanationRef) {
+      problems.push(`payerReconciliation ${key}: source versions or explanationRef missing`);
+    }
+
+    const documented = DOCUMENTED_PAYER_DIFFERENCES[key];
+    if (entry.difference === 0) {
+      if (documented !== undefined) {
+        problems.push(`payerReconciliation ${key}: documented difference (${documented}) changed to 0`);
+      }
+      if (entry.resolutionStatus !== "matched") {
+        problems.push(`payerReconciliation ${key}: zero difference must have resolutionStatus matched`);
+      }
+    } else {
+      if (documented === undefined) {
+        problems.push(`payerReconciliation ${key}: undocumented payer vs sex difference (${entry.difference})`);
+      } else if (entry.difference !== documented) {
+        problems.push(`payerReconciliation ${key}: documented difference (${documented}) changed to ${entry.difference}`);
+      }
+      if (entry.resolutionStatus === "matched") {
+        problems.push(`payerReconciliation ${key}: non-zero difference cannot have resolutionStatus matched`);
+      }
+      if (entry.resolutionStatus === "unresolved" && !entry.warning) {
+        problems.push(`payerReconciliation ${key}: unresolved difference must publish with a warning`);
+      }
+    }
+  }
+
+  if (payerMeasure) {
+    for (const year of payerMeasure.years) {
+      for (const area of expectedAreas) {
+        if (!byKey.has(`${area}|${year}`)) {
+          problems.push(`payerReconciliation ${area}|${year}: missing reconciliation entry`);
+        }
+      }
+    }
+  }
+
+  return problems;
+}
+
 export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
   const problems: string[] = [];
 
@@ -180,6 +273,7 @@ export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
   }
 
   problems.push(...checkCoverageInvariants(atlas));
+  problems.push(...checkPayerReconciliation(atlas));
 
   return problems;
 }

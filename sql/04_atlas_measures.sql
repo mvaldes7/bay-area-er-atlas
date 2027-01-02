@@ -248,3 +248,61 @@ WHERE p.PqiCode IN ('90', '15')
 GROUP BY p.PqiCode, p.YearValue
 ORDER BY p.PqiCode, p.YearValue;
 GO
+
+/* A6) Payer vs. sex file reconciliation (M7-9) for every year, Bay Area county,
+       Bay Area total, and California resident total. Keeps visit totals and
+       payer denominators independent while exposing signed differences. */
+WITH sex_county AS (
+    SELECT PatientCounty, ServiceYear, SUM(Encounters) AS sex_total
+    FROM dbo.fact_ed_sex
+    GROUP BY PatientCounty, ServiceYear
+),
+payer_county AS (
+    SELECT
+        PatientCounty,
+        ServiceYear,
+        SUM(COALESCE(Encounters, 0)) AS payer_total,
+        SUM(CASE WHEN AnnotationCode IS NOT NULL THEN 1 ELSE 0 END) AS payer_suppressed_cells
+    FROM dbo.fact_ed_expected_payer
+    GROUP BY PatientCounty, ServiceYear
+),
+disp_county AS (
+    SELECT
+        PatientCounty,
+        ServiceYear,
+        SUM(COALESCE(Encounters, 0)) AS disposition_total,
+        SUM(CASE WHEN AnnotationCode IS NOT NULL THEN 1 ELSE 0 END) AS disposition_suppressed_cells
+    FROM dbo.fact_ed_disposition
+    GROUP BY PatientCounty, ServiceYear
+),
+scopes AS (
+    SELECT County AS ScopeName, County, 1 AS SortOrder
+    FROM dbo.dim_county
+    WHERE IsBayArea = 1
+    UNION ALL
+    SELECT 'Bay Area', County, 2
+    FROM dbo.dim_county
+    WHERE IsBayArea = 1
+    UNION ALL
+    SELECT 'California', County, 3
+    FROM dbo.dim_county
+    WHERE IsCaliforniaResident = 1
+)
+SELECT
+    sc.ScopeName,
+    s.ServiceYear,
+    SUM(s.sex_total) AS sex_total,
+    SUM(COALESCE(p.payer_total, 0)) AS payer_total,
+    SUM(COALESCE(d.disposition_total, 0)) AS disposition_total,
+    SUM(s.sex_total) - SUM(COALESCE(p.payer_total, 0)) AS difference,
+    SUM(COALESCE(p.payer_suppressed_cells, 0)) AS payer_suppressed_cells,
+    SUM(COALESCE(d.disposition_suppressed_cells, 0)) AS disposition_suppressed_cells,
+    CASE WHEN SUM(s.sex_total) - SUM(COALESCE(p.payer_total, 0)) = 0 THEN 'matched' ELSE 'unresolved' END AS resolution_status
+FROM scopes AS sc
+JOIN sex_county AS s ON s.PatientCounty = sc.County
+LEFT JOIN payer_county AS p ON p.PatientCounty = sc.County AND p.ServiceYear = s.ServiceYear
+LEFT JOIN disp_county AS d ON d.PatientCounty = sc.County AND d.ServiceYear = s.ServiceYear
+GROUP BY sc.SortOrder, sc.ScopeName, s.ServiceYear
+ORDER BY sc.SortOrder, sc.ScopeName, s.ServiceYear;
+GO
+

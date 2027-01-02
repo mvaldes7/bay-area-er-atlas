@@ -130,6 +130,25 @@ export interface SourceFile {
   registerId?: string;
 }
 
+export type ReconciliationStatus = "matched" | "unresolved" | "resolved";
+
+export interface PayerReconciliationEntry {
+  year: number;
+  area: string;
+  sexTotal: number;
+  payerTotal: number;
+  dispositionTotal: number;
+  /** Signed difference: sexTotal - payerTotal. */
+  difference: number;
+  payerSuppressedCells: number;
+  dispositionSuppressedCells: number;
+  sexSourceVersion: string;
+  payerSourceVersion: string;
+  resolutionStatus: ReconciliationStatus;
+  explanationRef: string;
+  warning?: string;
+}
+
 export interface Atlas {
   schemaVersion: 1;
   /** Path of the committed source register, linked to `sources`. */
@@ -142,4 +161,5 @@ export interface Atlas {
   values: Record<string, Record<string, Record<string, Cell>>>;
   sources: SourceFile[];
   dataIssues: string[];
+  payerReconciliation?: PayerReconciliationEntry[];
 }

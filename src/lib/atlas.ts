@@ -1,6 +1,6 @@
-import type { Atlas, Cell, MeasureMeta } from "@pipeline/types";
+import type { Atlas, Cell, MeasureMeta, PayerReconciliationEntry } from "@pipeline/types";
 
-export type { Atlas, Cell, MeasureMeta, CountyMeta, ScaleGroup } from "@pipeline/types";
+export type { Atlas, Cell, MeasureMeta, CountyMeta, ScaleGroup, PayerReconciliationEntry } from "@pipeline/types";
 
 export interface Selection {
   measure: string;
@@ -17,6 +17,19 @@ export function formatValue(value: number | null, measure: MeasureMeta): string 
 }
 
 export const formatCount = (n: number | null) => (n === null ? "–" : countFormat.format(n));
+
+export function formatSignedCount(n: number): string {
+  if (n === 0) return "0";
+  return `${n > 0 ? "+" : "−"}${countFormat.format(Math.abs(n))}`;
+}
+
+export function getPayerReconciliation(
+  atlas: Atlas,
+  area: string,
+  year: number,
+): PayerReconciliationEntry | null {
+  return atlas.payerReconciliation?.find((r) => r.area === area && r.year === year) ?? null;
+}
 
 /** Short status text for a cell with no value. Never returns "0". */
 export function missingText(cell: Cell | undefined): string {
