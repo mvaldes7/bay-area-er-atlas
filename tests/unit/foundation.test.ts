@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { criticalProblems, runPipeline, writePublishedOutputs } from "../../scripts/pipeline/build";
+import { checkCoverageInvariants } from "../../scripts/pipeline/check";
 import {
   LIFECYCLE_STATES,
   SOURCE_REGISTER_PATH,
@@ -374,3 +375,58 @@ describe("quality contract validation (REV-077)", () => {
     );
   });
 });
+
+describe("coverage and completeness CI invariants (M7-7)", () => {
+  it("passes on the built atlas", () => {
+    expect(checkCoverageInvariants(atlas)).toEqual([]);
+  });
+
+  it("requires coverage metadata on every Bay Area and California aggregate", () => {
+    const missingDenCov = structuredClone(atlas);
+    delete missingDenCov.values.ama_rate["bay-area"]["2024"].denominatorCoverage;
+    expect(checkCoverageInvariants(missingDenCov).join("\n")).toContain(
+      "ama_rate bay-area 2024: aggregate is missing required coverage metadata",
+    );
+
+    const missingComp = structuredClone(atlas);
+    delete missingComp.values.medi_cal_share.california["2025"].completeness;
+    expect(checkCoverageInvariants(missingComp).join("\n")).toContain(
+      "medi_cal_share california 2025: aggregate is missing required coverage metadata",
+    );
+
+    const missingAggCell = structuredClone(atlas);
+    delete missingAggCell.values.ed_rate["bay-area"]["2025"];
+    expect(checkCoverageInvariants(missingAggCell).join("\n")).toContain("ed_rate bay-area 2025: missing aggregate cell");
+  });
+
+  it("blocks incomplete values marked as complete", () => {
+    const brokenPartial = structuredClone(atlas);
+    const cell = brokenPartial.values.ama_rate["bay-area"]["2024"];
+    cell.completeness = { status: "complete" };
+    const problems = checkCoverageInvariants(brokenPartial).join("\n");
+    expect(problems).toContain("cannot be marked complete");
+    expect(problems).toContain("suppressed denominator cell(s) cannot be marked complete");
+  });
+
+  it("blocks missing or suppressed cells marked complete or eligible", () => {
+    const brokenSuppressed = structuredClone(atlas);
+    const cell = brokenSuppressed.values.ama_rate.napa["2024"];
+    cell.value = null;
+    cell.numerator = null;
+    cell.suppressed = { code: 1, description: "Cell suppressed" };
+    cell.completeness = { status: "complete" };
+    cell.comparisonEligibility = "eligible";
+    const problems = checkCoverageInvariants(brokenSuppressed).join("\n");
+    expect(problems).toContain("incomplete or missing cell cannot be marked complete");
+    expect(problems).toContain("missing or suppressed cell cannot be eligible");
+  });
+
+  it("blocks cells below 95% coverage marked as eligible", () => {
+    const brokenIneligible = structuredClone(atlas);
+    const cell = brokenIneligible.values.ama_rate["bay-area"]["2024"];
+    cell.comparisonEligibility = "eligible";
+    cell.rankingEligibility = "eligible";
+    expect(checkCoverageInvariants(brokenIneligible).join("\n")).toContain("does not match coverage (ineligible)");
+  });
+});
+
