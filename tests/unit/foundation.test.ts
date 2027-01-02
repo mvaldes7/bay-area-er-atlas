@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { criticalProblems, runPipeline, writePublishedOutputs } from "../../scripts/pipeline/build";
-import { checkCoverageInvariants } from "../../scripts/pipeline/check";
+import { checkCoverageInvariants, checkPayerReconciliation } from "../../scripts/pipeline/check";
+import { buildPayerReconciliation } from "../../scripts/pipeline/measures";
 import {
   LIFECYCLE_STATES,
   SOURCE_REGISTER_PATH,
@@ -429,4 +430,100 @@ describe("coverage and completeness CI invariants (M7-7)", () => {
     expect(checkCoverageInvariants(brokenIneligible).join("\n")).toContain("does not match coverage (ineligible)");
   });
 });
+
+describe("payer vs sex file reconciliation and CI invariants (M7-9, M7-11)", () => {
+  const findRecon = (area: string, year: number) =>
+    atlas.payerReconciliation?.find((r) => r.area === area && r.year === year);
+
+  it("records documented differences for 2009, 2024, and 2025 with unresolved status and warning", () => {
+    expect(checkPayerReconciliation(atlas)).toEqual([]);
+    expect(findRecon("bay-area", 2025)).toMatchObject({
+      sexTotal: 2376934,
+      payerTotal: 2376690,
+      dispositionTotal: 2376934,
+      difference: 244,
+      payerSuppressedCells: 0,
+      resolutionStatus: "unresolved",
+    });
+    expect(findRecon("bay-area", 2025)?.warning).toBeTruthy();
+    expect(findRecon("bay-area", 2024)).toMatchObject({ difference: 457, resolutionStatus: "unresolved" });
+    expect(findRecon("california", 2009)).toMatchObject({ difference: 5, resolutionStatus: "unresolved" });
+    expect(findRecon("california", 2024)).toMatchObject({ difference: 3923, resolutionStatus: "unresolved" });
+    expect(findRecon("california", 2025)).toMatchObject({ difference: 4206, resolutionStatus: "unresolved" });
+  });
+
+  it("records matched status for 2008 and 2010–2023", () => {
+    for (const year of [2008, 2010, 2015, 2020, 2023]) {
+      expect(findRecon("bay-area", year)).toMatchObject({ difference: 0, resolutionStatus: "matched" });
+      expect(findRecon("california", year)).toMatchObject({ difference: 0, resolutionStatus: "matched" });
+    }
+  });
+
+  it("computes synthetic reversed, missing, and zero differences", () => {
+    const sex = [
+      "Patient County,Service Year,Gender,Encounters,AnnotationCode,AnnotationDesc",
+      "Alameda,2025,Female,100,,",
+      "Solano,2025,Female,100,,",
+      "Marin,2025,Female,100,,",
+    ].join("\n");
+    const payer = [
+      "Patient County,Service year,Expected Payer,Encounters,AnnotationCode,AnnotationDesc",
+      // Reversed: payer (120) > sex (100) -> difference -20
+      "Alameda,2025,Medi-Cal,120,,",
+      // Zero difference: payer (100) === sex (100) -> difference 0
+      "Solano,2025,Medi-Cal,100,,",
+      // Missing: Marin absent from payer -> payerTotal 0, difference +100
+    ].join("\n");
+    const disp = "Patient County,Service year,Disposition,Encounters,AnnotationCode,AnnotationDesc\nAlameda,2025,Routine,100,,\n";
+    const entries = buildPayerReconciliation({ edSex: sex, edPayer: payer, edDisposition: disp }, atlas.sources)!;
+
+    expect(entries.find((e) => e.area === "alameda" && e.year === 2025)).toMatchObject({
+      sexTotal: 100,
+      payerTotal: 120,
+      difference: -20,
+      resolutionStatus: "unresolved",
+    });
+    expect(entries.find((e) => e.area === "solano" && e.year === 2025)).toMatchObject({
+      sexTotal: 100,
+      payerTotal: 100,
+      difference: 0,
+      resolutionStatus: "matched",
+    });
+    expect(entries.find((e) => e.area === "marin" && e.year === 2025)).toMatchObject({
+      sexTotal: 100,
+      payerTotal: 0,
+      difference: 100,
+      resolutionStatus: "unresolved",
+    });
+  });
+
+  it("fails CI on undocumented differences, changed documented differences, zeroed documented differences, or missing warnings", () => {
+    const undocumented = structuredClone(atlas);
+    const bay2023 = undocumented.payerReconciliation!.find((r) => r.area === "bay-area" && r.year === 2023)!;
+    bay2023.payerTotal -= 10;
+    bay2023.difference = 10;
+    bay2023.resolutionStatus = "unresolved";
+    bay2023.warning = "synthetic";
+    expect(checkPayerReconciliation(undocumented).join("\n")).toContain("undocumented payer vs sex difference (10)");
+
+    const changed = structuredClone(atlas);
+    const bay2025 = changed.payerReconciliation!.find((r) => r.area === "bay-area" && r.year === 2025)!;
+    bay2025.payerTotal -= 1;
+    bay2025.difference = 245;
+    expect(checkPayerReconciliation(changed).join("\n")).toContain("documented difference (244) changed to 245");
+
+    const zeroed = structuredClone(atlas);
+    const zero2025 = zeroed.payerReconciliation!.find((r) => r.area === "bay-area" && r.year === 2025)!;
+    zero2025.payerTotal = zero2025.sexTotal;
+    zero2025.difference = 0;
+    zero2025.resolutionStatus = "matched";
+    expect(checkPayerReconciliation(zeroed).join("\n")).toContain("documented difference (244) changed to 0");
+
+    const noWarning = structuredClone(atlas);
+    const noWarn2025 = noWarning.payerReconciliation!.find((r) => r.area === "bay-area" && r.year === 2025)!;
+    delete noWarn2025.warning;
+    expect(checkPayerReconciliation(noWarning).join("\n")).toContain("unresolved difference must publish with a warning");
+  });
+});
+
 

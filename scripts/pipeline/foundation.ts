@@ -150,10 +150,10 @@ export function attachMeasureRegistry(atlas: Atlas): void {
       eligibilityNote: ELIGIBILITY_NOTE,
     },
     medi_cal_share: {
-      description: "Medi-Cal share of ER visits with a visible expected payer, by patient county of residence.",
+      description: "Medi-Cal share of visits with a reported expected payer, by patient county of residence.",
       formula: "Medi-Cal encounters, divided by the sum of reported payer encounters, times 100.",
       numerator: "Encounters with expected payer Medi-Cal.",
-      denominator: "ER visits by county residents with a visible expected payer.",
+      denominator: "Sum of reported payer encounters by county residents (expected payer file, excluding suppressed cells).",
       geography: "Patient county of residence, plus Bay Area and California resident aggregates.",
       grain: "area and service year",
       validYears: { from: 2008, to: 2025 },

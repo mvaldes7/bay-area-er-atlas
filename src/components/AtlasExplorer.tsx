@@ -7,9 +7,11 @@ import {
   completenessInfo,
   describeBreak,
   formatCount,
+  formatSignedCount,
   formatValue,
   getCell,
   getMeasure,
+  getPayerReconciliation,
   inlineLabel,
   isDisplayEligible,
   isRankEligible,
@@ -378,6 +380,11 @@ export function AtlasExplorer({ atlas, map }: Props) {
           {suppressedDenominatorNote(bayCell, "The Bay Area total")
             ? `${suppressedDenominatorNote(bayCell, "The Bay Area total")} `
             : ""}
+          {(() => {
+            const bayRecon = measure.id === "medi_cal_share" ? getPayerReconciliation(atlas, "bay-area", sel.year) : null;
+            if (!bayRecon || bayRecon.difference === 0) return null;
+            return `Payer reconciliation: sex file ${formatCount(bayRecon.sexTotal)} visits vs reported payer ${formatCount(bayRecon.payerTotal)} encounters (difference ${formatSignedCount(bayRecon.difference)}, ${bayRecon.resolutionStatus}). `;
+          })()}
           Source: {measure.source}.
         </p>
       </div>
@@ -480,6 +487,7 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
           const ccEligible = isDisplayEligible(cc);
           const ccInfo = completenessInfo(cc);
           const ccNote = suppressedDenominatorNote(cc, `The ${c.label} figure`);
+          const ccRecon = measure.id === "medi_cal_share" ? getPayerReconciliation(atlas, c.id, sel.year) : null;
           return (
             <div key={c.id}>
               <dt>{c.label}</dt>
@@ -495,6 +503,13 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
                     : ""}
                 </dd>
               ) : null}
+              {ccRecon && ccRecon.difference !== 0 ? (
+                <dd className="compare-note" data-testid={`compare-reconciliation-${c.id}`}>
+                  Sex file: {formatCount(ccRecon.sexTotal)} vs Payer: {formatCount(ccRecon.payerTotal)} (
+                  {formatSignedCount(ccRecon.difference)},{" "}
+                  {ccRecon.resolutionStatus === "unresolved" ? "Unresolved" : ccRecon.resolutionStatus})
+                </dd>
+              ) : null}
               {ccNote ? (
                 <dd className="compare-note" data-testid={`compare-note-${c.id}`}>
                   {ccNote}
@@ -504,6 +519,21 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
           );
         })}
       </dl>
+      {(() => {
+        const countyRecon = measure.id === "medi_cal_share" ? getPayerReconciliation(atlas, county.slug, sel.year) : null;
+        if (!countyRecon || countyRecon.difference === 0) return null;
+        return (
+          <p className="fine completeness-line" data-testid="detail-reconciliation">
+            <span className="completeness-pill completeness-partial">
+              {countyRecon.resolutionStatus === "unresolved" ? "Unresolved discrepancy" : countyRecon.resolutionStatus}
+            </span>
+            <span>
+              Sex file: {formatCount(countyRecon.sexTotal)} visits · Reported payer: {formatCount(countyRecon.payerTotal)}{" "}
+              encounters (difference {formatSignedCount(countyRecon.difference)})
+            </span>
+          </p>
+        );
+      })()}
       <p className="fine">
         Denominator: {measure.denominator}.{" "}
         {suppressedDenominatorNote(cell, `The ${county.name} figure`) ?? ""}

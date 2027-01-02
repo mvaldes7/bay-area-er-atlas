@@ -586,11 +586,76 @@ const SAME_HOSPITAL_NOTE =
   "Counts ER visits by where patients live. Visits that ended in an admission to the same hospital are not included.";
 const PRELIM_NOTE = "2025 HCAI data and the 2025 population estimate are preliminary.";
 
-function payerGapIssue(edValues: Values, payerValues: Values, year: number): string {
-  const sexTotal = edValues[BAY_AREA.slug][String(year)]?.numerator ?? 0;
-  const payerTotal = payerValues[BAY_AREA.slug][String(year)]?.denominator ?? 0;
-  const gap = sexTotal - payerTotal;
-  return `In ${year}, the Bay Area payer file totals ${gap.toLocaleString("en-US")} fewer ER visits than the sex file (${payerTotal.toLocaleString("en-US")} vs ${sexTotal.toLocaleString("en-US")}), with no suppressed Bay Area payer cells to explain it. Visit totals use the sex file; payer shares use the payer file's own total.`;
+const PAYER_RECONCILIATION_REF = "docs/data-sources.md#payer-vs-sex-file-reconciliation-m7-8";
+
+export function buildPayerReconciliation(
+  inputs: Pick<RawInputs, "edSex" | "edPayer" | "edDisposition">,
+  sources: SourceFile[],
+): Atlas["payerReconciliation"] {
+  const sexCells = readEdCells(inputs.edSex, "Gender");
+  const payerCells = readEdCells(inputs.edPayer, "Expected Payer");
+  const dispCells = readEdCells(inputs.edDisposition, "Disposition");
+
+  const sexByArea = groupBy(sexCells, (c) => `${c.area}|${c.year}`);
+  const payerByArea = groupBy(payerCells, (c) => `${c.area}|${c.year}`);
+  const dispByArea = groupBy(dispCells, (c) => `${c.area}|${c.year}`);
+
+  const years = [...new Set([...yearsOf(sexCells), ...yearsOf(payerCells)])].sort((a, b) => a - b);
+  const caAreas = [
+    ...new Set([...californiaResidentAreas(sexCells), ...californiaResidentAreas(payerCells)]),
+  ].sort();
+
+  const sexSourceVersion = sources.find((s) => s.path.endsWith("ed_sex_by_county.csv"))?.sha256 ?? "unknown";
+  const payerSourceVersion = sources.find((s) => s.path.endsWith("ed_expected_payer_by_county.csv"))?.sha256 ?? "unknown";
+
+  const sumAreas = (byArea: Map<string, SourceCell[]>, areas: string[], year: number) => {
+    let total = 0;
+    let suppressed = 0;
+    for (const area of areas) {
+      for (const c of byArea.get(`${area}|${year}`) ?? []) {
+        if (c.count !== null) total += c.count;
+        if (c.suppressed) suppressed++;
+      }
+    }
+    return { total, suppressed };
+  };
+
+  const scopeList: { slug: string; areas: string[] }[] = [
+    ...BAY_AREA_COUNTIES.map((c) => ({ slug: c.slug, areas: [c.name] })),
+    { slug: BAY_AREA.slug, areas: BAY_NAMES },
+    { slug: CALIFORNIA.slug, areas: caAreas },
+  ];
+
+  const entries: NonNullable<Atlas["payerReconciliation"]> = [];
+  for (const year of years) {
+    for (const scope of scopeList) {
+      const sex = sumAreas(sexByArea, scope.areas, year);
+      const payer = sumAreas(payerByArea, scope.areas, year);
+      const disp = sumAreas(dispByArea, scope.areas, year);
+      const difference = sex.total - payer.total;
+      const resolutionStatus = difference === 0 ? "matched" : "unresolved";
+      entries.push({
+        year,
+        area: scope.slug,
+        sexTotal: sex.total,
+        payerTotal: payer.total,
+        dispositionTotal: disp.total,
+        difference,
+        payerSuppressedCells: payer.suppressed,
+        dispositionSuppressedCells: disp.suppressed,
+        sexSourceVersion,
+        payerSourceVersion,
+        resolutionStatus,
+        explanationRef: PAYER_RECONCILIATION_REF,
+        ...(resolutionStatus === "unresolved"
+          ? {
+              warning: `Reported payer encounters (${payer.total.toLocaleString("en-US")}) differ from sex-file visits (${sex.total.toLocaleString("en-US")}) by ${difference > 0 ? "+" : ""}${difference.toLocaleString("en-US")}; cause unresolved in HCAI public docs.`,
+            }
+          : {}),
+      });
+    }
+  }
+  return entries;
 }
 
 export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
@@ -600,6 +665,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
   const medi = buildMediCalShare(inputs.edPayer);
   const pqi90 = buildPqi(inputs.pqi, "90");
   const pqi15 = buildPqi(inputs.pqi, "15");
+  const payerReconciliation = buildPayerReconciliation(inputs, sources) ?? [];
 
   const last = (ys: number[]) => ys[ys.length - 1];
   const popBreak = { after: POPULATION_VINTAGE_BREAK, label: "Population estimates change vintage (2019 to 2020)" };
@@ -651,10 +717,10 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
     },
     {
       id: "medi_cal_share",
-      label: "Medi-Cal share of ER visits",
+      label: "Medi-Cal share of visits with a reported payer",
       shortLabel: "Medi-Cal share",
-      unit: "% of ER visits",
-      denominator: "ER visits by county residents with a visible expected payer",
+      unit: "% of reported payer encounters",
+      denominator: "Sum of reported payer encounters (expected payer file, excluding suppressed cells)",
       scaleGroup: "percent",
       years: medi.years,
       defaultYear: last(medi.years),
@@ -663,7 +729,7 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
       partialYears: [],
       comparison: ED_COMPARISON,
       source: "HCAI ED characteristics by patient county (expected payer file)",
-      sqlQuery: "sql/03_analysis_queries.sql Q3 and Q4; sql/04_atlas_measures.sql A3",
+      sqlQuery: "sql/03_analysis_queries.sql Q3 and Q4; sql/04_atlas_measures.sql A3 and A6",
       notes: [
         SAME_HOSPITAL_NOTE,
         "Payer is recorded at the visit. It is not a measure of coverage or access. Medi-Cal coverage expanded in 2014.",
@@ -717,11 +783,12 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
   ];
 
   const blankSummary = summarizeBlankCountCells(pqi15.blankCountCells.concat(pqi90.blankCountCells));
+  const unresolvedPayerCount = payerReconciliation.filter((r) => r.resolutionStatus === "unresolved").length;
   const dataIssues = [
     `ED visit rates start in ${ed.years[0]}: the ED files go back to ${ed.droppedYears.join(" and ")}, but no DOF E-2 population file for those years is in the repo, so they are left out.`,
     `PQI rows marked suppressed (annotation code 1) still print a risk-adjusted rate in ${pqi15.suppressedWithPublishedRate + pqi90.suppressedWithPublishedRate} Bay Area county cells (PQI #15: ${pqi15.suppressedWithPublishedRate}, PQI #90: ${pqi90.suppressedWithPublishedRate}) and ${pqi15.suppressedWithPublishedRateStatewide + pqi90.suppressedWithPublishedRateStatewide} statewide cells. Following the data rules, the atlas treats them as suppressed and shows no value.`,
     `${ama.suppressedBay} Bay Area disposition cells and ${medi.suppressedBay} Bay Area payer cells are suppressed. They are left out of the denominators and counted on each value.`,
-    payerGapIssue(ed.values, medi.values, last(ed.years)),
+    `Expected payer totals match the sex file across 2008 and 2010–2023, but differ in 2009 (statewide) and 2024–2025 (${unresolvedPayerCount} county/regional entries in structured reconciliation; Bay Area 2025: −244, 2024: −457, unresolved). Visit totals use the sex file; payer shares use the sum of reported payer encounters.`,
     `${PQI_PARTIAL_YEAR.year} PQI data cover January to September (${PQI_PARTIAL_YEAR.label.replace(" only", "")}) only: HCAI labels its ICD-9-era files "2005-2015Q3". ${PQI_PARTIAL_YEAR.year} is not a full year, so read it with the 2015/16 trend break.`,
     `${pqi15.blankCountCells.length + pqi90.blankCountCells.length} Bay Area PQI cells (${blankSummary}) have a blank count and population but still print a rate, with no annotation code. HCAI's dictionary says counts under 11 are not displayed for PQI #15, so the atlas treats these as suppressed (code 1, marked inferred) and shows no value, never zero.`,
     RISK_ADJUSTMENT_BREAK_DETAIL,
@@ -746,5 +813,6 @@ export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
     values,
     sources,
     dataIssues,
+    payerReconciliation,
   };
 }
