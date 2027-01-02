@@ -118,14 +118,14 @@ There are no spacing tokens. Margins, padding and gaps are written per element, 
 
 | Radius | Value | Use |
 |---|---|---|
-| `--radius-lg` | `18px` | Map, detail and table cards |
-| `--radius-md` | `10px` | Selects, buttons, map, signal rows, footer terms |
-| `--radius-sm` | `6px` | Skip link, table row buttons |
-| No token | `999px` | Badges |
+| `--radius-lg` | `16px` | Summary grid, "How to use this" grid, filter bar, map, detail, table, limits, and research panels |
+| `--radius-md` | `10px` | Selects, buttons, map, comparison tiles, signal rows, footer terms |
+| `--radius-sm` | `6px` | Skip link, table row buttons, hero inline figure highlights |
+| No token | `999px` | Badges, completeness pills, hero accent bar |
 | No token | `3px` | Legend swatches |
-| No token | `50%` | Preliminary-point key |
+| No token | `50%` | Preliminary-point and partial-point keys |
 
-The summary grid, "How to use this" panel, limits panel and research panel have square corners. `--shadow` is `0 14px 34px rgba(36, 48, 52, 0.08)` and is used on the summary grid and the map, detail and table cards.
+The summary grid, "How to use this" panel, filter bar, map, detail, table, limits, and research panels share `--radius-lg` (`16px`) and `--shadow` (`0 1px 2px rgba(23, 33, 41, 0.04), 0 8px 24px rgba(23, 33, 41, 0.04)`).
 
 ## Key components and patterns
 
@@ -171,9 +171,8 @@ The summary grid, "How to use this" panel, limits panel and research panel have 
 These are recorded as they exist; this document does not change them.
 
 - Several colors are hard-coded instead of using tokens, as listed above. The select arrow uses `#46555c`, which differs from `--ink-soft` (`#46545c`).
-- `--paper-deep` is defined but unused.
+- `--paper-deep` is defined but unused in card surfaces (used for inline hero figure highlights).
 - There are no tokens for type scale or spacing. Badges, legend swatches and the preliminary-point key use radii outside the radius tokens.
-- Some panels have square corners while map, detail and table cards are rounded.
 - The trend chart draws its text at 12px and tracks the rendered width down to 280px; below that width the SVG is scaled down.
 
 ## Reference
