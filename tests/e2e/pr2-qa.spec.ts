@@ -157,8 +157,8 @@ test.describe("QA defects from PR 1", () => {
     await page.goto("/?measure=ama_rate&year=2024&county=solano");
     const note = page.getByTestId("compare-note-bay-area");
     await expect(note).toBeVisible();
-    await expect(note).toContainText("leaves out 12 hidden small counts");
-    await expect(page.locator(".table-card")).toContainText("The Bay Area total leaves out 12 hidden small counts");
+    await expect(note).toContainText("excludes 12 suppressed cells from its denominator (134 of 153 denominator cells reported)");
+    await expect(page.locator(".table-card")).toContainText("The Bay Area total excludes 12 suppressed cells from its denominator");
     await page.goto("/?county=solano");
     await expect(page.getByTestId("compare-note-bay-area")).toHaveCount(0);
   });
