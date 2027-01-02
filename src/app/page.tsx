@@ -63,6 +63,10 @@ export default function Home() {
               The difference raises questions that public data can signal, but not answer on its own.
             </p>
           </div>
+          <p className="hero-caveat" data-testid="hero-caveat">
+            {year} data and population estimates are preliminary. These counts leave out ER visits that ended in an
+            admission to the same hospital.
+          </p>
           <div className="hero-actions">
             <a className="pill-btn pill-btn-primary" href="#explorer">
               Explore the data
