@@ -440,3 +440,23 @@ These counts apply the tiers above to the current published values. They are inf
 | ed_rate | Bay Area and California | 32 | 30 | 0 | 2 |
 
 "Bay Area and California" means the two published regional aggregates. County rows are the 9 Bay Area counties. `ed_rate` starts in 2010.
+
+## Payer vs. sex file reconciliation (M7-8)
+
+Cross-checking `data/raw/ed_sex_by_county.csv`, `data/raw/ed_expected_payer_by_county.csv`, and `data/raw/ed_disposition_by_county.csv` across all 18 years (2008–2025) and all 60 areas (58 California counties plus `Invalid/Blank` and `Out of State/Homeless`):
+
+- **2008 and 2010–2023:** Sex, Expected Payer, and Disposition encounter sums match 100% in every county and non-resident area.
+- **2009:** Sex and Disposition match 100% in all 60 areas. Expected Payer is lower in 4 areas with 0 suppressed cells: Merced (−1), San Diego (−2), San Joaquin (−2), and Out of State/Homeless (−2), totaling −5 for California residents and −7 across all rows.
+- **2024:** Sex and Disposition match in every area with 0 suppressed disposition cells. Expected Payer is lower in 59 of 60 areas (all except Alpine, which has 2 suppressed payer cells). Bay Area is −457 with 0 suppressed payer cells (Alameda −188, Contra Costa −29, Marin −5, Napa 0, San Francisco −100, San Mateo −36, Santa Clara −13, Solano −85, Sonoma −1); California residents −3,923; all rows −4,082.
+- **2025:** Disposition matches Sex 100% in every Bay Area county (0 suppressed disposition cells). Expected Payer is lower in 58 of 60 areas, including all 9 Bay Area counties with 0 suppressed payer cells: Bay Area is −244 (Alameda −34, Contra Costa −28, Marin −2, Napa −2, San Francisco −65, San Mateo −42, Santa Clara −14, Solano −55, Sonoma −2); California residents −4,206 (2 suppressed payer cells); all rows −4,364 (2 suppressed payer cells).
+
+### Definitions and portal check
+
+Checked the CHHS dataset page ([Hospital Emergency Department - Characteristics by Patient County of Residence](https://data.chhs.ca.gov/dataset/hospital-emergency-department-characteristics-by-patient-county-of-residence), last updated Sep 17, 2026) on Jan 1, 2027:
+
+- All three tables come from HCAI Patient Data Reporting (ED Treat-and-Release). The attached `Hospital Emergency Department - Notes` DOCX documents discharge disposition groupings, not expected payer.
+- Neither suppressed cells nor absent categories explain the 2009, 2024, or 2025 Bay Area differences: all 9 Bay Area counties have 0 suppressed payer cells and all 6 payer categories reported in both 2024 and 2025.
+- Pre-2024 payer files include an `Invalid/Blank` payer category (191 Bay Area encounters in 2023) that disappears when categories consolidate from 21 to 6 in 2024–2025, but public HCAI documentation does not state whether blank/invalid payers were excluded in 2024–2025, and 2009 differs without any category change.
+
+**Resolution status:** **Explicitly unresolved.** Visit totals continue to use the Sex file and payer shares continue to use reported payer encounters independently, without rescaling or fabricating a residual category. Clarifying the root cause with HCAI (`dataandreports@hcai.ca.gov`) is tracked under Q-B1 and Q-B2 in `ROADMAP.md`.
+
