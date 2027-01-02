@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { AtlasExplorer } from "@/components/AtlasExplorer";
 import { type Atlas, formatValue, getCell, getMeasure } from "@/lib/atlas";
 import { type CountyFeature, projectCounties } from "@/lib/geo";
+import { colorFor, measureBins } from "@/lib/scale";
 import { ACCESSED, DOF_E2, HCAI_DATASETS, TERMS_URL } from "@/lib/sources";
 
 // Read the pipeline output at build time. The page is prerendered to static HTML.
@@ -25,19 +26,102 @@ export default function Home() {
   const low = Math.min(...vintageYears.map((y) => getCell(atlas, ed.id, "bay-area", y)?.value ?? Infinity));
   const lowYear = vintageYears.find((y) => getCell(atlas, ed.id, "bay-area", y)?.value === low);
   const isVintageHigh = vintageYears.every((y) => (getCell(atlas, ed.id, "bay-area", y)?.value ?? 0) <= bayNow);
+  const edBins = measureBins(atlas, ed.id, ed.scaleGroup);
 
   return (
-    <main id="main">
+    <>
+      <nav className="top-nav" aria-label="Primary">
+        <div className="top-nav-inner">
+          <a className="top-nav-brand" href="#main">
+            Bay Area ER Atlas
+          </a>
+          <ul className="top-nav-links">
+            <li>
+              <a href="#explorer">Explorer</a>
+            </li>
+            <li>
+              <a href="#limits">Limits</a>
+            </li>
+            <li>
+              <a href="#sources">Sources</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <main id="main">
       <header className="hero">
-        <p className="eyebrow">Bay Area ER Atlas</p>
-        <h1>How does emergency care use differ across Bay Area counties?</h1>
-        <p className="lede">
-          In {year}, Solano residents made <strong className="tabular">{formatValue(solano, ed)}</strong> ER
-          treat-and-release visits per 1,000 people. San Francisco residents made{" "}
-          <strong className="tabular">{formatValue(sf, ed)}</strong>. That is{" "}
-          {ratio ? `${ratio.toFixed(1)} times` : "far"} as many. Same region, very different patterns.
-          The difference raises questions that public data can signal, but not answer on its own.
-        </p>
+        <div className="hero-copy">
+          <p className="eyebrow">California HCAI &middot; {year} preliminary</p>
+          <h1>How does emergency care use differ across Bay Area counties?</h1>
+          <div className="hero-finding" data-testid="hero-lead-finding">
+            <p className="hero-finding-label">Lead finding &middot; {year}</p>
+            <p className="lede">
+              In {year}, Solano residents made <strong className="tabular">{formatValue(solano, ed)}</strong> ER
+              treat-and-release visits per 1,000 people. San Francisco residents made{" "}
+              <strong className="tabular">{formatValue(sf, ed)}</strong>. That is{" "}
+              {ratio ? `${ratio.toFixed(1)} times` : "far"} as many. Same region, very different patterns.
+              The difference raises questions that public data can signal, but not answer on its own.
+            </p>
+          </div>
+          <p className="hero-caveat" data-testid="hero-caveat">
+            {year} data and population estimates are preliminary. These counts leave out ER visits that ended in an
+            admission to the same hospital.
+          </p>
+          <div className="hero-actions">
+            <a className="pill-btn pill-btn-primary" href="#explorer">
+              Explore the data
+            </a>
+            <a className="pill-btn pill-btn-ghost" href="#limits">
+              What this data cannot tell you
+            </a>
+          </div>
+        </div>
+        <figure className="hero-artifact" aria-label={`Preview map of ${year} Bay Area ER visit rates per 1,000 residents`}>
+          <div className="hero-artifact-head">
+            <div>
+              <p className="hero-artifact-title">ER visit rate by county</p>
+              <p className="hero-artifact-sub">ER visits per 1,000 residents, {year}</p>
+            </div>
+            <span className="badge">Preliminary</span>
+          </div>
+          <svg
+            className="hero-map-svg"
+            viewBox={`0 0 ${map.width} ${map.height}`}
+            aria-hidden="true"
+            focusable="false"
+          >
+            {map.counties.map((c) => {
+              const val = v(c.slug);
+              const fill = colorFor(val, edBins) ?? "#f2f2f3";
+              const isHighlighted = c.slug === "solano" || c.slug === "san-francisco";
+              return (
+                <path
+                  key={c.slug}
+                  d={c.d}
+                  fill={fill}
+                  stroke={isHighlighted ? "#17191c" : "#ffffff"}
+                  strokeWidth={isHighlighted ? 2.4 : 1.4}
+                  strokeLinejoin="round"
+                />
+              );
+            })}
+          </svg>
+          <figcaption className="hero-artifact-foot">
+            <div className="hero-artifact-stats">
+              <div>
+                <span className="hero-artifact-stat-label">Solano</span>
+                <span className="hero-artifact-stat-val tabular">{formatValue(solano, ed)}</span>
+              </div>
+              <div>
+                <span className="hero-artifact-stat-label">San Francisco</span>
+                <span className="hero-artifact-stat-val tabular">{formatValue(sf, ed)}</span>
+              </div>
+            </div>
+            <a className="hero-artifact-link" href="#explorer">
+              Open interactive map <span aria-hidden="true">&rarr;</span>
+            </a>
+          </figcaption>
+        </figure>
       </header>
 
       <section className="hook" aria-labelledby="hook-title">
@@ -107,7 +191,7 @@ export default function Home() {
                 other counties, the Bay Area and California.
               </li>
               <li>
-                Switch the measure to see your county&rsquo;s Medi-Cal share of ER visits, how often people left
+                Switch the measure to see your county&rsquo;s Medi-Cal share of visits with a reported payer, how often people left
                 against medical advice, and preventable hospitalizations.
               </li>
               <li>
@@ -247,7 +331,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <footer className="footer">
+      <footer id="sources" className="footer">
         <h2>Sources</h2>
         <ul>
           <li>
@@ -289,6 +373,7 @@ export default function Home() {
           terms.
         </p>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }

@@ -37,9 +37,35 @@ test("design refinement removes decorative page and side accents", async ({ page
   await expect(limits).toHaveCSS("border-left-width", "1px");
   await expect(limits).toHaveCSS("border-top-width", "3px");
 
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f6f3ec");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#ffffff");
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute("content", "light");
 });
+
+test("Steep hero preview renders top nav, peach lead finding, pill CTAs, and updated Medi-Cal label", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await expect(nav.getByRole("link", { name: "Explorer" })).toHaveAttribute("href", "#explorer");
+  await expect(nav.getByRole("link", { name: "Limits" })).toHaveAttribute("href", "#limits");
+  await expect(nav.getByRole("link", { name: "Sources" })).toHaveAttribute("href", "#sources");
+
+  await expect(page.getByTestId("hero-lead-finding")).toBeVisible();
+  await expect(page.locator(".hero-actions a[href='#explorer']")).toHaveText("Explore the data");
+  await expect(page.locator(".hero-actions a[href='#limits']")).toHaveText("What this data cannot tell you");
+  await expect(page.getByTestId("how-to-residents")).toContainText("Medi-Cal share of visits with a reported payer");
+
+  const caveat = page.locator('[data-testid="hero-lead-finding"] + [data-testid="hero-caveat"]');
+  await expect(caveat).toBeVisible();
+  await expect(caveat).toHaveText(
+    "2025 data and population estimates are preliminary. These counts leave out ER visits that ended in an admission to the same hospital.",
+  );
+  const limitsLink = page.locator(".hero").getByRole("link", { name: "What this data cannot tell you", exact: true });
+  await expect(limitsLink).toHaveCount(1);
+  await expect(limitsLink).toHaveAttribute("href", "#limits");
+  const box = await limitsLink.boundingBox();
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+  expect(box?.width).toBeGreaterThanOrEqual(44);
+});
+
 
 test.describe("at 360px wide", () => {
   test.use({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
