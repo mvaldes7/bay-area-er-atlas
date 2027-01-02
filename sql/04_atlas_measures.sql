@@ -9,6 +9,8 @@
   - Rates round to 1 decimal (decimal(10,1)).
   - Population is DOF E-2 July 1 of the same year; 2010-2019 and 2020-2025
     are different vintages, and 2025 is preliminary.
+  - Regional cross-checks report the number of counties with a population and
+    a source row. Missing county populations are not added as zero.
 */
 
 USE HcaiBayArea;
@@ -108,4 +110,141 @@ WHERE p.PqiCode IN ('90', '15')
                     'San Mateo','Santa Clara','Solano','Sonoma')
        OR p.County = 'STATEWIDE')
 ORDER BY p.PqiCode, p.County, p.YearValue;
+GO
+
+/* A5) Regional cross-checks for the published ED measures.
+       Compare these weighted regional values and source totals with the
+       Bay Area and California cells in atlas.json. Counts expose missing
+       county populations and source rows; do not read missing rows as zero. */
+WITH regions AS (
+    SELECT 'Bay Area' AS Region, County
+    FROM dbo.dim_county
+    WHERE IsBayArea = 1
+    UNION ALL
+    SELECT 'California', County
+    FROM dbo.dim_county
+    WHERE IsCaliforniaResident = 1
+),
+ed_county AS (
+    SELECT PatientCounty, ServiceYear, SUM(Encounters) AS encounters, COUNT(*) AS source_rows
+    FROM dbo.fact_ed_sex
+    GROUP BY PatientCounty, ServiceYear
+),
+ed_regions AS (
+    SELECT
+        r.Region,
+        e.ServiceYear,
+        SUM(e.encounters) AS numerator,
+        SUM(p.Population) AS reported_population,
+        COUNT(p.County) AS counties_with_population,
+        COUNT(DISTINCT r.County) AS expected_counties,
+        COUNT(e.PatientCounty) AS counties_with_sex_rows
+    FROM regions AS r
+    CROSS JOIN (SELECT DISTINCT ServiceYear FROM dbo.fact_ed_sex) AS years
+    LEFT JOIN ed_county AS e ON e.PatientCounty = r.County AND e.ServiceYear = years.ServiceYear
+    LEFT JOIN dbo.dim_population AS p ON p.County = r.County AND p.YearValue = years.ServiceYear
+    GROUP BY r.Region, years.ServiceYear
+)
+SELECT
+    Region,
+    ServiceYear,
+    CASE WHEN counties_with_sex_rows = 0 THEN NULL ELSE numerator END AS numerator,
+    reported_population AS denominator,
+    counties_with_population,
+    expected_counties,
+    counties_with_sex_rows,
+    CASE WHEN counties_with_sex_rows = 0 OR reported_population IS NULL OR reported_population = 0 THEN NULL
+         ELSE CAST(numerator * 1000.0 / reported_population AS decimal(10,1)) END AS ed_rate_per_1000
+FROM ed_regions
+ORDER BY Region, ServiceYear;
+GO
+
+WITH regions AS (
+    SELECT 'Bay Area' AS Region, County
+    FROM dbo.dim_county
+    WHERE IsBayArea = 1
+    UNION ALL
+    SELECT 'California', County
+    FROM dbo.dim_county
+    WHERE IsCaliforniaResident = 1
+),
+ama_county AS (
+    SELECT
+        PatientCounty,
+        ServiceYear,
+        SUM(Encounters) AS denominator,
+        SUM(CASE WHEN Disposition = 'Left Against Medical Advice' THEN Encounters END) AS numerator,
+        SUM(CASE WHEN AnnotationCode IS NOT NULL THEN 1 ELSE 0 END) AS suppressed_cells
+    FROM dbo.fact_ed_disposition
+    GROUP BY PatientCounty, ServiceYear
+),
+payer_county AS (
+    SELECT
+        PatientCounty,
+        ServiceYear,
+        SUM(Encounters) AS denominator,
+        SUM(CASE WHEN ExpectedPayer = 'Medi-Cal' THEN Encounters END) AS numerator,
+        SUM(CASE WHEN AnnotationCode IS NOT NULL THEN 1 ELSE 0 END) AS suppressed_cells
+    FROM dbo.fact_ed_payer
+    GROUP BY PatientCounty, ServiceYear
+),
+county_measures AS (
+    SELECT 'ama_rate' AS Measure, PatientCounty, ServiceYear, numerator, denominator, suppressed_cells
+    FROM ama_county
+    UNION ALL
+    SELECT 'medi_cal_share', PatientCounty, ServiceYear, numerator, denominator, suppressed_cells
+    FROM payer_county
+),
+region_counts AS (
+    SELECT Region, COUNT(*) AS expected_counties
+    FROM regions
+    GROUP BY Region
+),
+regional_measures AS (
+    SELECT
+        m.Measure,
+        r.Region,
+        m.ServiceYear,
+        SUM(m.numerator) AS numerator,
+        SUM(m.denominator) AS denominator,
+        SUM(m.suppressed_cells) AS suppressed_cells,
+        COUNT(DISTINCT r.County) AS counties_with_source_rows
+    FROM regions AS r
+    JOIN county_measures AS m ON m.PatientCounty = r.County
+    GROUP BY m.Measure, r.Region, m.ServiceYear
+)
+SELECT
+    Measure,
+    Region,
+    ServiceYear,
+    numerator,
+    denominator,
+    suppressed_cells,
+    counties_with_source_rows,
+    region_counts.expected_counties,
+    CASE WHEN numerator IS NULL OR denominator IS NULL OR denominator = 0 THEN NULL
+         WHEN Measure = 'ama_rate' THEN CAST(numerator * 1000.0 / denominator AS decimal(10,1))
+         ELSE CAST(numerator * 100.0 / denominator AS decimal(10,1)) END AS regional_value
+FROM regional_measures
+JOIN region_counts ON region_counts.Region = regional_measures.Region
+ORDER BY Measure, Region, ServiceYear;
+GO
+
+/* A6) PQI regional guard.
+       California is the published statewide HCAI row. Do not aggregate the
+       Bay Area county risk-adjusted rates into a synthetic regional rate. */
+SELECT
+    p.PqiCode,
+    p.YearValue,
+    COUNT(CASE WHEN c.IsBayArea = 1 THEN 1 END) AS bay_area_county_rows,
+    MAX(CASE WHEN p.County = 'STATEWIDE'
+             THEN CASE WHEN p.AnnotationCode IS NOT NULL THEN NULL
+                       WHEN p.YearValue <= 2015 THEN p.RiskAdjRateIcd9
+                       ELSE p.RiskAdjRateIcd10 END END) AS statewide_rate_per_100k,
+    MAX(CASE WHEN p.County = 'STATEWIDE' THEN p.AnnotationCode END) AS statewide_annotation
+FROM dbo.fact_pqi AS p
+LEFT JOIN dbo.dim_county AS c ON c.County = p.County
+WHERE p.PqiCode IN ('90', '15')
+GROUP BY p.PqiCode, p.YearValue
+ORDER BY p.PqiCode, p.YearValue;
 GO

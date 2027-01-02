@@ -42,14 +42,17 @@ The site never talks to a database. SQL Server is the analysis layer on Mike's m
 
 ## Quality contract (M7-2)
 
-`schemaVersion` stays `1`. The pipeline now requires cell `comparisonEligibility` and `rankingEligibility` on every cell, with the value `"undetermined"`. Readers can treat both fields as additive, because existing fields keep their meaning. Cell `completeness` and `qualityFlags` are still optional.
+`schemaVersion` stays `1`. The pipeline requires cell `comparisonEligibility` and `rankingEligibility` on every cell. Coverage-based ED measures use `eligible` or `ineligible`; measures without computed coverage remain `undetermined`. Readers can treat both fields as additive, because existing fields keep their meaning. Cell `completeness` and `qualityFlags` are optional outside coverage-based ED measures.
 
-- `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). M7-4 fills completeness for `ama_rate` and `medi_cal_share`.
+- `Cell.completeness` is separate from `Cell.coverage`. `coverage` still marks a partial calendar year, such as 2015 PQI (`Q1-Q3`). M7-4 fills completeness for `ama_rate` and `medi_cal_share`; M7-5 adds it to `ed_rate`.
 - `qualityFlags` may be stored on a cell later. `completeness.status` is `complete`, `partial`, or `unavailable`.
 - M7-4 category aggregates publish `numeratorCoverage` and `denominatorCoverage` with reported and expected source-cell counts. `comparisonEligibility` and `rankingEligibility` are `eligible` or `ineligible` under the 95% policy; suppressed or missing values remain unavailable.
-- Every published cell explicitly sets `comparisonEligibility` and `rankingEligibility` to `undetermined`. Validation fails if either field is missing or has another value. These fields do not affect the current UI.
+- M7-5 applies the same count-based coverage contract to `ed_rate`. Its numerator includes reported sex cells and counts absent sex categories as covered zero only when their reported sum matches a complete disposition total. Population denominator coverage counts available county populations; missing county populations are not added as zero. California uses the statewide population row. The PQI Bay Area cell remains `not_published`; California PQI uses HCAI's statewide rate, never an aggregate of county risk-adjusted rates.
+- `sql/04_atlas_measures.sql` A5 provides regional ED totals and weighted rates for Bay Area and California checks, including reported/expected county counts. A6 exposes the statewide PQI source row and Bay Area county-row count without synthesizing a Bay Area PQI value.
+- Every published cell explicitly sets both eligibility fields. Validation checks that coverage-based ED measures have a computed decision and that other measures remain `undetermined`. These fields do not affect the current UI.
 - Each measure has a `registry` object with formula, numerator, denominator, geography, grain, valid years, population scope, source ids, source versions (SHA-256), suppression behavior, comparability, and quality flags.
-- `comparisonEligibility` and `rankingEligibility` are `undetermined`. No numeric coverage threshold is set, because Q-A1 and Q-A2 are still open.
+- Measure-registry eligibility remains `undetermined`; the 95% decision applies to cell eligibility, not a whole measure.
+- M7-5 audit of the committed source files found no changes to numeric published values or measure labels. New coverage, completeness, and eligibility fields are additive. Bay Area PQI remains unpublished.
 - `sourceRegister` points to `data/source-register.json`.
 - The pipeline runs the existing data invariants, the quality-contract checks, and the source-register checks before it writes `atlas.json` or `counties.geojson`. A failed check leaves the previous files unchanged.
 

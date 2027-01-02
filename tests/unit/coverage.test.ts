@@ -322,6 +322,7 @@ describe("absent rows confirmed as zero (M7-3)", () => {
       "data/raw/ed_sex_by_county.csv",
       "data/raw/ed_expected_payer_by_county.csv",
       "data/raw/ed_disposition_by_county.csv",
+      "data/raw/dof_e2_county_population_2010-2025.csv",
       "docs/data-sources.md",
     ]) {
       cpSync(join(root, file), join(dir, file));
@@ -364,6 +365,19 @@ describe("absent rows confirmed as zero (M7-3)", () => {
       lines.map((l) => (l.startsWith("Alameda,2013,Female,") ? "Alameda,2013,Female,,1,Cell suppressed for small numbers" : l)),
     );
     expect(complete(dir, "ama_rate")).toBe(155);
+  });
+
+  it("counts missing populations as uncovered ED-rate denominator cells", () => {
+    const dir = copyData();
+    edit(dir, "data/raw/dof_e2_county_population_2010-2025.csv", (lines) =>
+      lines.filter((line) => !line.startsWith("Sonoma,2025,")),
+    );
+    expect(
+      informationalTierCounts(dir).find((c) => c.measure === "ed_rate" && c.group === "county"),
+    ).toMatchObject({ complete: 143, reportedCountsOnly: 1 });
+    expect(
+      informationalTierCounts(dir).find((c) => c.measure === "ed_rate" && c.group === "regional"),
+    ).toMatchObject({ complete: 29, reportedCountsOnly: 3 });
   });
 
   it.each([

@@ -26,6 +26,49 @@ Out of State/Homeless,2025,Female,999,,
     // California excludes out-of-state and invalid residence.
     expect(values.california["2025"].numerator).toBe(550);
   });
+
+  it("marks a missing Bay Area population as incomplete instead of adding it as zero", () => {
+    const ed = `Patient County,Service Year,Gender,Encounters,AnnotationCode,AnnotationDesc
+Alameda,2025,Female,200,,
+Solano,2025,Female,100,,
+`;
+    const population = new Map([
+      ["Solano|2025", 500],
+      ["California|2025", 2000],
+    ]);
+    const { values } = buildEdRate(ed, population);
+    expect(values["bay-area"]["2025"]).toMatchObject({
+      value: 600,
+      numerator: 300,
+      denominator: 500,
+      denominatorCoverage: { reported: 1, expected: 9 },
+      completeness: { status: "partial" },
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    });
+    expect(values.alameda["2025"]).toMatchObject({
+      value: null,
+      numerator: 200,
+      denominator: null,
+      missing: "no_population",
+      denominatorCoverage: { reported: 0, expected: 1 },
+    });
+  });
+
+  it("counts an absent sex category as covered only when a complete reference total matches", () => {
+    const ed = `Patient County,Service Year,Gender,Encounters,AnnotationCode,AnnotationDesc
+Alameda,2025,Female,200,,
+Solano,2025,Female,100,,
+Solano,2025,Male,100,,
+`;
+    const reference = `Patient County,Service Year,Disposition,Encounters,AnnotationCode,AnnotationDesc
+Alameda,2025,Routine,200,,
+Solano,2025,Routine,200,,
+`;
+    const { values } = buildEdRate(ed, readPopulation(POP), reference);
+    expect(values.alameda["2025"].numeratorCoverage).toEqual({ reported: 2, expected: 2 });
+    expect(values["bay-area"]["2025"].numeratorCoverage).toEqual({ reported: 4, expected: 18 });
+  });
 });
 
 describe("suppressed cells", () => {

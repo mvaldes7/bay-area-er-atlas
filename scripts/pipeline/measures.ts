@@ -303,44 +303,131 @@ export function assertNoSuppressedEdSexCells(cells: SourceCell[]): void {
 }
 
 /** ER treat-and-release visits per 1,000 residents (ED sex file + DOF E-2). */
-export function buildEdRate(edSexText: string, pop: Map<string, number>) {
+export function buildEdRate(edSexText: string, pop: Map<string, number>, referenceText?: string) {
   const cells = readEdCells(edSexText, "Gender");
   assertNoSuppressedEdSexCells(cells);
   const byArea = groupBy(cells, (c) => `${c.area}|${c.year}`);
-  const years = yearsOf(cells).filter((y) => pop.has(`Alameda|${y}`));
-  const caAreas = californiaResidentAreas(cells);
+  const referenceByArea = referenceText
+    ? groupBy(readEdCells(referenceText, "Disposition"), (c) => `${c.area}|${c.year}`)
+    : new Map<string, SourceCell[]>();
+  const years = yearsOf(cells).filter((y) => pop.has(`California|${y}`));
+  const caAreas = [
+    ...new Set([
+      ...californiaResidentAreas(cells),
+      ...[...pop.keys()]
+        .map((key) => key.split("|")[0])
+        .filter((area) => area !== CALIFORNIA.name && !NON_RESIDENT_ED_COUNTIES.has(area)),
+    ]),
+  ].sort();
   const values = emptyValues();
 
   const sumArea = (areas: string[], year: number) => {
     const cs = areas.flatMap((a) => byArea.get(`${a}|${year}`) ?? []);
-    const suppressed = cs.find((c) => c.suppressed)?.suppressed;
-    return { total: cs.reduce((s, c) => s + (c.count ?? 0), 0), suppressed, n: cs.length };
+    return { total: cs.reduce((s, c) => s + (c.count ?? 0), 0), n: cs.length };
+  };
+
+  const expectedCategoriesByYear = new Map(
+    years.map((year) => [year, [...new Set(cells.filter((c) => c.year === year).map((c) => c.category))]]),
+  );
+  const numeratorCoverage = (areas: string[], year: number) => {
+    const expectedCategories = expectedCategoriesByYear.get(year) ?? [];
+    let reported = 0;
+    for (const area of areas) {
+      const sourceCells = byArea.get(`${area}|${year}`) ?? [];
+      const present = new Set(sourceCells.map((c) => c.category));
+      reported += present.size;
+      const absentCount = expectedCategories.filter((category) => !present.has(category)).length;
+      if (absentCount === 0 || !referenceText) continue;
+      const referenceCells = referenceByArea.get(`${area}|${year}`) ?? [];
+      if (referenceCells.length === 0 || referenceCells.some((c) => c.count === null || c.suppressed)) continue;
+      const sourceTotal = sourceCells.reduce((sum, c) => sum + (c.count ?? 0), 0);
+      const referenceTotal = referenceCells.reduce((sum, c) => sum + (c.count ?? 0), 0);
+      if (sourceTotal === referenceTotal) reported += absentCount;
+    }
+    return { reported, expected: areas.length * expectedCategories.length };
+  };
+  const makeRateCell = (
+    total: number,
+    numeratorCells: number,
+    population: number | null,
+    numCoverage: ReturnType<typeof numeratorCoverage>,
+    denCoverage: { reported: number; expected: number },
+  ): Cell => {
+    const availablePopulation = population !== null;
+    const metadata = {
+      numeratorCoverage: numCoverage,
+      denominatorCoverage: denCoverage,
+    };
+    const unavailable = (
+      missing: "no_data" | "no_population",
+      denominator: number | null,
+      numerator: number | null,
+    ): Cell => ({
+      value: null,
+      numerator,
+      denominator,
+      missing,
+      completeness: { status: "unavailable" },
+      ...metadata,
+      comparisonEligibility: "ineligible",
+      rankingEligibility: "ineligible",
+    });
+    if (numeratorCells === 0) return unavailable("no_data", population, null);
+    if (!availablePopulation) return unavailable("no_population", null, total);
+    if (population <= 0) return unavailable("no_population", population, total);
+    const tier = coverageTier(
+      numCoverage.reported,
+      numCoverage.expected,
+      denCoverage.reported,
+      denCoverage.expected,
+    );
+    const eligibility = tier === "reported-counts-only" ? "ineligible" : "eligible";
+    return {
+      value: round1((total * 1000) / population),
+      numerator: total,
+      denominator: population,
+      completeness: { status: tier === "complete" ? "complete" : "partial" },
+      ...metadata,
+      comparisonEligibility: eligibility,
+      rankingEligibility: eligibility,
+    };
   };
 
   for (const year of years) {
     for (const county of BAY_AREA_COUNTIES) {
-      const { total, suppressed, n } = sumArea([county.name], year);
+      const area = [county.name];
+      const { total, n } = sumArea(area, year);
       const population = pop.get(`${county.name}|${year}`) ?? null;
-      let cell: Cell;
-      if (n === 0) cell = { value: null, numerator: null, denominator: population, missing: "no_data" };
-      else if (suppressed) cell = { value: null, numerator: null, denominator: population, suppressed };
-      else if (population === null) cell = { value: null, numerator: total, denominator: null, missing: "no_population" };
-      else cell = { value: round1((total * 1000) / population), numerator: total, denominator: population };
-      values[county.slug][String(year)] = cell;
+      values[county.slug][String(year)] = makeRateCell(
+        total,
+        n,
+        population,
+        numeratorCoverage(area, year),
+        { reported: population === null ? 0 : 1, expected: 1 },
+      );
     }
     const ba = sumArea(BAY_NAMES, year);
-    const baPop = BAY_NAMES.reduce((s, n) => s + (pop.get(`${n}|${year}`) ?? 0), 0);
-    values[BAY_AREA.slug][String(year)] = {
-      value: round1((ba.total * 1000) / baPop),
-      numerator: ba.total,
-      denominator: baPop,
+    const baPopCoverage = {
+      reported: BAY_NAMES.filter((name) => pop.has(`${name}|${year}`)).length,
+      expected: BAY_NAMES.length,
     };
+    const baPop = BAY_NAMES.reduce((sum, name) => sum + (pop.get(`${name}|${year}`) ?? 0), 0);
+    values[BAY_AREA.slug][String(year)] = makeRateCell(
+      ba.total,
+      ba.n,
+      baPopCoverage.reported > 0 ? baPop : null,
+      numeratorCoverage(BAY_NAMES, year),
+      baPopCoverage,
+    );
     const ca = sumArea(caAreas, year);
     const caPop = pop.get(`California|${year}`) ?? null;
-    values[CALIFORNIA.slug][String(year)] =
-      caPop === null
-        ? { value: null, numerator: ca.total, denominator: null, missing: "no_population" }
-        : { value: round1((ca.total * 1000) / caPop), numerator: ca.total, denominator: caPop };
+    values[CALIFORNIA.slug][String(year)] = makeRateCell(
+      ca.total,
+      ca.n,
+      caPop,
+      numeratorCoverage(caAreas, year),
+      { reported: caPop === null ? 0 : 1, expected: 1 },
+    );
   }
   const allYears = yearsOf(cells);
   return { values, years, droppedYears: allYears.filter((y) => !years.includes(y)) };
@@ -508,7 +595,7 @@ function payerGapIssue(edValues: Values, payerValues: Values, year: number): str
 
 export function buildAtlas(inputs: RawInputs, sources: SourceFile[]): Atlas {
   const pop = readPopulation(inputs.population);
-  const ed = buildEdRate(inputs.edSex, pop);
+  const ed = buildEdRate(inputs.edSex, pop, inputs.edDisposition);
   const ama = buildAmaRate(inputs.edDisposition);
   const medi = buildMediCalShare(inputs.edPayer);
   const pqi90 = buildPqi(inputs.pqi, "90");

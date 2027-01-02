@@ -17,7 +17,7 @@ export type CompletenessStatus = "complete" | "partial" | "unavailable";
 
 /**
  * Whether a value may be compared or ranked.
- * `undetermined` means no coverage threshold has been set. Q-A1 and Q-A2 are still open.
+ * Coverage-based measures use eligible/ineligible; other measures remain undetermined.
  */
 export type Eligibility = "undetermined" | "eligible" | "ineligible";
 
@@ -64,14 +64,14 @@ export interface Cell {
   era?: "ICD-9" | "ICD-10";
   /** Set when the year only covers part of the calendar year (2015 PQI: "Q1-Q3"). */
   coverage?: string;
-  /** Completeness of this cell. Not the partial-year `coverage` field. Omitted until M7-4 computes coverage. */
+  /** Completeness of this cell. Not the partial-year `coverage` field. */
   completeness?: Completeness;
   /** Reported source cells for the numerator, as a count out of all expected cells. */
   numeratorCoverage?: CoverageCount;
   /** Reported source cells for the denominator, as a count out of all expected cells. */
   denominatorCoverage?: CoverageCount;
   qualityFlags?: string[];
-  /** Every published cell sets both eligibility fields. Currently "undetermined" until Q-A1 and Q-A2 are decided. */
+  /** Every published cell sets both eligibility fields; coverage-based measures compute them from coverage. */
   comparisonEligibility?: Eligibility;
   rankingEligibility?: Eligibility;
 }
