@@ -170,3 +170,85 @@ The other measures aggregate differently. `buildEdRate()` sums sex-file counts a
 Apply expansion plan section 11.3 to the ED payer, sex, and disposition datasets: documented sources and access details; known grain, geography, periods, definitions, and units; assessed quality and suppression; reviewed canonical mappings; automated validation; a documented and versioned output schema; accurate UI labels; and visible limitations. Phase 0 allows the 2025 discrepancy to remain explicitly unresolved if no authoritative explanation is available. That is acceptable only with the unresolved status visible to users.
 
 Domains D and E (geographic semantics and facility identity) and the rest of Phase 0 are outside this section.
+
+## CMS ER time and supporting facility lists (M7-18 to M7-28)
+
+Planning only. Mike: "Yes, plan it." (relayed by Researcher, then by Product Lead, Jan 1, 2027). Based on the Jan 1, 2027 research report on additional data sources and on free official CMS and CalHHS data checked the same day. File and line references in this section and in M7-18 to M7-28 are to `main` at `323c0c9`. No Firecrawl spending.
+
+### CMS Timely and Effective Care – Hospital
+
+- **Source:** [CMS Timely and Effective Care – Hospital](https://data.cms.gov/provider-data/dataset/yv7e-xc69), with a free [CSV](https://data.cms.gov/provider-data/sites/default/files/resources/0437b5494ac61507ad90f2af6b8085a7_1792599910/Timely_and_Effective_Care-Hospital.csv) and [API](https://data.cms.gov/provider-data/api/1/datastore/query/yv7e-xc69/0). The [CMS dataset metadata](https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/yv7e-xc69) lists the release date as Nov 12, 2026 and links the [hospital data dictionary](https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf) (October 2026). Record the source version and checksum at each refresh, as in M7-1, because download URLs change between releases.
+- **OP-18b** (data field `OP_18b`): CMS describes it in the data as "Average (median) time patients spent in the emergency department before leaving from the visit, excluding patients transferred to another facility or psychiatric care/mental health patients. A lower number of minutes is better". The atlas label is always "median time in the ER (arrival to departure)", never "wait time". Document the CMS exclusions beside the measure. Do not substitute OP-18a, OP-18c, or OP-18d, which cover other groups of patients.
+- **OP-22:** the CMS data dictionary defines it as "Percentage of patients who left the emergency department before being seen". Keep it separate from the atlas's leaving-against-medical-advice measure, which comes from HCAI.
+- **Data years:** in the checked release, every Bay Area OP-18b row runs from Jan 1, 2025 to Dec 31, 2025, and every Bay Area OP-22 row runs from Jan 1, 2024 to Dec 31, 2024. Both use a 12-month collection period; the dictionary says OP-18b is refreshed quarterly and OP-22 annually. Read the dates from each row, show each measure's own period, and do not present the two measures as the same year. Availability and comparability of earlier archived periods: **to verify**.
+
+#### Suppression and footnotes
+
+CMS rows have `Score`, `Sample`, and `Footnote`. Footnote codes are defined in the [CMS Footnote Crosswalk](https://data.cms.gov/provider-data/dataset/y9us-9xdf). In the checked Bay Area data:
+
+| Measure | Numeric scores | Unavailable scores |
+|---|---|---|
+| OP-18b | 42 of 59 facilities, none with a footnote | 17: `Not Available` for both score and sample; 15 with footnote 5 and 2 with footnote 19 |
+| OP-22 | 42 of 59 facilities; 41 without a footnote and 1 with footnote 2 | 17: `Not Available` for both score and sample; 15 with footnote 5 and 2 with footnote 19 |
+
+Footnote text from CMS:
+- **1:** "The number of cases/patients is too few to report."
+- **2:** "Data submitted were based on a sample of cases/patients."
+- **4:** "Data suppressed by CMS for one or more quarters."
+- **5:** "Results are not available for this reporting period."
+- **19:** "Data are shown only for hospitals that participate in the Inpatient Quality Reporting (IQR) and Outpatient Quality Reporting (OQR) programs."
+
+Footnotes 5 and 19 do not by themselves say that CMS suppressed the score. Keep the original CMS code and text, store unavailable scores as null, and count them as not covered. Do not rename every unavailable score "suppressed". A footnote on a numeric score, such as footnote 2, should be kept with the value. Retain any new or multiple footnote codes and review them before publishing. The minimum number of cases CMS requires before reporting OP-18b or OP-22, and other measure-specific suppression rules: **to verify**.
+
+#### Facility-to-county mapping
+
+The research report and the checked CSV both have 59 CMS facilities in the nine Bay Area counties. Assign each CMS facility to a county from its own `State` (`CA`) and `County/Parish` fields, normalizing county names to the atlas's nine counties: Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, and Sonoma. Keep `Facility ID` as text. Each Bay Area facility appeared once per measure in the checked release, and no California row for either measure had a blank county.
+
+This mapping can start without CDPH or HCAI data. After M7-21, the supporting crosswalk can be used to check CMS counties against the state facility lists. Facilities with a missing or unrecognized county, duplicate facility rows, disagreements between sources, and whether one CMS facility ID represents several hospital sites: **to verify** during implementation. Report any such rows rather than dropping them silently.
+
+CMS describes where hospitals are. The atlas's existing county ER data describe where patients live. Label the CMS measures by hospital location.
+
+#### County rollup and coverage
+
+For each county, measure, and reporting period, take the median of the numeric facility values. Each facility counts once, regardless of its `Sample`. This is not a median across all patients in the county. OP-22 facility values are percentages; applying the same rollup gives the median of those facility percentages.
+
+Apply Mike's decision: "allow comparison and ranking at 95% or higher coverage of both numerator and denominator, with an incomplete label". See [M7-3](../../ROADMAP.md#a-suppression-aware-aggregation) and the [coverage policy](../data-sources.md#coverage-policy-m7-3). Below the threshold, Q-A2 applies: show reported counts with a clear incomplete label, and no estimates. CMS unavailable rows also have unavailable sample sizes, so a patient-weighted coverage ratio cannot be computed from this file. M7-3 measures coverage by cells; a facility-based version would count each CMS facility in the county as an expected cell for that measure and period. Defining the separate numerator and denominator coverage for OP-18b and OP-22 remains **to verify** before publishing. Do not treat an absent facility or an unavailable score as zero.
+
+Counting facilities, the checked release reaches 95% only in Napa County (2 of 2) for both measures. The other eight counties are below 95% for both. Under the existing rule, those eight would not be compared or ranked. Keep the threshold unless Mike decides otherwise.
+
+| County | CMS facilities | Numeric OP-18b | Numeric OP-22 |
+|---|---|---|---|
+| Alameda | 12 | 8 | 8 |
+| Contra Costa | 7 | 5 | 5 |
+| Marin | 3 | 2 | 2 |
+| Napa | 2 | 2 | 2 |
+| San Francisco | 10 | 8 | 8 |
+| San Mateo | 6 | 4 | 4 |
+| Santa Clara | 8 | 5 | 5 |
+| Solano | 5 | 3 | 3 |
+| Sonoma | 6 | 5 | 5 |
+
+#### Current claim to reword (M7-20)
+
+None of these files is changed by the planning PR. The research report notes that the claim came from an original inventory that looked only for HCAI tables.
+
+- Site: `src/app/page.tsx:153-156` says "There is no public ER wait-time data. No public table of wait, door-to-provider, or boarding times exists, so this page cannot say whether crowding explains anything, including why people leave."
+- Measure notes: `scripts/pipeline/measures.ts:649`, with matching text in `data/source-register.json:236` and generated `public/data/atlas.json:202`.
+- Tests: `tests/e2e/atlas.spec.ts:12-16`.
+- Rules and docs: `README.md:30`, `AGENTS.md:32`, `docs/project-plan.md:14`, `33`, `109`, `204`, and `237`, `docs/data-inventory.md:70`, `docs/research-brief.md:18`, and `docs/mission-review.md:13`.
+
+Update the required wording in `AGENTS.md` in the same implementation PR that changes the page. Any UI change follows `DESIGN.md` and applies the web-interface-guidelines and make-interfaces-feel-better skills, noted in the PR body.
+
+### CDPH and HCAI facility lists
+
+Use these lists only to support county-level analysis. No facility map, because that would turn the site into a facility finder.
+
+- **Gate (M7-21):** verify CDPH's reuse terms before using any of these lists. The CalHHS metadata for both CDPH datasets and the HCAI facility listing had no license field when checked on Jan 1, 2027. That does not establish that reuse is allowed. The existing [license notes](../data-sources.md#licenses-and-terms-confirmed-dec-3-2026) cover HCAI datasets already in use and warn about CDPH datasets with commercial-use restrictions. CDPH reuse terms remain **to verify**.
+- **Joins (M7-22):** the research report identifies CMS CCN and HCAI ID as join keys. CDPH's description links to the [Licensed Facility Cross-Walk](https://data.chhs.ca.gov/dataset/licensed-facility-crosswalk) for connecting CDPH facility IDs to HCAI IDs, and says CDPH facility services link to facility locations by `FACID`. HCAI's description points to the same crosswalk for OSHPD IDs. Confirm whether CMS `Facility ID` matches the CDPH CCN, and confirm the fields and cardinality of the path from CMS CCN to HCAI/OSHPD ID: **to verify**. Drop CDPH administrator contact fields.
+- **County measures (M7-23):** the research report counted 65 open Bay Area facilities with basic, standby, or comprehensive emergency services in the HCAI listing downloaded in December 2026 (61 basic, 2 standby, and 2 comprehensive). The CMS count of 59 is a different source and should not be assumed to be the same set. Define which facilities count as open ERs, and label each rate with its population denominator and year. Keep per-1,000 and per-100,000 measures off shared axes and color scales. Trauma center coding: **to verify**.
+- **Conflict to resolve:** `AGENTS.md` data rule 6 says hospital-based figures are labeled by hospital location, never by where patients live, and never divided by county population. Open ERs per 100,000 residents needs Mike's decision before publication.
+- **Snapshots:** CDPH lists currently operational facilities. Monthly snapshots could help detect later closures, but only after M7-21 confirms that retaining them is allowed. HCAI also offers older snapshots, including June 30 and December 31. A current facility list may not match the CMS reporting period, so show the date of each source.
+
+### Backlog and skipped sources
+
+M7-24 (EMS offload and diversion) and M7-25 (urgent care alternatives) are backlogged. M7-26 (closure news), M7-27 (hospital price transparency files), and M7-28 (UCSF live-wait pilot) are skipped. Reasons are in [ROADMAP.md](../../ROADMAP.md#additional-sources-cms-er-time-and-supporting-facility-lists).
