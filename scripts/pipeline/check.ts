@@ -7,10 +7,115 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvRecords, parseNumber } from "./csv";
-import { BAY_AREA_COUNTIES, ICD_BREAK, PQI_PARTIAL_YEAR, RAW_FILES } from "./constants";
-import { checkCoveragePolicy } from "./coverage";
+import { BAY_AREA, BAY_AREA_COUNTIES, CALIFORNIA, ICD_BREAK, PQI_PARTIAL_YEAR, RAW_FILES } from "./constants";
+import { checkCoveragePolicy, coverageTier } from "./coverage";
 import { checkQualityContract, checkSourceRegister, readSourceRegister } from "./foundation";
-import type { Atlas } from "./types";
+import type { Atlas, Cell } from "./types";
+
+const COVERAGE_TRACKED_MEASURES = new Set(["ed_rate", "ama_rate", "medi_cal_share"]);
+const AGGREGATE_SLUGS = [BAY_AREA.slug, CALIFORNIA.slug] as const;
+
+function hasValidCoverageCounts(cov: Cell["numeratorCoverage"]): cov is { reported: number; expected: number } {
+  return Boolean(
+    cov &&
+      Number.isSafeInteger(cov.reported) &&
+      cov.reported >= 0 &&
+      Number.isSafeInteger(cov.expected) &&
+      cov.expected > 0 &&
+      cov.reported <= cov.expected,
+  );
+}
+
+/**
+ * M7-7 invariants:
+ * 1. Every aggregate (Bay Area and California) of coverage-tracked measures must carry coverage metadata.
+ * 2. No incomplete, suppressed, or missing value may be marked complete or eligible below 95% coverage.
+ */
+export function checkCoverageInvariants(atlas: Atlas): string[] {
+  const problems: string[] = [];
+
+  for (const measureId of COVERAGE_TRACKED_MEASURES) {
+    const measure = atlas.measures.find((m) => m.id === measureId);
+    const byArea = atlas.values[measureId];
+    if (!measure || !byArea) {
+      problems.push(`${measureId}: missing measure or values for coverage invariant check`);
+      continue;
+    }
+    for (const aggSlug of AGGREGATE_SLUGS) {
+      const byYear = byArea[aggSlug];
+      if (!byYear) {
+        problems.push(`${measureId} ${aggSlug}: missing aggregate area`);
+        continue;
+      }
+      for (const year of measure.years) {
+        const cell = byYear[String(year)];
+        const where = `${measureId} ${aggSlug} ${year}`;
+        if (!cell) {
+          problems.push(`${where}: missing aggregate cell`);
+          continue;
+        }
+        if (!cell.numeratorCoverage || !cell.denominatorCoverage || !cell.completeness) {
+          problems.push(`${where}: aggregate is missing required coverage metadata`);
+        }
+      }
+    }
+  }
+
+  for (const [measure, byArea] of Object.entries(atlas.values)) {
+    const tracked = COVERAGE_TRACKED_MEASURES.has(measure);
+    for (const [area, byYear] of Object.entries(byArea)) {
+      for (const [year, cell] of Object.entries(byYear)) {
+        if (!tracked && !cell.completeness && !cell.numeratorCoverage && !cell.denominatorCoverage) continue;
+        const where = `${measure} ${area} ${year}`;
+        if (!cell.completeness) {
+          problems.push(`${where}: completeness metadata missing`);
+          continue;
+        }
+        if (!hasValidCoverageCounts(cell.numeratorCoverage) || !hasValidCoverageCounts(cell.denominatorCoverage)) {
+          problems.push(`${where}: numeratorCoverage or denominatorCoverage missing or invalid`);
+          continue;
+        }
+        const num = cell.numeratorCoverage;
+        const den = cell.denominatorCoverage;
+
+        if (cell.value === null || cell.suppressed || cell.missing) {
+          if (cell.completeness.status !== "unavailable") {
+            problems.push(`${where}: incomplete or missing cell cannot be marked ${cell.completeness.status}`);
+          }
+          if (cell.comparisonEligibility === "eligible" || cell.rankingEligibility === "eligible") {
+            problems.push(`${where}: missing or suppressed cell cannot be eligible`);
+          }
+          continue;
+        }
+
+        const tier = coverageTier(num.reported, num.expected, den.reported, den.expected);
+        const expectedStatus = tier === "complete" ? "complete" : "partial";
+        const expectedEligibility = tier === "reported-counts-only" ? "ineligible" : "eligible";
+
+        if (cell.completeness.status === "complete") {
+          if (tier !== "complete") {
+            problems.push(
+              `${where}: incomplete value (num ${num.reported}/${num.expected}, den ${den.reported}/${den.expected}) cannot be marked complete`,
+            );
+          }
+          if ((cell.denominatorSuppressedCells ?? 0) > 0) {
+            problems.push(`${where}: cell with ${cell.denominatorSuppressedCells} suppressed denominator cell(s) cannot be marked complete`);
+          }
+        } else if (cell.completeness.status !== expectedStatus) {
+          problems.push(`${where}: completeness status ${cell.completeness.status} does not match coverage (${expectedStatus})`);
+        }
+
+        if (cell.comparisonEligibility !== expectedEligibility || cell.rankingEligibility !== expectedEligibility) {
+          problems.push(
+            `${where}: eligibility (${cell.comparisonEligibility}/${cell.rankingEligibility}) does not match coverage (${expectedEligibility})`,
+          );
+        }
+      }
+    }
+  }
+
+  return problems;
+}
 
 export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
   const problems: string[] = [];
@@ -73,6 +178,8 @@ export function checkAtlasInvariants(atlas: Atlas, pqiCsv: string): string[] {
       problems.push(`${id}: ICD break is missing the release-specific risk-adjustment note`);
     }
   }
+
+  problems.push(...checkCoverageInvariants(atlas));
 
   return problems;
 }
