@@ -4,11 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   type Atlas,
   type Selection,
+  completenessInfo,
   describeBreak,
+  formatCount,
   formatValue,
   getCell,
   getMeasure,
   inlineLabel,
+  isDisplayEligible,
+  isRankEligible,
   missingText,
   nearestYear,
   ordinal,
@@ -16,6 +20,7 @@ import {
   partialYearFor,
   rankCounties,
   selectionToSearch,
+  suppressedDenominatorNote,
   yearSuffix,
 } from "@/lib/atlas";
 import type { ProjectedCounty } from "@/lib/geo";
@@ -95,15 +100,24 @@ export function AtlasExplorer({ atlas, map }: Props) {
     update({ ...sel, year }, "replace");
   };
 
+  const bayCell = getCell(atlas, measure.id, "bay-area", sel.year);
+  const bayInfo = completenessInfo(bayCell);
+
   const states: Record<string, MapCountyState> = {};
   for (const { county: c, cell } of rows) {
-    const has = cell?.value !== null && cell?.value !== undefined;
-    const valueText = has ? formatValue(cell!.value, measure) : missingText(cell);
+    const eligible = isDisplayEligible(cell);
+    const info = completenessInfo(cell);
+    const valueText = eligible ? formatValue(cell!.value, measure) : info?.tone === "partial" ? "Partial" : missingText(cell);
+    const statusLabel = info
+      ? info.withheld
+        ? `${info.label} coverage, rate withheld (<95% threshold)`
+        : `${info.label} coverage`
+      : null;
     states[c.slug] = {
       slug: c.slug,
-      fill: has ? colorFor(cell!.value, bins) : null,
+      fill: eligible ? colorFor(cell!.value, bins) : null,
       valueText,
-      accessibleLabel: `${c.name}: ${valueText}${has ? ` ${measure.unit}` : ""}, ${yearLabel}. Show details.`,
+      accessibleLabel: `${c.name}: ${valueText}${eligible ? ` ${measure.unit}` : ""}${statusLabel ? `, ${statusLabel}` : ""}, ${yearLabel}. Show details.`,
     };
   }
 
@@ -112,7 +126,6 @@ export function AtlasExplorer({ atlas, map }: Props) {
     const rb = rankOf.get(b.county.slug) ?? 99;
     return ra - rb || a.county.name.localeCompare(b.county.name);
   });
-  const bayCell = getCell(atlas, measure.id, "bay-area", sel.year);
 
   return (
     <section id="explorer" className="explorer" aria-labelledby="explorer-title">
@@ -176,6 +189,15 @@ export function AtlasExplorer({ atlas, map }: Props) {
               {partial ? <span className="badge">{partial.label}</span> : null}
             </p>
           </div>
+          {bayInfo ? (
+            <p className="fine completeness-line" data-testid="map-completeness">
+              <span className={`completeness-pill completeness-${bayInfo.tone}`}>
+                Bay Area: {bayInfo.label}
+              </span>
+              {bayInfo.coverageText ? <span>{bayInfo.coverageText}</span> : null}
+              {bayInfo.withheld ? <span>Below 95% threshold; rate withheld.</span> : null}
+            </p>
+          ) : null}
           {partial ? (
             <p className="fine partial-note" data-testid="map-partial-note">
               {partial.note}
@@ -223,7 +245,7 @@ export function AtlasExplorer({ atlas, map }: Props) {
               ))}
               <li>
                 <span className="swatch swatch-hatch" aria-hidden="true" />
-                Suppressed or no data
+                Suppressed, partial (&lt;95%), or no data
               </li>
             </ul>
             {measure.breaks.length > 0 ? (
@@ -290,6 +312,7 @@ export function AtlasExplorer({ atlas, map }: Props) {
                 <th scope="col" className="num">
                   {measure.unit}
                 </th>
+                <th scope="col">Coverage</th>
                 <th scope="col" className="num">
                   Rank
                 </th>
@@ -300,9 +323,10 @@ export function AtlasExplorer({ atlas, map }: Props) {
             </thead>
             <tbody>
               {sortedRows.map(({ county: c, cell }) => {
-                const has = cell?.value !== null && cell?.value !== undefined;
-                const diff =
-                  has && bayCell?.value !== null && bayCell?.value !== undefined ? cell!.value! - bayCell.value : null;
+                const eligible = isDisplayEligible(cell);
+                const info = completenessInfo(cell);
+                const canDiff = eligible && isDisplayEligible(bayCell);
+                const diff = canDiff ? cell!.value! - bayCell!.value! : null;
                 return (
                   <tr key={c.slug} data-selected={sel.county === c.slug ? "true" : undefined}>
                     <th scope="row">
@@ -316,10 +340,27 @@ export function AtlasExplorer({ atlas, map }: Props) {
                       </button>
                     </th>
                     <td className="num" data-testid={`value-${c.slug}`}>
-                      {has ? formatValue(cell!.value, measure) : <span className="suppressed">{missingText(cell)}</span>}
+                      {eligible ? (
+                        formatValue(cell!.value, measure)
+                      ) : (
+                        <span className="suppressed">
+                          {info?.tone === "partial" ? "Partial (<95%)" : missingText(cell)}
+                        </span>
+                      )}
                     </td>
-                    <td className="num">{rankOf.get(c.slug) ?? "–"}</td>
-                    <td className="num">
+                    <td data-testid={`coverage-${c.slug}`}>
+                      {info ? (
+                        <span className={`completeness-pill completeness-${info.tone}`}>
+                          {info.label}
+                        </span>
+                      ) : (
+                        <span className="fine-inline">–</span>
+                      )}
+                    </td>
+                    <td className="num" data-testid={`rank-${c.slug}`}>
+                      {rankOf.get(c.slug) ?? "–"}
+                    </td>
+                    <td className="num" data-testid={`diff-${c.slug}`}>
                       {diff === null ? "–" : `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${formatValue(Math.abs(diff), measure)}`}
                     </td>
                   </tr>
@@ -328,21 +369,20 @@ export function AtlasExplorer({ atlas, map }: Props) {
             </tbody>
           </table>
         </div>
-        <p className="fine">
-          {bayCell?.value !== null && bayCell?.value !== undefined
-            ? `Bay Area: ${formatValue(bayCell.value, measure)} ${measure.unit}. `
-            : "No Bay Area total is published for this measure. "}
-          {bayCell?.denominatorSuppressedCells ? `${suppressedNote(bayCell.denominatorSuppressedCells, "The Bay Area total")} ` : ""}
+        <p className="fine" data-testid="table-footer">
+          {isDisplayEligible(bayCell)
+            ? `Bay Area: ${formatValue(bayCell!.value, measure)} ${measure.unit}${bayInfo ? ` (${bayInfo.label})` : ""}. `
+            : bayInfo?.tone === "partial"
+              ? `Bay Area: Rate withheld (below 95% coverage; ${formatCount(bayCell!.numerator)} of ${formatCount(bayCell!.denominator)} reported encounters). `
+              : "No Bay Area total is published for this measure. "}
+          {suppressedDenominatorNote(bayCell, "The Bay Area total")
+            ? `${suppressedDenominatorNote(bayCell, "The Bay Area total")} `
+            : ""}
           Source: {measure.source}.
         </p>
       </div>
     </section>
   );
-}
-
-/** Plain-language note for suppressed cells left out of a denominator. */
-function suppressedNote(n: number, subject: string): string {
-  return `${subject} leaves out ${n} hidden small ${n === 1 ? "count" : "counts"} from its denominator, so it may be slightly off.`;
 }
 
 interface DetailProps {
@@ -359,7 +399,9 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
   const county = atlas.counties.find((c) => c.slug === countySlug)!;
   const measure = getMeasure(atlas, sel.measure);
   const cell = getCell(atlas, measure.id, county.slug, sel.year);
-  const has = cell?.value !== null && cell?.value !== undefined;
+  const eligible = isDisplayEligible(cell);
+  const info = completenessInfo(cell);
+  const rankOk = isRankEligible(cell) && rank !== undefined;
   const prelim = measure.preliminaryYears.includes(sel.year);
   const partial = partialYearFor(measure, sel.year);
 
@@ -375,13 +417,13 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
       </div>
 
       <div className="big-stat">
-        {has ? (
+        {eligible ? (
           <p className="big-value tabular" data-testid="detail-value">
             {formatValue(cell!.value, measure)}
           </p>
         ) : (
           <p className="big-value big-missing" data-testid="detail-value">
-            {missingText(cell)}
+            {info?.tone === "partial" ? "Rate withheld" : missingText(cell)}
           </p>
         )}
         <p className="big-unit">
@@ -389,6 +431,17 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
           {prelim ? <span className="badge">Preliminary</span> : null}
           {partial ? <span className="badge">{partial.label}</span> : null}
         </p>
+        {info ? (
+          <p className="fine completeness-line" data-testid="detail-completeness">
+            <span className={`completeness-pill completeness-${info.tone}`}>{info.label}</span>
+            {info.coverageText ? <span>{info.coverageText}</span> : null}
+          </p>
+        ) : null}
+        {info?.withheld && cell?.numerator !== null && cell?.numerator !== undefined && cell?.denominator !== null && cell?.denominator !== undefined ? (
+          <p className="fine" data-testid="detail-reported-counts">
+            Reported counts: {formatCount(cell.numerator)} / {formatCount(cell.denominator)} (below 95% coverage threshold; no estimate shown).
+          </p>
+        ) : null}
         {partial ? (
           <p className="fine partial-note" data-testid="detail-partial-note">
             {partial.note}
@@ -406,13 +459,17 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
             {cell.suppressed.description.toLowerCase()}). It is not zero.
           </p>
         ) : null}
-        {has && rank ? (
-          <p className="rank">
+        {rankOk ? (
+          <p className="rank" data-testid="detail-rank">
             {rank === 1
               ? `Highest of ${rankedCount} counties`
               : rank === rankedCount
                 ? `Lowest of ${rankedCount} counties`
                 : `${ordinal(rank)} highest of ${rankedCount} counties`}
+          </p>
+        ) : info?.tone === "partial" ? (
+          <p className="rank rank-withheld" data-testid="detail-rank">
+            Unranked (below 95% coverage)
           </p>
         ) : null}
       </div>
@@ -420,15 +477,27 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
       <dl className="compare">
         {measure.comparison.map((c) => {
           const cc = getCell(atlas, measure.id, c.id, sel.year);
+          const ccEligible = isDisplayEligible(cc);
+          const ccInfo = completenessInfo(cc);
+          const ccNote = suppressedDenominatorNote(cc, `The ${c.label} figure`);
           return (
             <div key={c.id}>
               <dt>{c.label}</dt>
-              <dd className="tabular">
-                {cc?.value !== null && cc?.value !== undefined ? formatValue(cc.value, measure) : missingText(cc)}
+              <dd className="tabular" data-testid={`compare-value-${c.id}`}>
+                {ccEligible ? formatValue(cc!.value, measure) : ccInfo?.tone === "partial" ? "Rate withheld" : missingText(cc)}
               </dd>
-              {cc?.denominatorSuppressedCells ? (
+              {ccInfo ? (
+                <dd className="compare-note" data-testid={`compare-completeness-${c.id}`}>
+                  <span className={`completeness-pill completeness-${ccInfo.tone}`}>{ccInfo.label}</span>
+                  {ccInfo.coverageText ? ` ${ccInfo.coverageText}` : ""}
+                  {ccInfo.withheld && cc?.numerator !== null && cc?.numerator !== undefined && cc?.denominator !== null && cc?.denominator !== undefined
+                    ? ` · Reported: ${formatCount(cc.numerator)} / ${formatCount(cc.denominator)}`
+                    : ""}
+                </dd>
+              ) : null}
+              {ccNote ? (
                 <dd className="compare-note" data-testid={`compare-note-${c.id}`}>
-                  {suppressedNote(cc.denominatorSuppressedCells, `The ${c.label} figure`)}
+                  {ccNote}
                 </dd>
               ) : null}
             </div>
@@ -437,7 +506,7 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
       </dl>
       <p className="fine">
         Denominator: {measure.denominator}.{" "}
-        {cell?.denominatorSuppressedCells ? suppressedNote(cell.denominatorSuppressedCells, `The ${county.name} figure`) : ""}
+        {suppressedDenominatorNote(cell, `The ${county.name} figure`) ?? ""}
       </p>
 
       <TrendChart atlas={atlas} measure={measure} county={county} selectedYear={sel.year} />
@@ -450,14 +519,18 @@ function CountyDetail({ atlas, sel, countySlug, headingRef, onClose, rank, ranke
           .map((m) => {
             const y = nearestYear(m.years, sel.year);
             const c = getCell(atlas, m.id, county.slug, y);
-            const ok = c?.value !== null && c?.value !== undefined;
+            const ok = isDisplayEligible(c);
+            const cInfo = completenessInfo(c);
             return (
               <li key={m.id} data-scale-group={m.scaleGroup}>
                 <span className="signal-label">{m.shortLabel}</span>
-                <span className="signal-value tabular">{ok ? formatValue(c!.value, m) : missingText(c)}</span>
+                <span className="signal-value tabular">
+                  {ok ? formatValue(c!.value, m) : cInfo?.tone === "partial" ? "Partial (<95%)" : missingText(c)}
+                </span>
                 <span className="signal-unit">
                   {m.unit}, {y}
                   {yearSuffix(m, y)}
+                  {cInfo ? ` · ${cInfo.label}` : ""}
                 </span>
               </li>
             );

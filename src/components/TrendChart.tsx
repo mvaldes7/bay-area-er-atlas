@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Atlas, MeasureMeta } from "@/lib/atlas";
-import { formatValue, getCell, missingText, yearSuffix } from "@/lib/atlas";
+import { completenessInfo, formatValue, getCell, isDisplayEligible, missingText, yearSuffix } from "@/lib/atlas";
 
 interface Props {
   atlas: Atlas;
@@ -64,7 +64,12 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
     { id: county.slug, label: county.name, className: "line-county" },
     ...measure.comparison.map((c) => ({ id: c.id, label: c.label, className: "line-compare" })),
   ];
-  const all = series.flatMap((s) => years.map((y) => getCell(atlas, measure.id, s.id, y)?.value ?? null));
+  const all = series.flatMap((s) =>
+    years.map((y) => {
+      const cell = getCell(atlas, measure.id, s.id, y);
+      return isDisplayEligible(cell) ? cell!.value : null;
+    }),
+  );
   const maxVal = niceMax(Math.max(...all.filter((v): v is number => v !== null), 0) * 1.08);
   const x = (y: number) => M.left + ((y - years[0]) / Math.max(1, years[years.length - 1] - years[0])) * (W - M.left - M.right);
   const yPos = (v: number) => M.top + (1 - v / maxVal) * (H - M.top - M.bottom);
@@ -79,7 +84,8 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
     const segs: string[] = [];
     let cur: string[] = [];
     years.forEach((yr, i) => {
-      const v = getCell(atlas, measure.id, id, yr)?.value ?? null;
+      const cell = getCell(atlas, measure.id, id, yr);
+      const v = isDisplayEligible(cell) ? cell!.value : null;
       if (v === null) {
         if (cur.length) segs.push(cur.join(""));
         cur = [];
@@ -96,6 +102,10 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
 
   const countyCells = years.map((yr) => ({ yr, cell: getCell(atlas, measure.id, county.slug, yr) }));
   const hasSuppressed = countyCells.some(({ cell }) => !!cell?.suppressed);
+  const hasPartialPoint = countyCells.some(({ cell }) => isDisplayEligible(cell) && cell?.completeness?.status === "partial");
+  const hasWithheldPartial = countyCells.some(
+    ({ cell }) => !isDisplayEligible(cell) && !cell?.suppressed && cell?.completeness?.status === "partial",
+  );
 
   return (
     <figure className="trend" data-scale-group={measure.scaleGroup}>
@@ -139,21 +149,32 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
           segments(s.id).map((d, i) => <path key={`${s.id}-${i}`} d={d} className={s.className} />),
         )}
         {countyCells.map(({ yr, cell }) => {
-          if (cell?.value === null || cell?.value === undefined) {
-            return cell?.suppressed ? (
-              <text key={yr} x={x(yr)} y={H - M.bottom - 4} textAnchor="middle" className="suppressed-mark">
-                S
-              </text>
-            ) : null;
+          if (!isDisplayEligible(cell)) {
+            if (cell?.suppressed) {
+              return (
+                <text key={yr} x={x(yr)} y={H - M.bottom - 4} textAnchor="middle" className="suppressed-mark">
+                  S
+                </text>
+              );
+            }
+            if (cell?.completeness?.status === "partial") {
+              return (
+                <text key={yr} x={x(yr)} y={H - M.bottom - 4} textAnchor="middle" className="partial-mark">
+                  P
+                </text>
+              );
+            }
+            return null;
           }
           const prelim = measure.preliminaryYears.includes(yr);
+          const partial = cell?.completeness?.status === "partial";
           return (
             <circle
               key={yr}
               cx={x(yr)}
-              cy={yPos(cell.value)}
-              r={prelim ? 4.5 : 3}
-              className={prelim ? "point point-prelim" : "point"}
+              cy={yPos(cell!.value!)}
+              r={prelim || partial ? 4.5 : 3}
+              className={prelim ? "point point-prelim" : partial ? "point point-partial" : "point"}
             />
           );
         })}
@@ -177,6 +198,18 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
           <li>
             <span className="key-swatch key-prelim" aria-hidden="true" />
             Hollow point: preliminary
+          </li>
+        ) : null}
+        {hasPartialPoint ? (
+          <li data-testid="key-partial-point">
+            <span className="key-swatch key-partial" aria-hidden="true" />
+            Ringed point: partial (&ge;95% coverage)
+          </li>
+        ) : null}
+        {hasWithheldPartial ? (
+          <li data-testid="key-partial-withheld">
+            <span className="key-swatch key-suppressed" aria-hidden="true">P</span>
+            Partial (&lt;95%, rate withheld)
           </li>
         ) : null}
         {hasSuppressed ? (
@@ -229,9 +262,20 @@ export function TrendChart({ atlas, measure, county, selectedYear }: Props) {
                   </th>
                   {series.map((s) => {
                     const cell = getCell(atlas, measure.id, s.id, yr);
+                    const info = completenessInfo(cell);
+                    if (!isDisplayEligible(cell)) {
+                      return (
+                        <td key={s.id} className="num">
+                          <span className="suppressed">
+                            {info?.tone === "partial" ? "Partial (<95%)" : missingText(cell)}
+                          </span>
+                        </td>
+                      );
+                    }
                     return (
                       <td key={s.id} className="num">
-                        {cell?.value === null || cell?.value === undefined ? missingText(cell) : formatValue(cell.value, measure)}
+                        {formatValue(cell!.value, measure)}
+                        {info?.tone === "partial" ? " (Partial)" : ""}
                       </td>
                     );
                   })}

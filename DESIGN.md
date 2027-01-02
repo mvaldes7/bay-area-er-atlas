@@ -56,7 +56,7 @@ Defined in `PALETTES` in [src/lib/scale.ts](src/lib/scale.ts), from the lowest b
 | Trend-break badge | border `#c79a4b`, background `#fff8e7`, text `#805a16` |
 | Trend chart break and preliminary labels | `#805a16` |
 | Map background | `#edf1ed` |
-| Suppressed or no-data county hatch ([src/components/CountyMap.tsx](src/components/CountyMap.tsx)) | background `#1a2028`, lines `#6b7785`, 45 degrees |
+| Suppressed, partial (<95%), or no-data county hatch ([src/components/CountyMap.tsx](src/components/CountyMap.tsx)) | background `#f4f1e9`, lines `#87919a`, 45 degrees (matches legend swatch) |
 | Suppressed or no-data legend swatch | `repeating-linear-gradient(45deg, #f4f1e9 0 3px, #87919a 3px 5px)` |
 | Legend swatch border | `rgba(23, 33, 41, 0.12)` |
 | Trend chart gridlines | `#ded9cc` |
@@ -170,13 +170,11 @@ The summary grid, "How to use this" panel, limits panel and research panel have 
 
 These are recorded as they exist; this document does not change them.
 
-- The hatch for suppressed or missing counties on the map is dark (`#1a2028` with `#6b7785` lines), while the legend swatch for the same state is light (`#f4f1e9` with `#87919a` lines).
 - Several colors are hard-coded instead of using tokens, as listed above. The select arrow uses `#46555c`, which differs from `--ink-soft` (`#46545c`).
 - `--paper-deep` is defined but unused.
 - There are no tokens for type scale or spacing. Badges, legend swatches and the preliminary-point key use radii outside the radius tokens.
 - Some panels have square corners while map, detail and table cards are rounded.
 - The trend chart draws its text at 12px and tracks the rendered width down to 280px; below that width the SVG is scaled down.
-- The house rule asks for sentence case, but the eyebrow and summary stat labels are displayed in uppercase through CSS.
 
 ## Reference
 

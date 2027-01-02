@@ -83,11 +83,62 @@ export function selectionToSearch(atlas: Atlas, sel: Selection): string {
   return s ? `?${s}` : "";
 }
 
-/** Rank counties by value, highest first. Suppressed or missing values are unranked. */
+/** Whether a cell has a usable numeric value that meets the 95% coverage threshold (or has undetermined eligibility). */
+export function isDisplayEligible(cell: Cell | undefined): boolean {
+  if (!cell || cell.value === null || cell.value === undefined) return false;
+  if (cell.completeness?.status === "unavailable") return false;
+  if (cell.comparisonEligibility === "ineligible") return false;
+  return true;
+}
+
+/** Whether a cell can be included in county rankings. */
+export function isRankEligible(cell: Cell | undefined): boolean {
+  if (!isDisplayEligible(cell)) return false;
+  if (cell?.rankingEligibility === "ineligible") return false;
+  return true;
+}
+
+export interface CompletenessBadgeInfo {
+  label: "Complete" | "Partial" | "Not enough data";
+  tone: "complete" | "partial" | "unavailable";
+  withheld: boolean;
+  coverageText: string | null;
+}
+
+/** Visible completeness status and coverage counts for coverage-tracked cells. */
+export function completenessInfo(cell: Cell | undefined): CompletenessBadgeInfo | null {
+  if (!cell?.completeness) return null;
+  const num = cell.numeratorCoverage;
+  const den = cell.denominatorCoverage;
+  const coverageText =
+    num && den
+      ? `Numerator ${num.reported}/${num.expected}, denominator ${den.reported}/${den.expected} cells`
+      : null;
+
+  if (cell.completeness.status === "complete") {
+    return { label: "Complete", tone: "complete", withheld: false, coverageText };
+  }
+  if (cell.completeness.status === "partial") {
+    const withheld = cell.comparisonEligibility === "ineligible";
+    return { label: "Partial", tone: "partial", withheld, coverageText };
+  }
+  return { label: "Not enough data", tone: "unavailable", withheld: true, coverageText };
+}
+
+/** Plain-language note for suppressed cells left out of a denominator (replaces "may be slightly off"). */
+export function suppressedDenominatorNote(cell: Cell | undefined, subject: string): string | null {
+  const n = cell?.denominatorSuppressedCells;
+  if (!n) return null;
+  const den = cell.denominatorCoverage;
+  const cov = den ? ` (${den.reported} of ${den.expected} denominator cells reported)` : "";
+  return `${subject} excludes ${n} suppressed ${n === 1 ? "cell" : "cells"} from its denominator${cov}.`;
+}
+
+/** Rank counties by value, highest first. Suppressed, missing, and ineligible values are unranked. */
 export function rankCounties(atlas: Atlas, measureId: string, year: number) {
   const rows = atlas.counties.map((c) => ({ county: c, cell: getCell(atlas, measureId, c.slug, year) }));
   const ranked = rows
-    .filter((r) => r.cell?.value !== null && r.cell?.value !== undefined)
+    .filter((r) => isRankEligible(r.cell))
     .sort((a, b) => (b.cell!.value as number) - (a.cell!.value as number));
   const rankOf = new Map(ranked.map((r, i) => [r.county.slug, i + 1]));
   return { rows, rankOf, rankedCount: ranked.length };

@@ -39,8 +39,8 @@ export function CountyMap({ width, height, counties, states, selected, title, on
     >
       <defs>
         <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
-          <rect width="6" height="6" fill="#1a2028" />
-          <line x1="0" y1="0" x2="0" y2="6" stroke="#6b7785" strokeWidth="2" />
+          <rect width="6" height="6" fill="#f4f1e9" />
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#87919a" strokeWidth="2" />
         </pattern>
       </defs>
       {counties.map((c) => {

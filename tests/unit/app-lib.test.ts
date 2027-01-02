@@ -1,6 +1,21 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { describeBreak, formatValue, partialYearFor, yearSuffix, inlineLabel, missingText, parseSelection, selectionToSearch } from "@/lib/atlas";
+import {
+  completenessInfo,
+  describeBreak,
+  formatValue,
+  getCell,
+  inlineLabel,
+  isDisplayEligible,
+  isRankEligible,
+  missingText,
+  parseSelection,
+  partialYearFor,
+  rankCounties,
+  selectionToSearch,
+  suppressedDenominatorNote,
+  yearSuffix,
+} from "@/lib/atlas";
 import { projectCounties } from "@/lib/geo";
 import { PALETTES, colorFor, measureBins } from "@/lib/scale";
 import { spacedTicks } from "@/components/TrendChart";
@@ -142,3 +157,47 @@ describe("partial years (A-29) and break details (A-31)", () => {
     expect(describeBreak(ed.breaks, 2020)?.detail).toBeNull();
   });
 });
+
+describe("completeness and eligibility UI helpers (M7-6)", () => {
+  it("withholds ineligible partial cells from display and ranking", () => {
+    const solano2024 = getCell(atlas, "ama_rate", "solano", 2024);
+    expect(isDisplayEligible(solano2024)).toBe(false);
+    expect(isRankEligible(solano2024)).toBe(false);
+    expect(completenessInfo(solano2024)).toEqual({
+      label: "Partial",
+      tone: "partial",
+      withheld: true,
+      coverageText: "Numerator 1/1, denominator 14/17 cells",
+    });
+
+    const bay2025 = getCell(atlas, "ama_rate", "bay-area", 2025);
+    expect(isDisplayEligible(bay2025)).toBe(true);
+    expect(completenessInfo(bay2025)).toEqual({
+      label: "Partial",
+      tone: "partial",
+      withheld: false,
+      coverageText: "Numerator 9/9, denominator 149/153 cells",
+    });
+
+    const ed2025 = getCell(atlas, "ed_rate", "solano", 2025);
+    expect(isDisplayEligible(ed2025)).toBe(true);
+    expect(completenessInfo(ed2025)?.label).toBe("Complete");
+  });
+
+  it("excludes ineligible counties from rankCounties while keeping eligible PQI counties", () => {
+    const ama2024 = rankCounties(atlas, "ama_rate", 2024);
+    expect(ama2024.rankOf.has("solano")).toBe(false);
+    expect(ama2024.rankedCount).toBeLessThan(9);
+
+    const pqi2024 = rankCounties(atlas, "pqi_90", 2024);
+    expect(pqi2024.rankedCount).toBe(9);
+  });
+
+  it("replaces 'may be slightly off' with factual suppressed-cell coverage wording", () => {
+    const bay2024 = getCell(atlas, "ama_rate", "bay-area", 2024);
+    const note = suppressedDenominatorNote(bay2024, "The Bay Area total");
+    expect(note).toBe("The Bay Area total excludes 12 suppressed cells from its denominator (134 of 153 denominator cells reported).");
+    expect(note).not.toContain("may be slightly off");
+  });
+});
+

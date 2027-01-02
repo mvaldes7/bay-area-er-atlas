@@ -141,8 +141,7 @@ main {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 h1 {
@@ -244,8 +243,7 @@ section {
   color: var(--ink-soft);
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .stat-value {
@@ -510,6 +508,52 @@ select:hover {
   border-color: #c79a4b;
   background: #fff8e7;
   color: #805a16;
+}
+
+.completeness-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 8px;
+}
+
+.completeness-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.completeness-complete {
+  border-color: #9bc7c3;
+  background: #edf7f6;
+  color: #17524f;
+}
+
+.completeness-partial {
+  border-color: #cda86a;
+  background: #fff4d6;
+  color: #6f4e10;
+}
+
+.completeness-unavailable {
+  border-color: var(--line);
+  background: #f4f1e9;
+  color: var(--ink-soft);
+}
+
+.rank-withheld {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.fine-inline {
+  color: var(--ink-soft);
 }
 
 .map {
@@ -818,7 +862,14 @@ select:hover {
   stroke-width: 2;
 }
 
-.suppressed-mark {
+.point-partial {
+  fill: var(--card);
+  stroke: var(--teal);
+  stroke-width: 2.2;
+}
+
+.suppressed-mark,
+.partial-mark {
   fill: var(--ink-soft);
   font-size: 12px;
   font-weight: 800;
@@ -856,6 +907,13 @@ select:hover {
   width: 10px;
   height: 10px;
   border: 2px solid var(--orange);
+  border-radius: 50%;
+}
+
+.key-partial {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--teal);
   border-radius: 50%;
 }
 
