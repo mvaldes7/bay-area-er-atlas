@@ -227,7 +227,8 @@ HCAI + DOF CSVs  ->  SQL Server (local, SSMS)  ->  Export script  ->  Static JSO
 | Two measures disagree (ER up, PQI down) | Reader confusion | Show side by side with separate axes; explain the difference |
 | ER data runs to 2025, PQI to 2024 | Mismatched years | Label each chart's year range |
 | County ER files exclude same-hospital admissions | Rates understate ER use | Label rates; V10 panel by hospital location |
-| Suppressed small cells | Totals undercount (payer file is 244 below the sex file for Bay Area 2025) | Use the sex file for totals; show hidden cells as hidden |
+| Suppressed small cells | Disposition and statewide payer totals undercount in 2024–2025 | Use the sex file for totals; show hidden cells as hidden and apply coverage rules |
+| Unresolved payer vs. sex file differences (2009, 2024, 2025) | Expected payer sums are lower than sex-file totals even with 0 suppressed payer cells (e.g., 244 in Bay Area 2025, 457 in Bay Area 2024) | Keep visit totals and payer denominators independent; document as explicitly unresolved until HCAI clarifies (M7-8) |
 | 2025 data and population are preliminary | Numbers may move | Mark as preliminary; refresh yearly |
 | Population vintages differ (2010-2019 vs 2020-2025) | Part of the 2020 jump may be method | Break marker |
 | PQI coding change at 2015/2016 | Not comparable across the break | Use 2016 onward in MVP |
